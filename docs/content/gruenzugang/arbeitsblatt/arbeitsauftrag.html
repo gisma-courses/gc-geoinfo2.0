@@ -870,6 +870,36 @@ background-size: cover;
 <span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>             <span class="op">/</span> <span class="fu">NULLIF</span>(einwohner, <span class="dv">0</span>), <span class="dv">2</span>) <span class="kw">AS</span> differenz_prozentpunkte</span>
 <span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> summen;</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Vergleicht Zellzahl, Einwohnerzahl und Quoten mit der QGIS-Prüfung. Auf dem gemeinsamen Kursdatenstand sollen sie übereinstimmen.</p>
+<p><strong>Résumé · Welcher Weg eignet sich wann?</strong></p>
+<p>Für eine einzelne Seminarübung ist der direkte QGIS-Weg leichter zu betreuen. Er hat weniger Übergaben. Beim ersten Zugriff auf die vollständige Deutschland-Datei war der SQLite-Weg im Test schneller. Beide Wege lieferten dieselben <strong>1.913 Zellen</strong> innerhalb der Marburger Gemeindegrenze.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Situation</th>
+<th style="text-align: right;">CSV direkt in QGIS</th>
+<th style="text-align: right;">SQLite mit räumlicher Auswahl in QGIS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Erster Lauf ab ZIP bis zum Marburger Ausschnitt</td>
+<td style="text-align: right;">67 s</td>
+<td style="text-align: right;">ca. 17,5 s</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Weitere Abfrage mit bereits vorbereitetem Eingang</td>
+<td style="text-align: right;">0,23 s bei offenem CSV-Layer</td>
+<td style="text-align: right;">0,79 s bei vorhandener SQLite-Datenbank</td>
+</tr>
+</tbody>
+</table>
+<p>Die Zeiten stammen aus einem lokalen Test mit QGIS 3.34.4. Sie umfassen die Auswahl an der exakten Gemeindegrenze. Beim SQLite-Weg zählen der CSV-Export und die Auswahl in QGIS mit. Download- und Bedienzeiten sind ausgenommen. Die Zeiten für weitere Abfragen sind der Median aus fünf Läufen.</p>
+<p>SQLite eignet sich als dauerhaft gespeicherte Datenbasis für mehrere Gemeinden. Tabellenstruktur, eindeutige Zell-IDs und Koordinatenindex stehen für jede Abfrage wieder bereit. <strong>Für REF und WHO05 speichert ihr den Marburger Ausschnitt einmal im GeoPackage.</strong> Beide Importwege führen ab dieser Stelle in denselben QGIS-Workflow.</p>
 </div>
 </div>
 </div>
