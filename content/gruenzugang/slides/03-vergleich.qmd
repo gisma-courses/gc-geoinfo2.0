@@ -1,9 +1,8 @@
 ---
 title: "Grünzugang"
-subtitle: "Teil 3 – Vergleich für Marburg"
+subtitle: "Teil 3 – Vom Klick zum geprüften Skript"
 author: Chris Reudenbach
 lang: de
-draft: true
 format:
   revealjs:
     theme: [../../perfekter-gipfel/slides/theme.scss]
@@ -13,36 +12,79 @@ format:
     slide-number: true
 ---
 
-<!-- ENTWURF – Struktur steht, Inhalte folgen. -->
+## Wir starten mit demselben Projekt
 
-## Wie gut ist Marburg versorgt?
+1. [QGIS-Startpaket herunterladen](../../../assets/data/Gruenzugang_Marburg_QGIS.zip), vollständig entpacken und `Gruenzugang_Marburg.qgz` öffnen.
+2. Sucht die Layer `parks`, `zensus_punkte`, `zensus_zellen` und `REF`.
+3. Öffnet das [Befehlsblatt](../arbeitsblatt/03-befehlsblatt.qmd).
 
-<!-- Ergebnistabelle: REF, WHO05, BBSR; identischer Zellenbestand und gleiche Bevölkerungsgrundlage. BBSR-Zusammenführung offenlegen. -->
+::: {.keyline}
+Das Startpaket enthält einen vollständigen Einstieg an der Stelle, an der wir heute weiterarbeiten.
+:::
 
-## Die Übereinstimmungskarte
+::: {.notes}
+Alle Gruppen verwenden für die Abnahme den mitgelieferten Datenstand. Wer in Sitzung 2 einen anderen Parkstand verwendet hat, kann sein eigenes Ergebnis später gesondert vergleichen.
+:::
 
-<!-- 0 bis 3 positive Ergebnisse aus REF, WHO05, BBSR nur für vollständig vergleichbare Zellen; fehlende Werte niemals als 0 behandeln. BBSR-Stufen einzeln prüfen. -->
+## Ein Klick liefert einen Befehl
 
-## Wo die Ansätze auseinandergehen
+Im Werkzeug **Nach Ausdruck extrahieren** filtert ihr `parks` zweimal.
 
-<!-- Wo unterscheiden sich WHO05, REF und BBSR? Mindestgröße, zweite Größen-/Entfernungsstufe, gesetzte Kombination, Proxy-Entscheidungen. Netzweg- und m²-Ansätze nur als nicht berechnete Erweiterung erwähnen. -->
+| Mindestfläche | Ausdruck | Parkobjekte |
+|:--|:--|--:|
+| 1 ha | `"flaeche_m2" >= 10000` | 9 |
+| 0,5 ha | `"flaeche_m2" >= 5000` | 11 |
 
-## Prognose gegen Ergebnis
+Kopiert den Python-Befehl des **1-ha-Laufs** aus **Verarbeitung → Verlauf**.
 
-<!-- Eine Gruppe: Prognosen beider Fälle; zwei Gruppen: jede ihre Prognose. WHO05 bei identischen Eingaben nur größer/gleich als REF. BBSR abhängig von Stufenkombination. -->
+## Aus einzelnen Befehlen wird ein Ablauf
 
-## Quelle, Setzung, Daten
+::: {.process}
+Parks filtern → puffern → Zellmittelpunkte zuordnen → 0 oder 1 setzen → auf Zellen übertragen → Ansatz benennen
+:::
 
-<!-- Welche Abweichung folgt aus einer Quellenangabe, welche aus der selbst getroffenen Zusammenführungsregel bei BBSR und welche aus der Proxywahl? Nicht die wissenschaftliche Fachlichkeit der Kolleginnen und Kollegen bewerten. -->
+Gebt euren Filterbefehl und die fünf Aufrufe aus dem Befehlsblatt in den KI-Chat. Die Ausgabe des ersten Schritts wird zur Eingabe des Puffers.
 
-## Aus dem perfekten Gipfel
+::: {.notes}
+Zeigt den kopierten Befehl einer Gruppe. Hebt darin die Flächenschwelle und den temporären Layerbezug hervor. Wenn Gruppen nach einem kurzen Versuch steckenbleiben, gebt die Fassung aus scripts/gruenzugang_qgis.py frei und lasst sie den Rechenkern markieren.
+:::
 
-<!-- Artikel und Code: andere Formalisierungen, andere Ergebnisse. Hier: drei Rechenvarianten und sichtbare Modellierungsentscheidungen; keine Aussage über die Validität der Forschungsansätze. -->
+## Zuerst REF wiederholen
 
-## Zugang ist nicht Nutzung
+Führt das Skript im **Editor der QGIS-Python-Konsole** mit **10.000 m² und 300 m** aus. Das Ergebnis heißt `REF_TEST`.
 
-<!-- Was keiner der Ansätze beantwortet; Bezug zu Masterson et al. 2022. -->
+::: {.framebox}
+`gruenzugang_pruefen.py` vergleicht **1.913 Zell-IDs** mit `REF`. Erwartet werden dieselben IDs, dieselben Einwohnerzahlen und dieselbe Entscheidung für jede Zelle.
+:::
 
-## Modellaussage
+**Prüffrage:** Warum können zwei gleich große Gesamtquoten zu verschiedenen Karten gehören?
 
-<!-- „Marburg ist gut versorgt“ – unter welcher expliziten Rechenregel und Datengrundlage? Was ist durch Modellentscheidung, nicht durch Quelle gedeckt? Keine fachliche Bewertung der Schwellenwerte. -->
+## Jetzt nur die Mindestfläche ändern
+
+Setzt im Rechenskript **5.000 m²** und `WHO05` ein. Die Distanz bleibt **300 m**. Prüft den Lauf mit `ANSATZ = "WHO05"` im Prüfskript.
+
+| Farbe in der Vergleichskarte | Bedeutung |
+|:--|:--|
+| Grau | In beiden unversorgt |
+| Orange | Nur WHO05 |
+| Grün | In beiden versorgt |
+
+::: {.keyline}
+Jede in REF versorgte Zelle muss auch bei WHO05 versorgt sein.
+:::
+
+## Eine orange Zelle erklären
+
+- Welcher Park kommt für diese Zelle durch die kleinere Schwelle hinzu?
+- Wie groß ist er und wie weit liegt er vom Zellmittelpunkt entfernt?
+- Welche Aussage trägt die Modellregel für die Einwohner dieser Zelle?
+
+**Abgabe:** Skript, Prüfvermerk, beide Quoten und Kartenausschnitt mit der ausgewählten Zell-ID.
+
+[Befehlsblatt und Abgabe öffnen](../arbeitsblatt/03-befehlsblatt.qmd)
+
+::: {.notes}
+Kontrollwerte für den Paketdatenstand: REF 15.637 von 72.823 Einwohnern (21,4726 %), WHO05 17.955 von 72.823 (24,6557 %). Der Zuwachs beträgt 2.318 Einwohner oder 3,1831 Prozentpunkte.
+
+Ein mögliches Beispiel ist die Zelle `CRS3035RES100mN3077100E4235100`. Ihr Mittelpunkt liegt rund 29 m vom Park Am Bismarckturm entfernt. Der Park ist rund 0,59 ha groß. Die Zelle ist in REF unversorgt und in WHO05 versorgt.
+:::

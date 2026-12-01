@@ -1,156 +1,134 @@
 [
   {
-    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html",
-    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html",
-    "title": "Grünzugang · Umsetzung",
+    "objectID": "content/gruenzugang/arbeitsblatt/03-befehlsblatt.html",
+    "href": "content/gruenzugang/arbeitsblatt/03-befehlsblatt.html",
+    "title": "Grünzugang · Vom Klick zum geprüften Skript",
     "section": "",
-    "text": "← Überblick · Folien Teil 1",
+    "text": "← Überblick · Folien für Sitzung 3 · QGIS-Startpaket herunterladen",
     "crumbs": [
       "Grünzugang",
-      "Umsetzung"
+      "Befehlsblatt und Startpaket"
     ]
   },
   {
-    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#abgabe",
-    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#abgabe",
-    "title": "Grünzugang · Umsetzung",
-    "section": "Abgabe",
-    "text": "Abgabe\nEin gemeinsames QGIS-Projekt mit REF und WHO05, den zugehörigen GeoPackage-Layern und dem Befehlsprotokoll protokoll/qgis-befehle.md. Ergänzt ein kurzes Regelblatt mit Fundstellen, Datenstand, Prognose und Aussagegrenze. Falls ihr den WHO05-Lauf automatisiert, legt scripts/gruenzugang.py dazu.",
+    "objectID": "content/gruenzugang/arbeitsblatt/03-befehlsblatt.html#projekt-öffnen",
+    "href": "content/gruenzugang/arbeitsblatt/03-befehlsblatt.html#projekt-öffnen",
+    "title": "Grünzugang · Vom Klick zum geprüften Skript",
+    "section": "1 · Projekt öffnen",
+    "text": "1 · Projekt öffnen\nEntpackt das Startpaket vollständig und öffnet Gruenzugang_Marburg.qgz in QGIS. Für die Sitzung arbeitet ihr mit diesem Datenstand. Das entpackte Projekt enthält parks, zensus_punkte, zensus_zellen und einen geprüften Layer REF. Ihr könnt hier direkt einsteigen, auch wenn euer eigener Workflow aus Sitzung 2 noch offen ist.\nDer Layer REF enthält 1.913 Zellen mit insgesamt 72.823 Einwohnern. Jede Zelle hat eine Kennung zelle_id, eine Einwohnerzahl ew und eine Entscheidung versorgt mit Wert 0 oder 1. Die Datennachweise stehen im Projektordner in quellen.json.",
     "crumbs": [
       "Grünzugang",
-      "Umsetzung"
+      "Befehlsblatt und Startpaket"
     ]
   },
   {
-    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#a1-die-referenz-durchdeklinieren-plenum",
-    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#a1-die-referenz-durchdeklinieren-plenum",
-    "title": "Grünzugang · Umsetzung",
-    "section": "A1 · Die Referenz durchdeklinieren (Plenum)",
-    "text": "A1 · Die Referenz durchdeklinieren (Plenum)\nDer Referenzindikator misst den Anteil der städtischen Bevölkerung, der in Reichweite einer Grünfläche wohnt. Die Quellen empfehlen als Standard mindestens 1 ha Fläche und höchstens 300 m Luftlinie bis zum Flächenrand. Van den Bosch et al., Abstract, „Methods“ und „Conclusions“ · WHO-Regionalbüro Europa, Bericht zur Umsetzung\n\n\n\nBegriff\nGemeinsame Modellsetzung für Marburg\nOperation in QGIS\n\n\n\n\nGrünfläche\nGanze Parkpolygone mit leisure=park. access=no und access=private ausschließen. Fehlendes Zugangstag als unbestätigten Zugang dokumentieren. OpenStreetMap\nAuswählen, Fläche je vollständigem Objekt berechnen und Größenfilter anwenden.\n\n\nNähe\nLuftlinie bis zum Parkrand. Innerhalb eines Parks gilt Distanz 0. Van den Bosch et al., „Conclusions“\nParkpolygone puffern und prüfen, ob der Wohnort die Pufferfläche berührt oder darin liegt.\n\n\nBevölkerung\nMittelpunkt der 100-m-Zelle als Wohnort-Proxy. Einwohner als Gewicht. Zensus 2022, Gitterdaten\nÜber die Lage des Mittelpunkts entscheiden und seine Einwohnerzahl genau einmal zählen.\n\n\nGebiet\nGanze Gemeinde Marburg. Grünflächen bis 300 m außerhalb berücksichtigen. BKG VG250\nWohnorte an der Stadtgrenze auswählen. Parkobjekte aus dem erweiterten Rechengebiet übernehmen.\n\n\nQuote\nEinwohner in versorgten Zellen geteilt durch alle Einwohner der auswertbaren Zellen. Van den Bosch et al., „Methods“\nEinwohnerzahlen summieren und den Anteil in Prozent angeben.",
+    "objectID": "content/gruenzugang/arbeitsblatt/03-befehlsblatt.html#einen-schritt-klicken-und-den-befehl-sichern",
+    "href": "content/gruenzugang/arbeitsblatt/03-befehlsblatt.html#einen-schritt-klicken-und-den-befehl-sichern",
+    "title": "Grünzugang · Vom Klick zum geprüften Skript",
+    "section": "2 · Einen Schritt klicken und den Befehl sichern",
+    "text": "2 · Einen Schritt klicken und den Befehl sichern\n\nÖffnet Verarbeitung → Werkzeugkiste und sucht Nach Ausdruck extrahieren (native:extractbyexpression).\nWählt parks. Verwendet den Ausdruck \"flaeche_m2\" &gt;= 10000 und eine temporäre Ausgabe. Ihr solltet 9 Parks erhalten.\nWiederholt denselben Schritt mit \"flaeche_m2\" &gt;= 5000. Jetzt solltet ihr 11 Parks erhalten. Erklärt den Unterschied anhand des Flächenfelds eines hinzugekommenen Parks.\nÖffnet Verarbeitung → Verlauf. Kopiert beim 1-ha-Aufruf über das Kontextmenü Als Python-Befehl kopieren. Sichert diesen Befehl als ersten Schritt in eurem Befehlsprotokoll. Lokale Benutzerpfade könnt ihr beim Teilen durch einen Platzhalter ersetzen. QGIS-Verarbeitungsverlauf",
     "crumbs": [
       "Grünzugang",
-      "Umsetzung"
+      "Befehlsblatt und Startpaket"
     ]
   },
   {
-    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#a2-die-vergleichsquelle-lesen",
-    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#a2-die-vergleichsquelle-lesen",
-    "title": "Grünzugang · Umsetzung",
-    "section": "A2 · Die Vergleichsquelle lesen",
-    "text": "A2 · Die Vergleichsquelle lesen\nLest gemeinsam die beiden Fundstellen. Tragt je eine kurze Zeile ins Regelblatt ein. Haltet darin Schwelle, verwendete Daten und eine für Marburg notwendige Festlegung auseinander.\n\n\n\nFundstelle\nWas ihr festhaltet\n\n\n\n\nISGlobal 2021, Abs. 4\nWelche Mindestfläche und welche Entfernung stehen in der häufig zitierten Empfehlung? Ist ein Bezugspunkt an der Grünfläche genannt?\n\n\nPereira Barboza et al. 2021, S. e719–e720, „Population and age distribution“ und „Exposure to green space“\nWelches Bevölkerungsraster und welche Grünmaße verwendet die Studie? Welche Daten brauchen wir für die Rechenregel in Marburg?\n\n\n\nDie Musterfolie mit Fundstellen zeigt eine ausgefüllte Lösung. Die Auswertung der 3-30-300- und BfN-Lesebeispiele steht auf der freiwilligen Folie zu GIS-Operationen, jeweils mit Quellen direkt an den Kriterien.",
+    "objectID": "content/gruenzugang/arbeitsblatt/03-befehlsblatt.html#fünf-vorbereitete-aufrufe-ergänzen",
+    "href": "content/gruenzugang/arbeitsblatt/03-befehlsblatt.html#fünf-vorbereitete-aufrufe-ergänzen",
+    "title": "Grünzugang · Vom Klick zum geprüften Skript",
+    "section": "3 · Fünf vorbereitete Aufrufe ergänzen",
+    "text": "3 · Fünf vorbereitete Aufrufe ergänzen\nEuer kopierter Aufruf erzeugt park_auswahl. Die folgenden fünf Aufrufe sind vorbereitet. Die Namen links sind die Ausgaben, die der nächste Schritt verwenden kann. distanz_m ist für beide Läufe 300. ansatz ist beim ersten Skriptlauf \"REF_TEST\". zensus_punkte und zensus_zellen sind die vorbereiteten Eingabelayer.\n# 2. Die ausgewählten Parks puffern.\npuffer = processing.run(\"native:buffer\", {\n    \"INPUT\": park_auswahl, \"DISTANCE\": distanz_m, \"SEGMENTS\": 20,\n    \"DISSOLVE\": False, \"OUTPUT\": \"memory:\",\n})[\"OUTPUT\"]\n\n# 3. Je Zellmittelpunkt höchstens einen passenden Puffer übernehmen.\ntreffer = processing.run(\"native:joinattributesbylocation\", {\n    \"INPUT\": zensus_punkte, \"JOIN\": puffer, \"PREDICATE\": [0],\n    \"JOIN_FIELDS\": [\"flaeche_m2\"], \"METHOD\": 1,\n    \"DISCARD_NONMATCHING\": False, \"PREFIX\": \"park_\", \"OUTPUT\": \"memory:\",\n})[\"OUTPUT\"]\n\n# 4. Aus dem Treffer die Entscheidung 0 oder 1 machen.\npunkte = processing.run(\"native:fieldcalculator\", {\n    \"INPUT\": treffer, \"FIELD_NAME\": \"versorgt\", \"FIELD_TYPE\": 1,\n    \"FORMULA\": 'if(\"park_flaeche_m2\" IS NULL, 0, 1)', \"OUTPUT\": \"memory:\",\n})[\"OUTPUT\"]\n\n# 5. Die Entscheidung per Zell-ID auf die Kartenquadrate übertragen.\nzellen = processing.run(\"native:joinattributestable\", {\n    \"INPUT\": zensus_zellen, \"INPUT_2\": punkte,\n    \"FIELD\": \"zelle_id\", \"FIELD_2\": \"zelle_id\",\n    \"FIELDS_TO_COPY\": [\"versorgt\"], \"METHOD\": 1,\n    \"DISCARD_NONMATCHING\": False, \"PREFIX\": \"\", \"OUTPUT\": \"memory:\",\n})[\"OUTPUT\"]\n\n# 6. Den berechneten Ansatz in der Attributtabelle benennen.\nergebnis = processing.run(\"native:fieldcalculator\", {\n    \"INPUT\": zellen, \"FIELD_NAME\": \"ansatz\", \"FIELD_TYPE\": 2,\n    \"FORMULA\": repr(ansatz), \"OUTPUT\": \"memory:\",\n})[\"OUTPUT\"]\n\nAuftrag für den KI-Chat\nKopiert den Auftrag zusammen mit eurem Filterbefehl und den fünf vorbereiteten Aufrufen. Wer ohne KI arbeitet, verwendet die Fassung aus scripts/gruenzugang_qgis.py und verfolgt die gleichen sechs Schritte im Code.\nVerbinde meinen QGIS-Filterbefehl und die fünf vorbereiteten Aufrufe\nzu einem Python-Skript für den Editor der QGIS-Python-Konsole.\nDas Projekt Gruenzugang_Marburg.qgz ist bereits geöffnet.\n\nLade parks, zensus_punkte und zensus_zellen aus daten/gruenzugang.gpkg,\nrelativ zur Projektdatei. Benenne die Ausgabe des ersten Schritts\npark_auswahl. Ersetze die temporären Layer-IDs aus meinem kopierten\nAufruf durch den geladenen Layer oder die Ausgabe des vorigen Schritts.\n\nLege Mindestfläche, Distanz und Ansatz oben im Skript fest.\nVerwende für den ersten Lauf 10000 m², 300 m und REF_TEST.\nÜbernimm die sechs Operationen einschließlich der 1:1-Joins.\nErhalte alle zelle_id, ew und versorgt. Leite den Dateinamen und\nden Layernamen aus dem eingestellten Ansatz ab. Schreibe beim\nersten Lauf genau einen Layer REF_TEST in daten/REF_TEST.gpkg\nund lade ihn ins Projekt. Erhalte die Eingabedaten.\nZeige kurz, wo die Flächenschwelle und die Entscheidung 0/1 stehen.\n\nMein QGIS-Filterbefehl und die fünf vorbereiteten Aufrufe folgen hier.\nSpeichert das erzeugte Skript zum Beispiel als scripts/mein_gruenzugang.py. Öffnet Erweiterungen → Python-Konsole → Editor anzeigen. Ladet die Datei im Editor und führt sie aus. Prüft vorher die drei Eingabelayer, die Werte oben im Skript und den Ausgabepfad. QGIS-Python-Konsole\nWenn euer Skript nach einem kurzen Versuch noch hakt, öffnet scripts/gruenzugang_qgis.py aus dem Paket. Findet die Flächenschwelle und die Entscheidung 0/1 im Code. Führt den Referenzlauf und die folgenden Prüfungen mit dieser Fassung aus.",
     "crumbs": [
       "Grünzugang",
-      "Umsetzung"
+      "Befehlsblatt und Startpaket"
     ]
   },
   {
-    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#a3-was-sich-gegenüber-der-referenz-ändert",
-    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#a3-was-sich-gegenüber-der-referenz-ändert",
-    "title": "Grünzugang · Umsetzung",
-    "section": "A3 · Was sich gegenüber der Referenz ändert",
-    "text": "A3 · Was sich gegenüber der Referenz ändert\nFür WHO05 verwenden wir 0,5 ha statt 1 ha je Park. Für den Vergleich übernehmen wir aus REF die 300-m-Luftlinie bis zum Rand, die Parkauswahl und die Zuordnung der Zensus-Mittelpunkte. Schreibt diesen einen Parameterwechsel und die übernommene Modellsetzung ins Regelblatt. ISGlobal, Abs. 4 · Van den Bosch et al., „Conclusions“",
+    "objectID": "content/gruenzugang/arbeitsblatt/03-befehlsblatt.html#referenz-bestätigen-und-who05-rechnen",
+    "href": "content/gruenzugang/arbeitsblatt/03-befehlsblatt.html#referenz-bestätigen-und-who05-rechnen",
+    "title": "Grünzugang · Vom Klick zum geprüften Skript",
+    "section": "4 · Referenz bestätigen und WHO05 rechnen",
+    "text": "4 · Referenz bestätigen und WHO05 rechnen\n\nFührt scripts/gruenzugang_pruefen.py im selben Editor mit ANSATZ = \"REF_TEST\" aus. Die Prüfung erwartet 1.913 verglichene IDs, null fehlende oder zusätzliche IDs, null geänderte Einwohnerzahlen und null abweichende Entscheidungen. Sie meldet auch doppelte IDs oder ungültige Werte. Haltet die Ausgabe im Prüfvermerk fest.\nSobald die Prüfung bestanden ist, ändert ihr im Rechenskript die Mindestfläche auf 5000 und den Ansatz auf \"WHO05\". Die Distanz bleibt 300. Führt das Skript für daten/WHO05.gpkg aus.\nSetzt im Prüfskript den Ansatz auf \"WHO05\" und führt es erneut aus. Es kontrolliert die Zell-IDs und Einwohnerzahlen. Bei gleichen Daten und gleicher Distanz darf eine in REF versorgte Zelle in WHO05 nicht auf 0 wechseln. Nach bestandener Prüfung gibt das Skript die beiden Quoten aus und legt den Layer Vergleich REF und WHO05 an.\nSichert euren Kartenausschnitt mit der farbigen Legende. Exportiert dann den temporären Vergleichslayer über Rechtsklick → Exportieren → Objekte speichern als … nach daten/vergleich.gpkg. Wählt Gespeicherte Datei zur Karte hinzufügen und speichert das Projekt.",
     "crumbs": [
       "Grünzugang",
-      "Umsetzung"
+      "Befehlsblatt und Startpaket"
     ]
   },
   {
-    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#a4-prognose",
-    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#a4-prognose",
-    "title": "Grünzugang · Umsetzung",
-    "section": "A4 · Prognose",
-    "text": "A4 · Prognose\nNotiert in einem Satz, wo durch WHO05 weitere Zellen als versorgt gelten könnten und warum. Bei derselben Pufferregel und denselben Eingaben kann WHO05 gleich viele oder mehr Einwohner erfassen als REF. ISGlobal, Abs. 4 · Van den Bosch et al., „Conclusions“",
+    "objectID": "content/gruenzugang/arbeitsblatt/03-befehlsblatt.html#abgabe",
+    "href": "content/gruenzugang/arbeitsblatt/03-befehlsblatt.html#abgabe",
+    "title": "Grünzugang · Vom Klick zum geprüften Skript",
+    "section": "5 · Ergebnis erklären und abgeben",
+    "text": "5 · Ergebnis erklären und abgeben\nWählt im Vergleichslayer eine orange Zelle aus. Orange bedeutet, dass die Zelle erst bei WHO05 als versorgt gilt. Prüft, welcher Park den Wechsel erklärt. Gebt die Parkfläche und die Entfernung des Zellmittelpunkts an. Für den Einstieg könnt ihr euch im Umfeld des Parks Am Bismarckturm umsehen.\nAbgabe: Euer Skript, ein kurzer Prüfvermerk mit Zahl der geprüften Zellen und Abweichungen sowie ein Kartenausschnitt mit der ausgewählten Zell-ID. Gebt die beiden Einwohnerquoten und ihre Differenz in Prozentpunkten an. Erklärt, welche Aussage über die Luftliniennähe zu kartierten Parks ihr damit treffen könnt.",
     "crumbs": [
       "Grünzugang",
-      "Umsetzung"
+      "Befehlsblatt und Startpaket"
     ]
   },
   {
-    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#a5-gemeinsamer-datenplan-und-ergebnisformat-plenum",
-    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#a5-gemeinsamer-datenplan-und-ergebnisformat-plenum",
-    "title": "Grünzugang · Umsetzung",
-    "section": "A5 · Gemeinsamer Datenplan und Ergebnisformat (Plenum)",
-    "text": "A5 · Gemeinsamer Datenplan und Ergebnisformat (Plenum)\nSichert einen Datenstand für beide Läufe. Notiert bei den OSM-Parks Abfrage und Abrufdatum sowie bei Zensus und Gemeindegrenze den verwendeten Stand. OpenStreetMap, ODbL · Zensus 2022, Gitterdaten · BKG VG250\n\n\n\n\n\n\n\nFeld\nInhalt\n\n\n\n\nzelle_id\ndieselbe Zellkennung in beiden Varianten\n\n\new\nEinwohnerzahl der Zelle als Gewicht\n\n\nansatz\nREF oder WHO05\n\n\nversorgt\n1 = versorgt, 0 = unversorgt, NULL = unentscheidbar\n\n\n\nErgebnis von Teil A: Ein Regelblatt mit Quellen und gemeinsamen Setzungen, der Parameterwechsel für WHO05 und eure Prognose. Für Teil B installiert ihr QuickOSM.",
+    "objectID": "content/gruenzugang/slides/03-vergleich.html#wir-starten-mit-demselben-projekt",
+    "href": "content/gruenzugang/slides/03-vergleich.html#wir-starten-mit-demselben-projekt",
+    "title": "Grünzugang",
+    "section": "Wir starten mit demselben Projekt",
+    "text": "Wir starten mit demselben Projekt\n\nQGIS-Startpaket herunterladen, vollständig entpacken und Gruenzugang_Marburg.qgz öffnen.\nSucht die Layer parks, zensus_punkte, zensus_zellen und REF.\nÖffnet das Befehlsblatt.\n\n\nDas Startpaket enthält einen vollständigen Einstieg an der Stelle, an der wir heute weiterarbeiten.\n\n\nAlle Gruppen verwenden für die Abnahme den mitgelieferten Datenstand. Wer in Sitzung 2 einen anderen Parkstand verwendet hat, kann sein eigenes Ergebnis später gesondert vergleichen.",
     "crumbs": [
       "Grünzugang",
-      "Umsetzung"
+      "Teil 3 – Vom Klick zum Skript"
     ]
   },
   {
-    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b1-projekt-stadtgrenze-und-rechengebiet",
-    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b1-projekt-stadtgrenze-und-rechengebiet",
-    "title": "Grünzugang · Umsetzung",
-    "section": "B1 · Projekt, Stadtgrenze und Rechengebiet",
-    "text": "B1 · Projekt, Stadtgrenze und Rechengebiet\n\nProjekt → Neu, dann Speichern unter… als Gruenzugang_Marburg.qgz. Legt im Projektordner die Unterordner daten, protokoll und bei Automatisierung scripts an. Wählt in Projekt → Eigenschaften relative Pfade und als Projekt-KBS EPSG:25832 (ETRS89 / UTM-Zone 32N).\nLadet beim BKG Verwaltungsgebiete 1:250 000, Stand 31.12. als GeoPackage, UTM32 herunter, entpackt es und öffnet in QGIS den Layer vg250_gem. Sucht Nach Ausdruck extrahieren (native:extractbyexpression). Verwendet \"ags\" = '06534014'. Speichert das Ergebnis über Rechtsklick → Exportieren → Objekte speichern als… im GeoPackage daten/gruenzugang.gpkg als marburg, KBS EPSG:25832. BKG-Download VG250\nÖffnet Puffer (native:buffer). Eingabe marburg, Distanz 300 m für REF und WHO05, Segmente 20, Ergebnis auflösen aktivieren. Speichert den Ergebnislayer als rechengebiet. In diesem Raum suchen wir Grünflächen. Die Wohnbevölkerung wählen wir in B2 mit der ursprünglichen Gemeindegrenze aus. Wenn ihr die BBSR-Vertiefung plant, stellt hier 700 m ein und verwendet diesen Datenstand für alle Läufe. REF · WHO05 · BBSR 2018, S. 26\n\nFür alle weiteren gespeicherten Szenarien und Zwischenlayer könnt ihr dasselbe GeoPackage verwenden. Vergebt beim Export jeweils den angegebenen neuen Layernamen. Das GeoPackage kann mehrere Layer enthalten.",
+    "objectID": "content/gruenzugang/slides/03-vergleich.html#ein-klick-liefert-einen-befehl",
+    "href": "content/gruenzugang/slides/03-vergleich.html#ein-klick-liefert-einen-befehl",
+    "title": "Grünzugang",
+    "section": "Ein Klick liefert einen Befehl",
+    "text": "Ein Klick liefert einen Befehl\nIm Werkzeug Nach Ausdruck extrahieren filtert ihr parks zweimal.\n\n\n\nMindestfläche\nAusdruck\nParkobjekte\n\n\n\n\n1 ha\n\"flaeche_m2\" &gt;= 10000\n9\n\n\n0,5 ha\n\"flaeche_m2\" &gt;= 5000\n11\n\n\n\nKopiert den Python-Befehl des 1-ha-Laufs aus Verarbeitung → Verlauf.",
     "crumbs": [
       "Grünzugang",
-      "Umsetzung"
+      "Teil 3 – Vom Klick zum Skript"
     ]
   },
   {
-    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b2-zensus-csv-importieren-und-marburger-zellen-erzeugen",
-    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b2-zensus-csv-importieren-und-marburger-zellen-erzeugen",
-    "title": "Grünzugang · Umsetzung",
-    "section": "B2 · Zensus-CSV importieren und Marburger Zellen erzeugen",
-    "text": "B2 · Zensus-CSV importieren und Marburger Zellen erzeugen\n\nAus der CSV werden Punkte\n\nLadet das ZIP Bevölkerungszahl in Gitterzellen herunter und entpackt es lokal. Wählt daraus die Datei für 100 m (Zensus2022_Bevoelkerungszahl_100m-Gitter.csv). Die Tabelle enthält die Zell-ID, die Koordinaten des Mittelpunkts und die Einwohnerzahl. Destatis, ZIP-Download · Gitterdaten 2022\nÖffnet Layer → Layer hinzufügen → Getrennte Textdatei als Layer hinzufügen…. Wählt die CSV. Stellt benutzerdefinierte Trennzeichen → Semikolon ein und aktiviert Erster Datensatz enthält Feldnamen sowie Feldtypen erkennen. In der Vorschau müssen vier Spalten getrennt erscheinen.\nWählt unter Geometriedefinition → Punktkoordinaten die Einstellungen in der Tabelle. Aktiviert unter Layereinstellungen den räumlichen Index und klickt Hinzufügen. Der erste Import der bundesweiten Datei kann einige Zeit dauern. QGIS-Dokumentation zum Import getrennter Textdateien\n\n\n\n\n\n\n\n\n\nEinstellung\nWert\nBedeutung\n\n\n\n\nX-Feld\nx_mp_100m\nOstwert des Zellmittelpunkts\n\n\nY-Feld\ny_mp_100m\nNordwert des Zellmittelpunkts\n\n\nGeometrie-KBS\nEPSG:3035 (ETRS89 / LAEA Europe)\nBezugssystem der Koordinaten in der CSV\n\n\nZellkennung\nGITTER_ID_100m\nEindeutiger Schlüssel, der später Punkte und Zellen verbindet\n\n\nEinwohnerzahl\nEinwohner\nGewicht des Punkts in der Versorgungsquote\n\n\n\n\n\n\n\n\n\nTippZwei Koordinatenbezugssysteme\n\n\n\nEPSG:3035 beim Import, weil so die X/Y-Werte in der CSV definiert sind. EPSG:25832 für die Abstandsrechnung, nachdem die Punkte tatsächlich reprojiziert wurden. Wenn die Punkte am falschen Ort liegen, prüft zuerst das Quell-KBS und die Reihenfolge der X/Y-Felder. Ein anderes KBS zuzuweisen verschiebt die Interpretation der Koordinaten. Eine Reprojektion rechnet die Koordinaten um.\n\n\n\n\nAuf Marburg eingrenzen und Attribute vorbereiten\n\nDeaktiviert die Darstellung des bundesweiten Zensuslayers. Öffnet Nach Position extrahieren (native:extractbylocation). Eingabe ist der CSV-Punktlayer, Vergleichslayer marburg, Prädikat schneidet / intersect. So werden Mittelpunkte im Stadtpolygon einschließlich seines Randes übernommen. Die Ausgabe bleibt zunächst in EPSG:3035. Zoomt auf marburg und schaltet die Ausgabe ein. Ihr solltet jetzt nur die Punktmenge für Marburg sehen.\nSucht Nach Ausdruck extrahieren und übernehmt nur Datensätze mit numerischer, nicht negativer Einwohnerzahl. Verwendet den folgenden Ausdruck. Haltet fest, wenn Einträge beim Filtern wegfallen. Die entfernten Werte gehen als fehlende Information weder in den Zähler noch in den Nenner ein.\nregexp_match(trim(to_string(\"Einwohner\")), '^[0-9]+$') &gt; 0\nÖffnet Felder überarbeiten (native:refactorfields) für die gefilterten Punkte. Lasst genau diese beiden Fachfelder stehen. Ändert in der Tabelle des Werkzeugs bei Bedarf Namen, Typ und Ausdruck. Speichert das Ergebnis als zensus_marburg_3035.\n\n\n\nAusgabefeld\nTyp\nAusdruck\n\n\n\n\nzelle_id\nText\n\"GITTER_ID_100m\"\n\n\new\nGanzzahl\nto_int(\"Einwohner\")\n\n\n\nÖffnet die Attributtabelle. Prüft an einigen Zeilen, ob zelle_id gefüllt ist und ew als Zahl erscheint. Notiert die Objektanzahl. Zählt bei der Auswertung später Einwohner, da ein Punkt für die gesamte Bevölkerung seiner Zelle steht.\n\n\n\nEinen Punktlayer für die Rechnung und einen Polygonlayer für die Karte erzeugen\n\nSucht Layer reprojizieren (native:reprojectlayer). Eingabe zensus_marburg_3035, Ziel-KBS EPSG:25832. Speichert das Ergebnis als zensus_punkte.\nSucht Geometrie nach Ausdruck (native:geometrybyexpression). Eingabe ist wieder zensus_marburg_3035. Wählt als Ausgabegeometrie Polygon und verwendet bounds(buffer($geometry, 50)). Damit entstehen im ursprünglichen Zensus-KBS quadratische Zellen mit 100 m Seitenlänge. Speichert das Ergebnis als zensus_zellen. zensus_punkte und zensus_zellen müssen dieselben Zell-IDs und Einwohnerzahlen enthalten. Für die Karte übertragen wir die Punktentscheidung per zelle_id auf das jeweilige Quadrat.",
+    "objectID": "content/gruenzugang/slides/03-vergleich.html#aus-einzelnen-befehlen-wird-ein-ablauf",
+    "href": "content/gruenzugang/slides/03-vergleich.html#aus-einzelnen-befehlen-wird-ein-ablauf",
+    "title": "Grünzugang",
+    "section": "Aus einzelnen Befehlen wird ein Ablauf",
+    "text": "Aus einzelnen Befehlen wird ein Ablauf\n\nParks filtern → puffern → Zellmittelpunkte zuordnen → 0 oder 1 setzen → auf Zellen übertragen → Ansatz benennen\n\nGebt euren Filterbefehl und die fünf Aufrufe aus dem Befehlsblatt in den KI-Chat. Die Ausgabe des ersten Schritts wird zur Eingabe des Puffers.\n\nZeigt den kopierten Befehl einer Gruppe. Hebt darin die Flächenschwelle und den temporären Layerbezug hervor. Wenn Gruppen nach einem kurzen Versuch steckenbleiben, gebt die Fassung aus scripts/gruenzugang_qgis.py frei und lasst sie den Rechenkern markieren.",
     "crumbs": [
       "Grünzugang",
-      "Umsetzung"
+      "Teil 3 – Vom Klick zum Skript"
     ]
   },
   {
-    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b3-osm-parks-laden-und-flächen-messen",
-    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b3-osm-parks-laden-und-flächen-messen",
-    "title": "Grünzugang · Umsetzung",
-    "section": "B3 · OSM-Parks laden und Flächen messen",
-    "text": "B3 · OSM-Parks laden und Flächen messen\n\nInstalliert bei Bedarf QuickOSM über Erweiterungen → Erweiterungen verwalten und installieren…. Öffnet Vektor → QuickOSM → QuickOSM und wechselt zur Schnellabfrage / Quick Query. Wählt Schlüssel leisure, Wert park, räumliche Auswahl Layerausdehnung / Layer extent und den Layer rechengebiet. Führt die Abfrage aus. Verwendet den Ergebnislayer mit Polygonen bzw. Multipolygonen. Speichert diesen Datenstand für beide Läufe. QuickOSM-Dokumentation\nÖffnet Geometrien reparieren (native:fixgeometries) auf dem Parklayer und anschließend Layer reprojizieren mit Ziel-KBS EPSG:25832. Öffnet Nach Position extrahieren. Eingabe sind die reprojizierten Parks, Vergleichslayer rechengebiet, Prädikat schneidet / intersect. Dadurch bleiben die berührenden Parks als vollständige Objekte erhalten.\nÖffnet Nach Ausdruck extrahieren. Schließt Parks mit access=no oder access=private aus. Der Ausdruck liest access sowohl aus einem eigenen Feld als auch aus den von QuickOSM mitgelieferten other_tags. Parks ohne Zugangstag bleiben als potenziell zugänglich in der Auswahl.\ncoalesce(\n  nullif(attribute(@feature, 'access'), ''),\n  map_get(hstore_to_map(coalesce(attribute(@feature, 'other_tags'), '')), 'access'),\n  ''\n) NOT IN ('no', 'private')\nSucht Feldrechner in der Werkzeugkiste (native:fieldcalculator). Ergänzt flaeche_m2 als Dezimalzahl mit area($geometry). Das misst die Fläche des vollständigen OSM-Objekts in Quadratmetern im Layer-KBS EPSG:25832. Speichert das Ergebnis als parks. Für die Mindestgröße zählt jedes Parkobjekt einzeln.\n\nDie OSM-Klasse bildet kartierte Parks ab. Ein fehlendes Zugangstag lässt den tatsächlichen Zugang offen. Dokumentiert Abfrage, Abrufdatum und Lizenz sowie den Stand der Gemeindegrenze und des Zensus. OpenStreetMap-Lizenz und Namensnennung",
+    "objectID": "content/gruenzugang/slides/03-vergleich.html#zuerst-ref-wiederholen",
+    "href": "content/gruenzugang/slides/03-vergleich.html#zuerst-ref-wiederholen",
+    "title": "Grünzugang",
+    "section": "Zuerst REF wiederholen",
+    "text": "Zuerst REF wiederholen\nFührt das Skript im Editor der QGIS-Python-Konsole mit 10.000 m² und 300 m aus. Das Ergebnis heißt REF_TEST.\n\ngruenzugang_pruefen.py vergleicht 1.913 Zell-IDs mit REF. Erwartet werden dieselben IDs, dieselben Einwohnerzahlen und dieselbe Entscheidung für jede Zelle.\n\nPrüffrage: Warum können zwei gleich große Gesamtquoten zu verschiedenen Karten gehören?",
     "crumbs": [
       "Grünzugang",
-      "Umsetzung"
+      "Teil 3 – Vom Klick zum Skript"
     ]
   },
   {
-    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b4-ref-einmal-mit-den-qgis-werkzeugen-rechnen",
-    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b4-ref-einmal-mit-den-qgis-werkzeugen-rechnen",
-    "title": "Grünzugang · Umsetzung",
-    "section": "B4 · REF einmal mit den QGIS-Werkzeugen rechnen",
-    "text": "B4 · REF einmal mit den QGIS-Werkzeugen rechnen\nVerwendet parks, zensus_punkte und zensus_zellen aus B2 und B3. Führt die Werkzeuge in dieser Reihenfolge aus. Gebt temporären Ausgaben im Layerfenster den angegebenen Namen, damit ihr sie im nächsten Dialog wiederfindet. Für REF gelten 1 ha = 10.000 m² und 300 m Luftlinie. Van den Bosch et al., „Conclusions“\n\n\n\n\n\n\n\n\nWerkzeug\nEingaben und Einstellungen\nAusgabe\n\n\n\n\nNach Ausdruck extrahieren (native:extractbyexpression)\nparks. Ausdruck \"flaeche_m2\" &gt;= 10000.\nref_parks\n\n\nPuffer (native:buffer)\nref_parks. Distanz 300 m, Segmente 20, Ergebnis auflösen aus. So bleibt flaeche_m2 erhalten.\nref_puffer\n\n\nAttribute nach Position verknüpfen (native:joinattributesbylocation)\nEingabe zensus_punkte, Vergleichslayer ref_puffer. Prädikat schneidet / intersect. Nur flaeche_m2 übernehmen, Präfix park_. Erstes passendes Objekt (1:1) wählen. Punkte ohne Treffer behalten.\nref_treffer\n\n\nFeldrechner (native:fieldcalculator)\nref_treffer. Neues Ganzzahlfeld versorgt, Ausdruck if(\"park_flaeche_m2\" IS NULL, 0, 1).\nref_punkte\n\n\nAttribute nach Feldwert verknüpfen (native:joinattributestable)\nEingabe zensus_zellen, zweiter Layer ref_punkte. Auf beiden Seiten zelle_id, nur versorgt übernehmen. Präfix leer. Erstes passendes Objekt (1:1) wählen. Alle Zellen behalten.\nREF_roh\n\n\nFeldrechner (native:fieldcalculator)\nREF_roh. Neues Textfeld ansatz, Ausdruck 'REF'.\nREF\n\n\n\nSpeichert REF im GeoPackage daten/gruenzugang.gpkg. Kontrolliert im Ergebnis eine Zelle mit versorgt = 1 und eine mit versorgt = 0, falls beide vorkommen. Im räumlichen Join zählt ein Zellmittelpunkt bei überlappenden Puffern genau einmal. Im letzten Join zeigt NULL eine fehlende Zuordnung per Zell-ID an. QGIS-Dokumentation zu räumlichen und tabellarischen Verknüpfungen",
+    "objectID": "content/gruenzugang/slides/03-vergleich.html#jetzt-nur-die-mindestfläche-ändern",
+    "href": "content/gruenzugang/slides/03-vergleich.html#jetzt-nur-die-mindestfläche-ändern",
+    "title": "Grünzugang",
+    "section": "Jetzt nur die Mindestfläche ändern",
+    "text": "Jetzt nur die Mindestfläche ändern\nSetzt im Rechenskript 5.000 m² und WHO05 ein. Die Distanz bleibt 300 m. Prüft den Lauf mit ANSATZ = \"WHO05\" im Prüfskript.\n\n\n\nFarbe in der Vergleichskarte\nBedeutung\n\n\n\n\nGrau\nIn beiden unversorgt\n\n\nOrange\nNur WHO05\n\n\nGrün\nIn beiden versorgt\n\n\n\n\nJede in REF versorgte Zelle muss auch bei WHO05 versorgt sein.",
     "crumbs": [
       "Grünzugang",
-      "Umsetzung"
+      "Teil 3 – Vom Klick zum Skript"
     ]
   },
   {
-    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b5-befehlsprotokoll-sichern-und-who05-ableiten",
-    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b5-befehlsprotokoll-sichern-und-who05-ableiten",
-    "title": "Grünzugang · Umsetzung",
-    "section": "B5 · Befehlsprotokoll sichern und WHO05 ableiten",
-    "text": "B5 · Befehlsprotokoll sichern und WHO05 ableiten\n\nWo die Befehle stehen\n\nÖffnet in QGIS Verarbeitung → Verlauf… (Strg + Alt + H). QGIS speichert die Werkzeugaufrufe mit Parametern im Verlauf des lokalen QGIS-Profils. Sucht nach Zeitpunkt und Werkzeugnamen die sechs Aufrufe aus B4. QGIS-Dokumentation zum Verarbeitungsverlauf\nWählt je Eintrag Rechtsklick → Als Python-Befehl kopieren. Fügt die sechs processing.run(...)-Aufrufe in der Ausführungsreihenfolge in protokoll/qgis-befehle.md ein. Notiert daneben den Namen der Eingabe und der erwarteten Ausgabe aus der Tabelle. Ergänzt die QGIS-Version sowie daten/gruenzugang.gpkg mit den drei vorbereiteten Layernamen.\nPrüft im Protokoll die Werte 10000, 300, 20, die 1:1-Verknüpfung und die Namen flaeche_m2, zelle_id, versorgt. Temporäre Layer-IDs in den kopierten Befehlen gelten nur für den damaligen Lauf. Die im Protokoll notierten Ein- und Ausgaben machen ihre Funktion nachvollziehbar. QGIS-Dokumentation zum Verarbeitungsverlauf\n\n\n\nAus dem Protokoll ein Skript machen\nDie KI erhält das Befehlsprotokoll und die Layernamen. Lokale Benutzerpfade könnt ihr im geteilten Text durch den Projektordner ersetzen. Nutzt zum Beispiel diesen Auftrag:\n\nErstelle aus den unten stehenden sechs Aufrufen ein kurzes PyQGIS-Skript für die Python-Konsole im geöffneten QGIS-Projekt. Lade parks, zensus_punkte und zensus_zellen aus daten/gruenzugang.gpkg relativ zum Projektordner. Verwende die kopierten QGIS-Algorithmen und ihre Parameter. Ersetze temporäre Layer-IDs durch die Ausgaben der vorherigen processing.run-Aufrufe. Parametriere Mindestfläche, Distanz und Ansatz. Rechne WHO05 mit 5.000 m², 300 m und Ansatz WHO05. Erhalte alle Zellen, IDs, Einwohnerzahlen und die 1:1-Zuordnung. Speichere das Ergebnis getrennt als daten/WHO05.gpkg und lass das manuelle REF-Ergebnis erhalten. Nenne die Stelle, an der ich zu Prüfzwecken auf 10.000 m² und REF_TEST umstellen kann. Markiere Punkte, die anhand des Protokolls offen sind.\n\nSpeichert den überprüften Code als scripts/gruenzugang.py. Öffnet Erweiterungen → Python-Konsole → Editor anzeigen, ladet das Skript, prüft Eingabe- und Ausgabepfade und führt es aus. Für einen Testlauf mit 10000, 300 und REF_TEST wählt ihr eine eigene Ausgabedatei. Vergleicht Zellzahl und versorgt je zelle_id mit eurem manuellen REF-Ergebnis. Erst wenn die Ergebnisse übereinstimmen, setzt ihr 5.000 m² und speichert WHO05. QGIS-Dokumentation zur Python-Konsole · ISGlobal, Abs. 4\nWHO05 in der Werkzeugkiste: Öffnet die Aufrufe aus B4 per Doppelklick im Verlauf. Startet eine neue Kette mit \"flaeche_m2\" &gt;= 5000, aktualisiert in jedem Dialog den Eingabelayer auf die jeweils neue Ausgabe und setzt im letzten Feldrechner 'WHO05'. Speichert den Ergebnislayer als WHO05. QGIS-Dokumentation zum erneuten Start aus dem Verlauf · ISGlobal, Abs. 4",
+    "objectID": "content/gruenzugang/slides/03-vergleich.html#eine-orange-zelle-erklären",
+    "href": "content/gruenzugang/slides/03-vergleich.html#eine-orange-zelle-erklären",
+    "title": "Grünzugang",
+    "section": "Eine orange Zelle erklären",
+    "text": "Eine orange Zelle erklären\n\nWelcher Park kommt für diese Zelle durch die kleinere Schwelle hinzu?\nWie groß ist er und wie weit liegt er vom Zellmittelpunkt entfernt?\nWelche Aussage trägt die Modellregel für die Einwohner dieser Zelle?\n\nAbgabe: Skript, Prüfvermerk, beide Quoten und Kartenausschnitt mit der ausgewählten Zell-ID.\nBefehlsblatt und Abgabe öffnen\n\nKontrollwerte für den Paketdatenstand: REF 15.637 von 72.823 Einwohnern (21,4726 %), WHO05 17.955 von 72.823 (24,6557 %). Der Zuwachs beträgt 2.318 Einwohner oder 3,1831 Prozentpunkte.\nEin mögliches Beispiel ist die Zelle CRS3035RES100mN3077100E4235100. Ihr Mittelpunkt liegt rund 29 m vom Park Am Bismarckturm entfernt. Der Park ist rund 0,59 ha groß. Die Zelle ist in REF unversorgt und in WHO05 versorgt.",
     "crumbs": [
       "Grünzugang",
-      "Umsetzung"
-    ]
-  },
-  {
-    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b6-ergebnisse-prüfen-und-quoten-berechnen",
-    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b6-ergebnisse-prüfen-und-quoten-berechnen",
-    "title": "Grünzugang · Umsetzung",
-    "section": "B6 · Ergebnisse prüfen und Quoten berechnen",
-    "text": "B6 · Ergebnisse prüfen und Quoten berechnen\n\nÖffnet die Attributtabellen von REF und WHO05. Beide sollen dieselbe Zahl von Objekten wie zensus_zellen und eine Zeile je zelle_id haben. Die Felder ew, versorgt und ansatz müssen vorhanden sein. Prüft mit \"versorgt\" IS NULL auf fehlende Zuordnungen.\nVerknüpft REF und WHO05 mit Attribute nach Feldwert verknüpfen über zelle_id, Methode 1:1. Übernehmt aus WHO05 nur versorgt mit Präfix who_. Extrahiert mit \"versorgt\" IS NOT NULL AND \"who_versorgt\" IS NOT NULL die gemeinsam auswertbaren Zellen. Speichert sie als vergleich. QGIS-Dokumentation zur Verknüpfung nach Feldwert\nÖffnet Ansicht → Bedienfelder → Statistische Zusammenfassung. Wählt vergleich und Feld ew. Die Summe ohne Auswahl ist der gemeinsame Nenner. Wählt für REF \"versorgt\" = 1 und für WHO05 \"who_versorgt\" = 1. Aktiviert für jeden Zähler Nur ausgewählte Objekte. Bei keiner ausgewählten Zelle ist der Zähler 0. Berechnet je Variante 100 × Zähler / Nenner. Die Quote setzt einen positiven Nenner voraus. WHO05 muss bei diesem Datenstand gleich viele oder mehr Einwohner erfassen. Definition der Quote bei van den Bosch et al. · WHO05-Schwelle bei ISGlobal\nSpeichert das Projekt mit REF, WHO05 und vergleich. Für den Austausch gehören die verwendeten GeoPackages und protokoll/qgis-befehle.md in den Projektordner. Wenn euch das Skript geholfen hat, legt es ebenfalls dazu. Entfernt temporäre Layer und den bundesweiten CSV-Layer aus dem Projekt, sobald die gespeicherten Layer kontrolliert sind.",
-    "crumbs": [
-      "Grünzugang",
-      "Umsetzung"
-    ]
-  },
-  {
-    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#optional-bbsr-als-dritte-rechenvariante",
-    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#optional-bbsr-als-dritte-rechenvariante",
-    "title": "Grünzugang · Umsetzung",
-    "section": "Optional · BBSR als dritte Rechenvariante",
-    "text": "Optional · BBSR als dritte Rechenvariante\nWertet die Paare 1 ha / 300 m und 10 ha / 700 m getrennt aus. Für eine optionale gemeinsame Quote legt die Musterlösung UND als Auswertungsregel fest. BBSR 2018, Kap. 2.2, S. 26 · Beispiel einer Anwendung beider Stufen bei Grunewald et al. 2019, Tab. 1\n\nVerwendet REF als erste Stufe, sofern die Parkdaten bereits das 700-m-Rechengebiet abdecken. Andernfalls erstellt in B1 das größere Rechengebiet, wiederholt die Parkabfrage und berechnet beide Stufen auf diesem gemeinsamen Parkstand. Nutzt die Kette aus B4 mit 100000 m² und 700 m für die zweite Stufe. Speichert sie als BBSR700.\nVerknüpft den Layer der ersten Stufe mit BBSR700 über zelle_id. Kopiert versorgt aus der zweiten Stufe mit Präfix fern_. Erstellt mit Felder überarbeiten die Ganzzahlfelder stufe_300 aus \"versorgt\" und stufe_700 aus \"fern_versorgt\". Setzt ansatz auf 'BBSR' und berechnet das kombinierte Feld versorgt mit dem folgenden Ausdruck. Speichert zelle_id, ew, ansatz, versorgt und beide Stufen im Layer BBSR.\nCASE\n  WHEN \"versorgt\" = 0 OR \"fern_versorgt\" = 0 THEN 0\n  WHEN \"versorgt\" = 1 AND \"fern_versorgt\" = 1 THEN 1\n  ELSE NULL\nEND\nFür die optionale BBSR-Quote verknüpft die Ausgaben über zelle_id wie in B6. Verwendet denselben Parkstand und denselben auswertbaren Zellbestand für alle Varianten, die ihr in die optionale Vergleichstabelle aufnehmt. Behaltet die beiden Stufen für die Interpretation.",
-    "crumbs": [
-      "Grünzugang",
-      "Umsetzung"
+      "Teil 3 – Vom Klick zum Skript"
     ]
   },
   {
@@ -158,7 +136,7 @@
     "href": "content/gruenzugang/index.html",
     "title": "Themenblock 2 · Grünzugang",
     "section": "",
-    "text": "← Kursübersicht · Teil 1 – Folien · Umsetzung",
+    "text": "← Kursübersicht · Teil 1 – Folien · Umsetzung · Teil 3 – Befehlsblatt",
     "crumbs": [
       "Grünzugang",
       "Überblick"
@@ -180,7 +158,7 @@
     "href": "content/gruenzugang/index.html#wie-wir-vorgehen",
     "title": "Themenblock 2 · Grünzugang",
     "section": "Wie wir vorgehen",
-    "text": "Wie wir vorgehen\nWir lesen die beiden WHO-Fundstellen und halten fest, welche Teile der Rechenregel daraus folgen. Für beide Rechnungen verwenden wir dieselben Parkpolygone, Einwohnerzahlen und die Gemeindegrenze von Marburg. Die Entscheidung je Zelle fällt am Zellmittelpunkt. OpenStreetMap · Zensus 2022, Gitterdaten · BKG VG250\nWir klicken REF einmal in der QGIS-Werkzeugkiste durch und sichern die tatsächlichen Python-Aufrufe in protokoll/qgis-befehle.md. Für WHO05 nutzen wir dieselbe Kette mit der kleineren Mindestfläche. Wer automatisieren möchte, entwickelt aus dem Protokoll mit KI-Unterstützung ein Skript und prüft es zuerst am manuellen REF-Ergebnis. QGIS-Dokumentation zum Verarbeitungsverlauf",
+    "text": "Wie wir vorgehen\nWir lesen die beiden WHO-Fundstellen und halten fest, welche Teile der Rechenregel daraus folgen. Für beide Rechnungen verwenden wir dieselben Parkpolygone, Einwohnerzahlen und die Gemeindegrenze von Marburg. Die Entscheidung je Zelle fällt am Zellmittelpunkt. OpenStreetMap · Zensus 2022, Gitterdaten · BKG VG250\nIn Sitzung 2 erarbeiten wir die REF-Kette in der Werkzeugkiste. In Sitzung 3 starten alle mit dem vorbereiteten Marburger Projekt. Wir klicken einen Filter selbst, ergänzen dessen Python-Aufruf mit fünf vorbereiteten Befehlen und prüfen das daraus erzeugte Skript am bereitgestellten REF-Layer. Befehlsblatt und Startpaket",
     "crumbs": [
       "Grünzugang",
       "Überblick"
@@ -191,7 +169,7 @@
     "href": "content/gruenzugang/index.html#ablauf",
     "title": "Themenblock 2 · Grünzugang",
     "section": "Ablauf",
-    "text": "Ablauf\nDie Folien zu Teil A zeigen die Fundstellen und die Musterlösung. Die Umsetzung enthält alle drei Arbeitsschritte.\n\n\n\n\n\n\n\n\nSitzung\nGemeinsame Aufgabe\nErgebnis\n\n\n\n\n1 · Lesarten und Abstraktion\nREF und WHO05 aus den Fundstellen ableiten und eine Prognose vereinbaren.\nKurzes Regelblatt mit Quellen und Modellsetzungen\n\n\n2 · Umsetzung\nZensus und Parks vorbereiten, REF manuell rechnen, Befehle sichern und WHO05 ableiten.\nQGIS-Projekt, zwei Ergebnislayer und Befehlsprotokoll\n\n\n3 · Vergleich für Marburg\nQuoten und Karte vergleichen, Prognose abgleichen und Aussagegrenze benennen.\nZwei vergleichbare Quoten und eine Karte der Unterschiede",
+    "text": "Ablauf\nDie Folien zu Teil A zeigen die Fundstellen und die Musterlösung. Die Umsetzung enthält alle drei Arbeitsschritte.\n\n\n\n\n\n\n\n\nSitzung\nGemeinsame Aufgabe\nErgebnis\n\n\n\n\n1 · Lesarten und Abstraktion\nREF und WHO05 aus den Fundstellen ableiten und eine Prognose vereinbaren.\nKurzes Regelblatt mit Quellen und Modellsetzungen\n\n\n2 · Umsetzung\nZensus und Parks vorbereiten und die REF-Kette in QGIS aufbauen.\nZwischenergebnisse und nachvollziehbare Werkzeugschritte\n\n\n3 · Vom Klick zum Skript\nMit dem Startpaket einen Befehl sichern, das Skript mit REF prüfen und WHO05 rechnen.\nGeprüftes Skript, zwei Quoten und ein Kartenbeispiel",
     "crumbs": [
       "Grünzugang",
       "Überblick"
@@ -213,7 +191,7 @@
     "href": "content/gruenzugang/index.html#portfolio",
     "title": "Themenblock 2 · Grünzugang",
     "section": "Portfolio",
-    "text": "Portfolio\nGebt das gemeinsame QGIS-Projekt mit REF und WHO05, Befehlsprotokoll, Regelblatt, Karte und einer knappen Aussage zur modellierten Versorgung in Marburg ab. Ein erstelltes Skript könnt ihr dem Projektordner beilegen. Die BBSR-Rechnung und die zusätzlichen Lesebeispiele sind freiwillig.",
+    "text": "Portfolio\nGebt das QGIS-Projekt mit REF und WHO05, das verwendete Skript, den Prüfvermerk und ein Kartenbeispiel ab. Ergänzt die beiden Quoten, ihre Differenz und eine knappe Aussage zur modellierten Versorgung in Marburg. Die BBSR-Rechnung und die zusätzlichen Lesebeispiele sind freiwillig.",
     "crumbs": [
       "Grünzugang",
       "Überblick"
@@ -246,7 +224,7 @@
     "href": "content/perfekter-gipfel/arbeitsblatt/arbeitsauftrag.html#projekt-starten",
     "title": "Der perfekte Gipfel · Umsetzung",
     "section": "0 · Projekt starten",
-    "text": "0 · Projekt starten\n\nPerfekter_Gipfel_QGIS.zip herunterladen und vollständig entpacken.\nEine Arbeitskopie des entpackten Ordners erstellen. Projektdatei und Unterordner zusammenlassen.\nIn QGIS 3.44 oder neuer Perfekter_Gipfel.qgz öffnen (alternativ .qgs). Die Startansicht zeigt die Umgebung der Gipfelkandidaten A und B.\nÜber den Layerbaum zwischen Relief, Höhenlinien, Schummerung und DGM wechseln. Der Layer „Gipfelkandidaten A–F (DEM-Maxima)“ ist beim Öffnen ausgeblendet. Lasst ihn zunächst aus und schätzt das Relief selbst ein.\n\n\n\n\n\n\n\nTippQGIS: Was bedeutet hier markieren oder einzeichnen?\n\n\n\nMarkieren: Punktobjekt in einem editierbaren Vektorlayer speichern. Einzeichnen: Linienobjekt mit mehreren Stützpunkten speichern. Danach im Attributformular die Felder ausfüllen – in den vorbereiteten Arbeitslayern typ (z. B. „Verbindung A–B“), begruendung und status.\nEine Auswahl oder temporäre Skizze ist kein Ergebnis. Ergebnisse liegen als gespeicherte Objekte in den Arbeitslayern vor.\n\n\n\n\n\n\n\n\nHinweisQGIS: So speichert ihr eine neue Geometrie\n\n\n\n\nDen richtigen Layer im Layerfenster anklicken.\nÜber das Stiftsymbol „Bearbeitungsmodus umschalten“ die Bearbeitung einschalten.\n„Punktobjekt hinzufügen“ bzw. „Linienobjekt hinzufügen“ wählen.\nPunkt: einmal in die Karte klicken. Linie: mit Linksklicks Stützpunkte setzen, mit Rechtsklick abschließen.\nIm Attributformular typ und begruendung eintragen (in eigenen Layern die dort angelegten Felder) und bestätigen.\nLayeränderungen speichern und den Bearbeitungsmodus beenden. Zusätzlich das QGIS-Projekt speichern (Strg+S).\n\nWenn die Werkzeuge fehlen: Ansicht → Werkzeugkästen → Digitalisierung einschalten. Layeränderungen und Projektänderungen sind zwei verschiedene Speicherungen.",
+    "text": "0 · Projekt starten\n\nPerfekter_Gipfel_QGIS.zip herunterladen und vollständig entpacken.\nEine Arbeitskopie des entpackten Ordners erstellen. Projektdatei und Unterordner zusammenlassen.\nIn QGIS 3.44 oder neuer Perfekter_Gipfel.qgz öffnen (alternativ .qgs). Die Startansicht zeigt die Umgebung der Gipfelkandidaten A und B.\nÜber den Layerbaum zwischen Relief, Höhenlinien, Schummerung und DGM wechseln. Der Layer „Gipfelkandidaten A–F (DEM-Maxima)“ ist beim Öffnen ausgeblendet. Lasst ihn zunächst aus und schätzt das Relief selbst ein.\n\n\n\n\n\n\n\nTippQGIS: Was bedeutet hier markieren oder einzeichnen?\n\n\n\nMarkieren: Punktobjekt in einem editierbaren Vektorlayer speichern. Einzeichnen: Linienobjekt mit mehreren Stützpunkten speichern. Danach im Attributformular die Felder ausfüllen – in den vorbereiteten Arbeitslayern typ (z. B. „Verbindung A–B“), begruendung und status.\nIm Schartenlayer stehen hoehe_m, begruendung und status zur Verfügung. Speichert die Ergebnisse als Objekte in den Arbeitslayern.\n\n\n\n\n\n\n\n\nHinweisQGIS: So speichert ihr eine neue Geometrie\n\n\n\n\nDen richtigen Layer im Layerfenster anklicken.\nÜber das Stiftsymbol „Bearbeitungsmodus umschalten“ die Bearbeitung einschalten.\n„Punktobjekt hinzufügen“ bzw. „Linienobjekt hinzufügen“ wählen.\nPunkt: einmal in die Karte klicken. Linie: mit Linksklicks Stützpunkte setzen, mit Rechtsklick abschließen.\nIm Attributformular die Begründung eintragen und bestätigen. Bei einer Verbindung typ, bei einer Scharte die geschätzte hoehe_m ergänzen, sobald sie begründet ist.\nLayeränderungen speichern und den Bearbeitungsmodus beenden. Zusätzlich das QGIS-Projekt speichern (Strg+S).\n\nWenn die Werkzeuge fehlen: Ansicht → Werkzeugkästen → Digitalisierung einschalten. Layeränderungen und Projektänderungen sind zwei verschiedene Speicherungen.",
     "crumbs": [
       "Der perfekte Gipfel",
       "Umsetzung"
@@ -345,7 +323,7 @@
     "href": "content/perfekter-gipfel/arbeitsblatt/arbeitsauftrag.html#ausführen",
     "title": "Der perfekte Gipfel · Umsetzung",
     "section": "Ausführen",
-    "text": "Ausführen\n\n\n\n\n\n\n\nEingabe\nEinstellung für dieses Projekt\n\n\n\n\nDGM\ndgm_10m\n\n\nGipfelpunkte\nGipfelkandidaten A–F (DEM-Maxima) oder euer Layer eigene_gipfel\n\n\nGipfelmaske\nLeer lassen (Vertiefung, siehe unten)\n\n\nFangradius\n3 Zellen: Punkte werden auf die höchste Zelle im Umkreis von 30 m gesetzt\n\n\nMindesthöhenunterschied\n0 m; nur bei begründeter Höhentoleranz erhöhen\n\n\nRaster-Nachbarschaft\n8er-Nachbarschaft, sofern diagonale Verbindungen gelten sollen\n\n\nAusgabe\nGeoPackage im Arbeitsordner, z. B. daten/perfect_peak_ergebnis.gpkg\n\n\n\nEin geklickter Gipfelpunkt trifft selten genau die höchste Rasterzelle. Liegt er nur eine Zelle daneben, wäre die Nachbarzelle „höheres Gelände“ in 10 m Entfernung. Das Tool setzt jeden Punkt deshalb auf die höchste Zelle im Fangradius und gibt die Verschiebung als snap_m aus; der Ausgabepunkt liegt auf der analysierten Zelle. Ist auch diese Zelle kein lokales Maximum, lautet der Status not_local_maximum: Punkt prüfen oder Fangradius begründet erhöhen.\n\n\n\n\n\n\nHinweisVertiefung: Gipfelmaske statt Punkte\n\n\n\n\n\nStatt einzelner Punkte kann das Tool alle positiven Bereiche einer Gipfelmaske auswerten; zusammenhängende Zellen werden zu einem Kandidaten mit der höchsten Zelle als Gipfelpunkt zusammengefasst. Wenn beide Eingaben gesetzt sind, haben die Punkte Vorrang.\nDie Maske ist keine technische Nebenbedingung, sondern die fachliche Definition: Welche lokalen Maxima, Mindesthöhen, Plateaus oder Ausschlüsse gelten? Für lokale Maxima braucht ihr einen Maximumfilter, etwa GRASS → r.neighbors mit Methode maximum und Fenstergröße 31 (sofern der GRASS-Anbieter in eurer QGIS-Installation verfügbar ist). Anschließend markiert der Rasterrechner die Zellen, deren Höhe dem gefilterten Maximum entspricht. DGM und Maske müssen dasselbe Rastergitter besitzen.\n\n\n\nAlle Daten benötigen ein projiziertes KBS mit Meter-Einheiten; Gipfelpunkte müssen auf gültigen DGM-Zellen liegen.",
+    "text": "Ausführen\n\n\n\n\n\n\n\nEingabe\nEinstellung für dieses Projekt\n\n\n\n\nDGM\ndgm_10m\n\n\nGipfelpunkte\nGipfelkandidaten A–F (DEM-Maxima) oder euer Layer eigene_gipfel\n\n\nGipfelmaske\nLeer lassen (Vertiefung, siehe unten)\n\n\nFangradius\n3 Zellen je Zeile und Spalte. Das Suchfenster umfasst bis zu 7 × 7 Zellen.\n\n\nMindesthöhenunterschied\n0 m; nur bei begründeter Höhentoleranz erhöhen\n\n\nRaster-Nachbarschaft\n8er-Nachbarschaft, sofern diagonale Verbindungen gelten sollen\n\n\nAusgabe\nGeoPackage im Arbeitsordner, z. B. daten/perfect_peak_ergebnis.gpkg\n\n\n\nEin geklickter Gipfelpunkt trifft selten genau die höchste Rasterzelle. Liegt er nur eine Zelle daneben, wäre die Nachbarzelle „höheres Gelände“ in 10 m Entfernung. Das Tool setzt jeden Punkt deshalb auf die höchste Zelle im Fangradius und gibt die Verschiebung als snap_m aus; der Ausgabepunkt liegt auf der analysierten Zelle. Ist auch diese Zelle kein lokales Maximum, lautet der Status not_local_maximum: Punkt prüfen oder Fangradius begründet erhöhen.\n\n\n\n\n\n\nHinweisVertiefung: Gipfelmaske statt Punkte\n\n\n\n\n\nStatt einzelner Punkte kann das Tool alle positiven Bereiche einer Gipfelmaske auswerten; zusammenhängende Zellen werden zu einem Kandidaten mit der höchsten Zelle als Gipfelpunkt zusammengefasst. Wenn beide Eingaben gesetzt sind, haben die Punkte Vorrang.\nDie Maske ist keine technische Nebenbedingung, sondern die fachliche Definition: Welche lokalen Maxima, Mindesthöhen, Plateaus oder Ausschlüsse gelten? Für lokale Maxima braucht ihr einen Maximumfilter, etwa GRASS → r.neighbors mit Methode maximum und Fenstergröße 31 (sofern der GRASS-Anbieter in eurer QGIS-Installation verfügbar ist). Anschließend markiert der Rasterrechner die Zellen, deren Höhe dem gefilterten Maximum entspricht. DGM und Maske müssen dasselbe Rastergitter besitzen.\n\n\n\nDas DGM benötigt ein projiziertes KBS mit Meter-Einheiten. Der Gipfellayer benötigt Einzelpunkte mit gültigem KBS. Das Tool transformiert sie für die Berechnung bei Bedarf ins DGM-KBS. Ein Punkt muss auf einer gültigen DGM-Zelle liegen.",
     "crumbs": [
       "Der perfekte Gipfel",
       "Umsetzung"
@@ -356,7 +334,7 @@
     "href": "content/perfekter-gipfel/arbeitsblatt/arbeitsauftrag.html#ergebnisfelder",
     "title": "Der perfekte Gipfel · Umsetzung",
     "section": "Ergebnisfelder",
-    "text": "Ergebnisfelder\n\n\n\n\n\n\n\nFeld\nBedeutung\n\n\n\n\npp_id\nVom Tool vergebene Kennung; bei Maskeneingabe die einzige Kandidatenkennung\n\n\nsnap_m\nVerschiebung vom eingegebenen Punkt zur analysierten Gipfelzelle\n\n\npeak_h_m\nHöhe der Gipfelzelle im DGM\n\n\nrand_m\nEntfernung der Gipfelzelle zum DGM-Rand\n\n\ndominanz_m\nKürzeste Zellzentrumdistanz zu höherem Gelände innerhalb des DGM\n\n\nscharte_lo / scharte_hi\nUntere bzw. obere Grenze der aus Rasterstufen bestimmten Schartenhöhe\n\n\nprom_lo_m / prom_hi_m\nDaraus folgendes Prominenzintervall\n\n\ne_art_lo / e_art_hi\nE-Wert-Intervall nach der Formel des Panoramaartikels\n\n\ne_code_lo / e_code_hi\nE-Wert-Intervall nach der tatsächlich ausgeführten Verzweigung des historischen R-Codes\n\n\ne_note\nDokumentiert den Unterschied zwischen Artikel- und Code-Regel\n\n\npp_status\nGültigkeit des Ergebnisses\n\n\n\nok bedeutet: Dominanz und Scharte sind innerhalb des DGM bestimmt. edge_relevant bedeutet: Die Fläche des Gipfels knapp oberhalb der Scharte berührt den DGM-Rand, oder der Rand liegt näher als das gefundene höhere Gelände (rand_m &lt; dominanz_m). Außerhalb der Daten könnte dann eine höhere Verbindung oder näheres höheres Gelände liegen; das Ergebnis ist nur ausschnittsbezogen. no_higher_terrain_in_dem, not_local_maximum, outside_dem und nodata_cell sind keine Nullwerte, sondern begründete offene Ergebnisse.",
+    "text": "Ergebnisfelder\n\n\n\n\n\n\n\nFeld\nBedeutung\n\n\n\n\npp_id\nVom Tool vergebene Kennung; bei Maskeneingabe die einzige Kandidatenkennung\n\n\nsnap_m\nVerschiebung vom eingegebenen Punkt zur analysierten Gipfelzelle\n\n\npeak_h_m\nHöhe der Gipfelzelle im DGM\n\n\nrand_m\nEntfernung der Gipfelzelle zum DGM-Rand\n\n\ndominanz_m\nKürzeste Zellzentrumdistanz zu höherem Gelände innerhalb des DGM\n\n\nscharte_lo / scharte_hi\nUntere bzw. obere Grenze der aus Rasterstufen bestimmten Schartenhöhe\n\n\nprom_lo_m / prom_hi_m\nDaraus folgendes Prominenzintervall\n\n\ne_art_lo / e_art_hi\nE-Wert-Intervall nach der Formel des Panoramaartikels\n\n\ne_code_lo / e_code_hi\nE-Wert-Intervall nach der tatsächlich ausgeführten Verzweigung des historischen R-Codes\n\n\ne_note\nDokumentiert den Unterschied zwischen Artikel- und Code-Regel\n\n\npp_status\nGültigkeit des Ergebnisses\n\n\n\nok bedeutet, dass Dominanz und Scharte innerhalb des DGM bestimmt sind. edge_relevant markiert eine mögliche Abhängigkeit vom DGM-Rand oder von NoData-Lücken. Die Fläche knapp oberhalb der Scharte berührt eine solche Grenze, oder die Grenze liegt näher als das gefundene höhere Gelände. no_higher_terrain_in_dem, not_local_maximum, outside_dem und nodata_cell kennzeichnen offene Ergebnisse.\nVorhandene Eingabefelder mit Namen von Ergebnisfeldern erhalten in der Ausgabe den Zusatz _input, beispielsweise dominanz_m_input. Darin bleiben die ursprünglichen Werte erhalten. Die neu berechnete Dominanz steht in dominanz_m.",
     "crumbs": [
       "Der perfekte Gipfel",
       "Umsetzung"
@@ -510,7 +488,7 @@
     "href": "content/perfekter-gipfel/index.html#material",
     "title": "Themenblock 1 · Der perfekte Gipfel",
     "section": "Material",
-    "text": "Material\n\nPanoramaartikel (DAV Panorama 2/2012, S. 112–117)\nQGIS-Projekt Perfekter_Gipfel_QGIS.zip mit Geländemodell, Schummerung, Höhenlinien und PyQGIS-Tool – Anleitung in der Umsetzung",
+    "text": "Material\n\nPanoramaartikel (DAV Panorama 2/2012, S. 112–117)\nQGIS-Projekt Perfekter_Gipfel_QGIS.zip mit Geländemodell, Schummerung und Höhenlinien\nPyQGIS-Tool perfect_peak_metrics.py zum separaten Download. Die Installation steht in der Umsetzung.",
     "crumbs": [
       "Der perfekte Gipfel",
       "Überblick"
@@ -552,7 +530,7 @@
     "href": "index.html#drei-themenblöcke",
     "title": "Geoinformatik Basiskurs",
     "section": "Drei Themenblöcke",
-    "text": "Drei Themenblöcke\n\n\n\nBlock\nLeitfrage\nInhalte\n\n\n\n\n1 · Gipfel / Seven Summits\nWas zählt als eigenständiger Gipfel?\nDigitale Geländemodelle, Auflösung und Maßstab; lokale Maxima, Scharten und Prominenz; Vergleich unterschiedlicher Gipfeldefinitionen.\n\n\n2 · Grünzugang / 15-Minuten-Stadt\nBedeutet räumliche Nähe auch Zugang?\nREF und WHO05 gemeinsam in QGIS vergleichen. Fußwege und weitere Ansätze stehen als freiwillige Vertiefungen bereit.\n\n\n3 · Raumkonstruktion\nWie entstehen unterschiedliche Räume durch Wahrnehmung, Nutzung und Modellierung?\nSichtbarkeit, Erreichbarkeit und Angsträume; Einfluss von Sichtlinien, Barrieren und bewerteten Widerständen. Vergleich verschiedener Perspektiven und Annahmen.",
+    "text": "Drei Themenblöcke\n\n\n\nBlock\nLeitfrage\nInhalte\n\n\n\n\n1 · Gipfel / Seven Summits\nWas zählt als eigenständiger Gipfel?\nDigitale Geländemodelle, Auflösung und Maßstab; lokale Maxima, Scharten und Prominenz; Vergleich unterschiedlicher Gipfeldefinitionen.\n\n\n2 · Grünzugang / 15-Minuten-Stadt\nBedeutet räumliche Nähe auch Zugang?\nREF und WHO05 gemeinsam in QGIS vergleichen. Die BBSR-Rechnung und die Lektüre zu Fußwegen sind freiwillig.\n\n\n3 · Raumkonstruktion\nWie entstehen unterschiedliche Räume durch Wahrnehmung, Nutzung und Modellierung?\nGeplant: Sichtbarkeit, Erreichbarkeit und Angsträume. Materialien folgen.",
     "crumbs": [
       "Geoinformatik Basiskurs"
     ]
@@ -688,11 +666,11 @@
     ]
   },
   {
-    "objectID": "content/perfekter-gipfel/slides/01-konzept.html#nicht-code-sondern-eine-nachvollziehbare-regel",
-    "href": "content/perfekter-gipfel/slides/01-konzept.html#nicht-code-sondern-eine-nachvollziehbare-regel",
+    "objectID": "content/perfekter-gipfel/slides/01-konzept.html#eine-nachvollziehbare-rechenregel",
+    "href": "content/perfekter-gipfel/slides/01-konzept.html#eine-nachvollziehbare-rechenregel",
     "title": "Der perfekte Gipfel",
-    "section": "Nicht Code, sondern eine nachvollziehbare Regel",
-    "text": "Nicht Code, sondern eine nachvollziehbare Regel\n\n\nEingaben\nDGM, Gipfelpunkt oder Gipfelmaske\n\n\nParameter\nHöhentoleranz, Nachbarschaft, Stufenweite\n\n\nErgebnis\nDominanz, Schartenintervall, Prominenz, \\(E\\)\n\n\nAbbruchregel\nSuche endet, wenn der Übergang „getrennt/verbunden“ eingegrenzt ist\n\n\n\nEine gute Umsetzung zeigt Eingaben, Parameter, Ergebnis und Abbruchregel – unabhängig davon, ob sie geklickt, modelliert oder programmiert wurde.",
+    "section": "Eine nachvollziehbare Rechenregel",
+    "text": "Eine nachvollziehbare Rechenregel\n\n\nEingaben\nDGM, Gipfelpunkt oder Gipfelmaske\n\n\nParameter\nFangfenster, Höhentoleranz, Nachbarschaft\n\n\nErgebnis\nDominanz, Schartenintervall, Prominenz, \\(E\\)\n\n\nAbbruchregel\nSuche endet, wenn der Übergang „getrennt/verbunden“ eingegrenzt ist\n\n\n\nEine gute Umsetzung zeigt Eingaben, Parameter, Ergebnis und Abbruchregel – unabhängig davon, ob sie geklickt, modelliert oder programmiert wurde.",
     "crumbs": [
       "Der perfekte Gipfel",
       "Teil 1 – Konzept"
@@ -988,8 +966,19 @@
     "objectID": "content/gruenzugang/slides/01-quellen-abstraktion.html#optionaler-quellenblick",
     "href": "content/gruenzugang/slides/01-quellen-abstraktion.html#optionaler-quellenblick",
     "title": "Grünzugang",
-    "section": "Welche GIS-Operationen fehlen?",
-    "text": "Welche GIS-Operationen fehlen?\n\nFreiwillige Auflösung zur Quellenlektüre\n\n\n\n\nKriterium\nZusätzliche Daten\nMögliche GIS-Umsetzung\n\n\n\n\n3 Bäume in Sichtweite. Konijnendijk, „The 3 trees“\nBaumstandorte, Blickpunkte, Gebäude- und Geländehöhen\nSichtlinien von Wohnung, Schule und Arbeitsplatz prüfen. Sichtbare Bäume je Blickpunkt zählen.\n\n\n30 % Kronendeckung. Konijnendijk, „The 30%“\nBaumkronenflächen und Quartiersgrenzen\nKronen mit Quartiersgrenzen verschneiden. Bedeckte Fläche durch Quartiersfläche teilen.\n\n\n300 m bis zum öffentlichen Grün. Konijnendijk, „The 300 m“\nWohnorte, Grünflächen, Zugänge und Fußwegenetz\nAls Modellsetzung den kürzesten Fußweg zum nächsten Zugang rechnen und mit 300 m vergleichen.\n\n\nBfN · Erreichbarkeit. Blum et al. 2024, Abb. 3\nFußwegenetz, Zugänge, geeignete Grünflächen, Einwohner\nJe Wohnort erreichbare Flächen bis 500 m Fußweg summieren. Bei insgesamt über 1 ha Einwohner als versorgt zählen.\n\n\nBfN · Versorgung. Blum et al. 2024, Abb. 3\nGeeignete Grünflächen, Einwohner, räumliche Bezugseinheit und Wegeentfernungen\nAnrechenbare Grünfläche in m² je Bezugseinheit summieren und durch ihre Einwohnerzahl teilen. Für Wohngebietsgrün gelten 6 m² je Einwohner bei max. 500 m Fußweg.\n\n\n\n\nFür die Sichtanalyse müssten wir Blickhöhe und Hindernisse festlegen. Für beide Fußwegmodelle müssten wir dokumentieren, welche Eingänge und Wege tatsächlich nutzbar sind.",
+    "section": "Welche GIS-Operationen fehlen für 3-30-300?",
+    "text": "Welche GIS-Operationen fehlen für 3-30-300?\n\nFreiwillige Auflösung zur Quellenlektüre\n\n\n\n\nKriterium\nZusätzliche Daten\nMögliche GIS-Umsetzung\n\n\n\n\n3 Bäume in Sichtweite. Konijnendijk, „The 3 trees“\nBaumstandorte, Blickpunkte, Gebäude- und Geländehöhen\nSichtlinien von Wohnung, Schule und Arbeitsplatz prüfen. Sichtbare Bäume je Blickpunkt zählen.\n\n\n30 % Kronendeckung. Konijnendijk, „The 30%“\nBaumkronenflächen und Quartiersgrenzen\nKronen mit Quartiersgrenzen verschneiden. Bedeckte Fläche durch Quartiersfläche teilen.\n\n\n300 m bis zum öffentlichen Grün. Konijnendijk, „The 300 m“\nWohnorte, Grünflächen, Zugänge und Fußwegenetz\nAls Modellsetzung den kürzesten Fußweg zum nächsten Zugang rechnen und mit 300 m vergleichen.\n\n\n\nFür die Sichtanalyse müssten wir Blickhöhe und Hindernisse festlegen.",
+    "crumbs": [
+      "Grünzugang",
+      "Teil 1 – Lesarten und Abstraktion"
+    ]
+  },
+  {
+    "objectID": "content/gruenzugang/slides/01-quellen-abstraktion.html#welche-gis-operationen-fehlen-für-bfn",
+    "href": "content/gruenzugang/slides/01-quellen-abstraktion.html#welche-gis-operationen-fehlen-für-bfn",
+    "title": "Grünzugang",
+    "section": "Welche GIS-Operationen fehlen für BfN?",
+    "text": "Welche GIS-Operationen fehlen für BfN?\n\n\n\nKriterium\nZusätzliche Daten\nMögliche GIS-Umsetzung\n\n\n\n\nBfN · Erreichbarkeit. Blum et al. 2024, Abb. 3\nFußwegenetz, Zugänge, geeignete Grünflächen, Einwohner\nJe Wohnort erreichbare Flächen bis 500 m Fußweg summieren. Bei insgesamt über 1 ha Einwohner als versorgt zählen.\n\n\nBfN · Versorgung. Blum et al. 2024, Abb. 3\nGeeignete Grünflächen, Einwohner, räumliche Bezugseinheit und Wegeentfernungen\nAnrechenbare Grünfläche in m² je Bezugseinheit summieren und durch ihre Einwohnerzahl teilen. Für Wohngebietsgrün gelten 6 m² je Einwohner bei max. 500 m Fußweg.\n\n\n\n\nFür die Fußwegmodelle dokumentieren wir, welche Eingänge und Wege tatsächlich nutzbar sind.",
     "crumbs": [
       "Grünzugang",
       "Teil 1 – Lesarten und Abstraktion"
@@ -1022,7 +1011,7 @@
     "href": "content/gruenzugang/slides/01-quellen-abstraktion.html#die-referenz-durchdekliniert",
     "title": "Grünzugang",
     "section": "Die Referenz, durchdekliniert",
-    "text": "Die Referenz, durchdekliniert\nWHO-Indikator nach van den Bosch et al. (2016), Methods und Conclusions\n\n\n\n\nBegriff\nKriterium\nRepräsentation\nOperation\n\n\n\n\nGrün\nstädtische Grünfläche\nöffentlich, ≥ 1 ha\nOSM-Polygone ausgewählter Klassen\nAusdruck, Fläche, Filter\n\n\nEntfernung\nNähe\n300 m Luftlinie bis zum Rand\nPufferzone um die Flächen\nPuffer 300 m\n\n\nBevölkerung\nBewohnerinnen und Bewohner\nWohnort innerhalb der Zone\nZensus 2022, 100-m-Gitter\nLage-Abfrage Zellmittelpunkt\n\n\nErgebnis\nZugang\nAnteil der Bevölkerung\nSumme der Einwohner\nversorgt / alle",
+    "text": "Die Referenz, durchdekliniert\nWHO-Indikator nach van den Bosch et al. (2016), Methods und Conclusions\n\n\n\n\nBegriff\nKriterium\nRepräsentation\nOperation\n\n\n\n\nGrün\nstädtische Grünfläche\nöffentlich, ≥ 1 ha\nOSM-Parks mit leisure=park\nAusdruck, Fläche, Filter\n\n\nEntfernung\nNähe\n300 m Luftlinie bis zum Rand\nPufferzone um die Flächen\nPuffer 300 m\n\n\nBevölkerung\nBewohnerinnen und Bewohner\nWohnort innerhalb der Zone\nZensus 2022, 100-m-Gitter\nLage-Abfrage Zellmittelpunkt\n\n\nErgebnis\nZugang\nAnteil der Bevölkerung\nSumme der Einwohner\nversorgt / alle",
     "crumbs": [
       "Grünzugang",
       "Teil 1 – Lesarten und Abstraktion"
@@ -1110,7 +1099,18 @@
     "href": "content/gruenzugang/slides/01-quellen-abstraktion.html#musterloesung-gruenzugang",
     "title": "Grünzugang",
     "section": "Musterlösung · Welche Daten gehen ein?",
-    "text": "Musterlösung · Welche Daten gehen ein?\n\n\n\nFundstelle\nBefund aus der Quelle\nUmsetzung für Marburg\n\n\n\n\nREF · van den Bosch et al., Abstract\nUrban Atlas und Bevölkerungsdaten. Standard ≥ 1 ha und ≤ 300 m bis zum Flächenrand.\nParkpolygone nach Fläche filtern und 300 m puffern.\n\n\nWHO05 · ISGlobal, Abs. 4 · Pereira Barboza et al., S. e719–e720\nISGlobal nennt 0,5 ha und 300 m. Die Studie rechnet mit Satellitengrün und Grünflächenanteilen.\nFür die zitierte Schwelle die REF-Kette mit 0,5 ha rechnen.\n\n\nBBSR, optional · Kap. 2.2, S. 26\nZwei Stufen mit 1 ha / 300 m und 10 ha / 700 m.\nBeide Stufen kartieren. UND als Regel für die optionale Vergleichsquote.\n\n\n\n\nGrün · Parkpolygone leisure=park bis 300 m über die Stadtgrenze, mit optionalem BBSR-Lauf bis 700 m. access=no oder private ausschließen. Fehlt das Tag, bleibt der Park im Modell. OSM-Daten\nBevölkerung · x_mp_100m und y_mp_100m ergeben den Wohnort-Proxy. Einwohner liefert das Gewicht je Zelle. Zensus 2022, 100-m-Gitter\nRechenbeispiel · Eine Marburger Zelle mit 40 Einwohnern liegt 250 m vom einzigen Park in Reichweite entfernt. Er hat 0,7 ha. Die 40 zählen im Nenner beider Pflichtvarianten und im Zähler von WHO05.\nZum Zensus-Import in der QGIS-Klickanleitung\n\n\nBei van den Bosch et al. stehen Indikatordefinition und Datengrundlage unter Methods, die empfohlenen Schwellen unter Conclusions. Van den Bosch et al.\nPereira Barboza et al. beschreiben unter Population and age distribution das GHSL-Bevölkerungsraster mit 250 m Zellweite und die Auswertung für Erwachsene ab 20 Jahren. Unter Exposure to green space stehen der MODIS-NDVI mit 250 m Auflösung und Grünflächenanteile aus amtlichen Landnutzungskarten. Beide Grünmaße beziehen ein 300-m-Umfeld der Rasterzellen ein. Die ISGlobal-Mitteilung liefert die Mindestgröße für unsere WHO05-Variante. Pereira Barboza et al., S. e719–e720 · ISGlobal, Abs. 4\nDas Untersuchungsgebiet ist die ganze Gemeinde Marburg (AGS 06534014). Nur Zensus-Mittelpunkte im Stadtgebiet mit gültiger Einwohnerzahl gehen in die Quote ein. Maßgeblich ist die gesamte Einwohnerzahl der jeweiligen Zelle. Die Parkflächen messen wir am vollständigen Polygon. BKG VG250 · Zensus 2022 · OSM-Daten\nBei identischen Daten ist WHO05 mindestens so hoch wie REF. BBSR mit UND ist höchstens so hoch wie REF, weil zur ersten Stufe eine zweite Bedingung hinzukommt. Grunewald et al. (2019), Tab. 1 zeigen eine Anwendung beider Distanzstufen mit ATKIS-Objektarten und einem Bevölkerungsraster. Unsere Auswertung behält stufe_300 und stufe_700 neben ihrem gemeinsamen Ergebnis bei.",
+    "text": "Musterlösung · Welche Daten gehen ein?\n\n\n\nFundstelle\nBefund aus der Quelle\nUmsetzung für Marburg\n\n\n\n\nREF · van den Bosch et al., Abstract\nUrban Atlas und Bevölkerungsdaten. Standard ≥ 1 ha und ≤ 300 m bis zum Flächenrand.\nParkpolygone nach Fläche filtern und 300 m puffern.\n\n\nWHO05 · ISGlobal, Abs. 4 · Pereira Barboza et al., S. e719–e720\nISGlobal nennt 0,5 ha und 300 m. Die Studie rechnet mit Satellitengrün und Grünflächenanteilen.\nFür die zitierte Schwelle die REF-Kette mit 0,5 ha rechnen.\n\n\nBBSR, optional · Kap. 2.2, S. 26\nZwei Stufen mit 1 ha / 300 m und 10 ha / 700 m.\nBeide Stufen kartieren. UND als Regel für die optionale Vergleichsquote.",
+    "crumbs": [
+      "Grünzugang",
+      "Teil 1 – Lesarten und Abstraktion"
+    ]
+  },
+  {
+    "objectID": "content/gruenzugang/slides/01-quellen-abstraktion.html#musterlösung-wie-werden-die-einwohner-gezählt",
+    "href": "content/gruenzugang/slides/01-quellen-abstraktion.html#musterlösung-wie-werden-die-einwohner-gezählt",
+    "title": "Grünzugang",
+    "section": "Musterlösung · Wie werden die Einwohner gezählt?",
+    "text": "Musterlösung · Wie werden die Einwohner gezählt?\n\nGrün · Parkpolygone leisure=park bis 300 m über die Stadtgrenze, mit optionalem BBSR-Lauf bis 700 m. access=no oder private ausschließen. Fehlt das Tag, bleibt der Park im Modell. OSM-Daten\nBevölkerung · x_mp_100m und y_mp_100m ergeben den Wohnort-Proxy. Einwohner liefert das Gewicht je Zelle. Zensus 2022, 100-m-Gitter\nRechenbeispiel · Eine Marburger Zelle mit 40 Einwohnern liegt 250 m vom einzigen Park in Reichweite entfernt. Er hat 0,7 ha. Die 40 zählen im Nenner beider Pflichtvarianten und im Zähler von WHO05.\nZum Zensus-Import in der QGIS-Klickanleitung\n\n\nBei van den Bosch et al. stehen Indikatordefinition und Datengrundlage unter Methods, die empfohlenen Schwellen unter Conclusions. Van den Bosch et al.\nPereira Barboza et al. beschreiben unter Population and age distribution das GHSL-Bevölkerungsraster mit 250 m Zellweite und die Auswertung für Erwachsene ab 20 Jahren. Unter Exposure to green space stehen der MODIS-NDVI mit 250 m Auflösung und Grünflächenanteile aus amtlichen Landnutzungskarten. Beide Grünmaße beziehen ein 300-m-Umfeld der Rasterzellen ein. Die ISGlobal-Mitteilung liefert die Mindestgröße für unsere WHO05-Variante. Pereira Barboza et al., S. e719–e720 · ISGlobal, Abs. 4\nDas Untersuchungsgebiet ist die ganze Gemeinde Marburg (AGS 06534014). Nur Zensus-Mittelpunkte im Stadtgebiet mit gültiger Einwohnerzahl gehen in die Quote ein. Maßgeblich ist die gesamte Einwohnerzahl der jeweiligen Zelle. Die Parkflächen messen wir am vollständigen Polygon. BKG VG250 · Zensus 2022 · OSM-Daten\nBei identischen Daten ist WHO05 mindestens so hoch wie REF. BBSR mit UND ist höchstens so hoch wie REF, weil zur ersten Stufe eine zweite Bedingung hinzukommt. Grunewald et al. (2019), Tab. 1 zeigen eine Anwendung beider Distanzstufen mit ATKIS-Objektarten und einem Bevölkerungsraster. Unsere Auswertung behält stufe_300 und stufe_700 neben ihrem gemeinsamen Ergebnis bei.",
     "crumbs": [
       "Grünzugang",
       "Teil 1 – Lesarten und Abstraktion"
@@ -1125,6 +1125,160 @@
     "crumbs": [
       "Grünzugang",
       "Teil 1 – Lesarten und Abstraktion"
+    ]
+  },
+  {
+    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html",
+    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html",
+    "title": "Grünzugang · Umsetzung",
+    "section": "",
+    "text": "← Überblick · Folien Teil 1",
+    "crumbs": [
+      "Grünzugang",
+      "Umsetzung"
+    ]
+  },
+  {
+    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#abgabe",
+    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#abgabe",
+    "title": "Grünzugang · Umsetzung",
+    "section": "Abgabe",
+    "text": "Abgabe\nFür Sitzung 3 gelten die Abgabehinweise im Befehlsblatt. Das Regelblatt aus Teil A hält die Fundstellen, Modellsetzungen und eure Prognose fest.",
+    "crumbs": [
+      "Grünzugang",
+      "Umsetzung"
+    ]
+  },
+  {
+    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#a1-die-referenz-durchdeklinieren-plenum",
+    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#a1-die-referenz-durchdeklinieren-plenum",
+    "title": "Grünzugang · Umsetzung",
+    "section": "A1 · Die Referenz durchdeklinieren (Plenum)",
+    "text": "A1 · Die Referenz durchdeklinieren (Plenum)\nDer Referenzindikator misst den Anteil der städtischen Bevölkerung, der in Reichweite einer Grünfläche wohnt. Die Quellen empfehlen als Standard mindestens 1 ha Fläche und höchstens 300 m Luftlinie bis zum Flächenrand. Van den Bosch et al., Abstract, „Methods“ und „Conclusions“ · WHO-Regionalbüro Europa, Bericht zur Umsetzung\n\n\n\nBegriff\nGemeinsame Modellsetzung für Marburg\nOperation in QGIS\n\n\n\n\nGrünfläche\nGanze Parkpolygone mit leisure=park. access=no und access=private ausschließen. Fehlendes Zugangstag als unbestätigten Zugang dokumentieren. OpenStreetMap\nAuswählen, Fläche je vollständigem Objekt berechnen und Größenfilter anwenden.\n\n\nNähe\nLuftlinie bis zum Parkrand. Innerhalb eines Parks gilt Distanz 0. Van den Bosch et al., „Conclusions“\nParkpolygone puffern und prüfen, ob der Wohnort die Pufferfläche berührt oder darin liegt.\n\n\nBevölkerung\nMittelpunkt der 100-m-Zelle als Wohnort-Proxy. Einwohner als Gewicht. Zensus 2022, Gitterdaten\nÜber die Lage des Mittelpunkts entscheiden und seine Einwohnerzahl genau einmal zählen.\n\n\nGebiet\nGanze Gemeinde Marburg. Grünflächen bis 300 m außerhalb berücksichtigen. BKG VG250\nWohnorte an der Stadtgrenze auswählen. Parkobjekte aus dem erweiterten Rechengebiet übernehmen.\n\n\nQuote\nEinwohner in versorgten Zellen geteilt durch alle Einwohner der auswertbaren Zellen. Van den Bosch et al., „Methods“\nEinwohnerzahlen summieren und den Anteil in Prozent angeben.",
+    "crumbs": [
+      "Grünzugang",
+      "Umsetzung"
+    ]
+  },
+  {
+    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#a2-die-vergleichsquelle-lesen",
+    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#a2-die-vergleichsquelle-lesen",
+    "title": "Grünzugang · Umsetzung",
+    "section": "A2 · Die Vergleichsquelle lesen",
+    "text": "A2 · Die Vergleichsquelle lesen\nLest gemeinsam die beiden Fundstellen. Tragt je eine kurze Zeile ins Regelblatt ein. Haltet darin Schwelle, verwendete Daten und eine für Marburg notwendige Festlegung auseinander.\n\n\n\nFundstelle\nWas ihr festhaltet\n\n\n\n\nISGlobal 2021, Abs. 4\nWelche Mindestfläche und welche Entfernung stehen in der häufig zitierten Empfehlung? Ist ein Bezugspunkt an der Grünfläche genannt?\n\n\nPereira Barboza et al. 2021, S. e719–e720, „Population and age distribution“ und „Exposure to green space“\nWelches Bevölkerungsraster und welche Grünmaße verwendet die Studie? Welche Daten brauchen wir für die Rechenregel in Marburg?\n\n\n\nDie Musterfolie mit Fundstellen zeigt eine ausgefüllte Lösung. Die Auswertung der 3-30-300- und BfN-Lesebeispiele steht auf der freiwilligen Folie zu GIS-Operationen, jeweils mit Quellen direkt an den Kriterien.",
+    "crumbs": [
+      "Grünzugang",
+      "Umsetzung"
+    ]
+  },
+  {
+    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#a3-was-sich-gegenüber-der-referenz-ändert",
+    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#a3-was-sich-gegenüber-der-referenz-ändert",
+    "title": "Grünzugang · Umsetzung",
+    "section": "A3 · Was sich gegenüber der Referenz ändert",
+    "text": "A3 · Was sich gegenüber der Referenz ändert\nFür WHO05 verwenden wir 0,5 ha statt 1 ha je Park. Für den Vergleich übernehmen wir aus REF die 300-m-Luftlinie bis zum Rand, die Parkauswahl und die Zuordnung der Zensus-Mittelpunkte. Schreibt diesen einen Parameterwechsel und die übernommene Modellsetzung ins Regelblatt. ISGlobal, Abs. 4 · Van den Bosch et al., „Conclusions“",
+    "crumbs": [
+      "Grünzugang",
+      "Umsetzung"
+    ]
+  },
+  {
+    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#a4-prognose",
+    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#a4-prognose",
+    "title": "Grünzugang · Umsetzung",
+    "section": "A4 · Prognose",
+    "text": "A4 · Prognose\nNotiert in einem Satz, wo durch WHO05 weitere Zellen als versorgt gelten könnten und warum. Bei derselben Pufferregel und denselben Eingaben kann WHO05 gleich viele oder mehr Einwohner erfassen als REF. ISGlobal, Abs. 4 · Van den Bosch et al., „Conclusions“",
+    "crumbs": [
+      "Grünzugang",
+      "Umsetzung"
+    ]
+  },
+  {
+    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#a5-gemeinsamer-datenplan-und-ergebnisformat-plenum",
+    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#a5-gemeinsamer-datenplan-und-ergebnisformat-plenum",
+    "title": "Grünzugang · Umsetzung",
+    "section": "A5 · Gemeinsamer Datenplan und Ergebnisformat (Plenum)",
+    "text": "A5 · Gemeinsamer Datenplan und Ergebnisformat (Plenum)\nSichert einen Datenstand für beide Läufe. Notiert bei den OSM-Parks Abfrage und Abrufdatum sowie bei Zensus und Gemeindegrenze den verwendeten Stand. OpenStreetMap, ODbL · Zensus 2022, Gitterdaten · BKG VG250\n\n\n\n\n\n\n\nFeld\nInhalt\n\n\n\n\nzelle_id\ndieselbe Zellkennung in beiden Varianten\n\n\new\nEinwohnerzahl der Zelle als Gewicht\n\n\nansatz\nREF oder WHO05\n\n\nversorgt\n1 = versorgt, 0 = unversorgt, NULL = unentscheidbar\n\n\n\nErgebnis von Teil A: Ein Regelblatt mit Quellen und gemeinsamen Setzungen, der Parameterwechsel für WHO05 und eure Prognose. Für Teil B installiert ihr QuickOSM.",
+    "crumbs": [
+      "Grünzugang",
+      "Umsetzung"
+    ]
+  },
+  {
+    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b1-projekt-stadtgrenze-und-rechengebiet",
+    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b1-projekt-stadtgrenze-und-rechengebiet",
+    "title": "Grünzugang · Umsetzung",
+    "section": "B1 · Projekt, Stadtgrenze und Rechengebiet",
+    "text": "B1 · Projekt, Stadtgrenze und Rechengebiet\n\nProjekt → Neu, dann Speichern unter… als Gruenzugang_Marburg.qgz. Legt im Projektordner die Unterordner daten, protokoll und bei Automatisierung scripts an. Wählt in Projekt → Eigenschaften relative Pfade und als Projekt-KBS EPSG:25832 (ETRS89 / UTM-Zone 32N).\nLadet beim BKG Verwaltungsgebiete 1:250 000, Stand 31.12. als GeoPackage, UTM32 herunter, entpackt es und öffnet in QGIS den Layer vg250_gem. Sucht Nach Ausdruck extrahieren (native:extractbyexpression). Verwendet \"ags\" = '06534014'. Speichert das Ergebnis über Rechtsklick → Exportieren → Objekte speichern als… im GeoPackage daten/gruenzugang.gpkg als marburg, KBS EPSG:25832. BKG-Download VG250\nÖffnet Puffer (native:buffer). Eingabe marburg, Distanz 300 m für REF und WHO05, Segmente 20, Ergebnis auflösen aktivieren. Speichert den Ergebnislayer als rechengebiet. In diesem Raum suchen wir Grünflächen. Die Wohnbevölkerung wählen wir in B2 mit der ursprünglichen Gemeindegrenze aus. Wenn ihr die BBSR-Vertiefung plant, stellt hier 700 m ein und verwendet diesen Datenstand für alle Läufe. REF · WHO05 · BBSR 2018, S. 26\n\nFür alle weiteren gespeicherten Szenarien und Zwischenlayer könnt ihr dasselbe GeoPackage verwenden. Vergebt beim Export jeweils den angegebenen neuen Layernamen. Das GeoPackage kann mehrere Layer enthalten.",
+    "crumbs": [
+      "Grünzugang",
+      "Umsetzung"
+    ]
+  },
+  {
+    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b2-zensus-csv-importieren-und-marburger-zellen-erzeugen",
+    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b2-zensus-csv-importieren-und-marburger-zellen-erzeugen",
+    "title": "Grünzugang · Umsetzung",
+    "section": "B2 · Zensus-CSV importieren und Marburger Zellen erzeugen",
+    "text": "B2 · Zensus-CSV importieren und Marburger Zellen erzeugen\n\nAus der CSV werden Punkte\n\nLadet das ZIP Bevölkerungszahl in Gitterzellen herunter und entpackt es lokal. Wählt daraus die Datei für 100 m (Zensus2022_Bevoelkerungszahl_100m-Gitter.csv). Die Tabelle enthält die Zell-ID, die Koordinaten des Mittelpunkts und die Einwohnerzahl. Destatis, ZIP-Download · Gitterdaten 2022\nÖffnet Layer → Layer hinzufügen → Getrennte Textdatei als Layer hinzufügen…. Wählt die CSV. Stellt benutzerdefinierte Trennzeichen → Semikolon ein und aktiviert Erster Datensatz enthält Feldnamen sowie Feldtypen erkennen. In der Vorschau müssen vier Spalten getrennt erscheinen.\nWählt unter Geometriedefinition → Punktkoordinaten die Einstellungen in der Tabelle. Aktiviert unter Layereinstellungen den räumlichen Index und klickt Hinzufügen. Der erste Import der bundesweiten Datei kann einige Zeit dauern. QGIS-Dokumentation zum Import getrennter Textdateien\n\n\n\n\n\n\n\n\n\nEinstellung\nWert\nBedeutung\n\n\n\n\nX-Feld\nx_mp_100m\nOstwert des Zellmittelpunkts\n\n\nY-Feld\ny_mp_100m\nNordwert des Zellmittelpunkts\n\n\nGeometrie-KBS\nEPSG:3035 (ETRS89 / LAEA Europe)\nBezugssystem der Koordinaten in der CSV\n\n\nZellkennung\nGITTER_ID_100m\nEindeutiger Schlüssel, der später Punkte und Zellen verbindet\n\n\nEinwohnerzahl\nEinwohner\nGewicht des Punkts in der Versorgungsquote\n\n\n\n\n\n\n\n\n\nTippZwei Koordinatenbezugssysteme\n\n\n\nEPSG:3035 beim Import, weil so die X/Y-Werte in der CSV definiert sind. EPSG:25832 für die Abstandsrechnung, nachdem die Punkte tatsächlich reprojiziert wurden. Wenn die Punkte am falschen Ort liegen, prüft zuerst das Quell-KBS und die Reihenfolge der X/Y-Felder. Ein anderes KBS zuzuweisen verschiebt die Interpretation der Koordinaten. Eine Reprojektion rechnet die Koordinaten um.\n\n\n\n\nAuf Marburg eingrenzen und Attribute vorbereiten\n\nDeaktiviert die Darstellung des bundesweiten Zensuslayers. Öffnet Nach Position extrahieren (native:extractbylocation). Eingabe ist der CSV-Punktlayer, Vergleichslayer marburg, Prädikat schneidet / intersect. So werden Mittelpunkte im Stadtpolygon einschließlich seines Randes übernommen. Die Ausgabe bleibt zunächst in EPSG:3035. Zoomt auf marburg und schaltet die Ausgabe ein. Ihr solltet jetzt nur die Punktmenge für Marburg sehen.\nSucht Nach Ausdruck extrahieren und übernehmt nur Datensätze mit numerischer, nicht negativer Einwohnerzahl. Verwendet den folgenden Ausdruck. Haltet fest, wenn Einträge beim Filtern wegfallen. Die entfernten Werte gehen als fehlende Information weder in den Zähler noch in den Nenner ein.\nregexp_match(trim(to_string(\"Einwohner\")), '^[0-9]+$') &gt; 0\nÖffnet Felder überarbeiten (native:refactorfields) für die gefilterten Punkte. Lasst genau diese beiden Fachfelder stehen. Ändert in der Tabelle des Werkzeugs bei Bedarf Namen, Typ und Ausdruck. Speichert das Ergebnis als zensus_marburg_3035.\n\n\n\nAusgabefeld\nTyp\nAusdruck\n\n\n\n\nzelle_id\nText\n\"GITTER_ID_100m\"\n\n\new\nGanzzahl\nto_int(\"Einwohner\")\n\n\n\nÖffnet die Attributtabelle. Prüft an einigen Zeilen, ob zelle_id gefüllt ist und ew als Zahl erscheint. Notiert die Objektanzahl. Zählt bei der Auswertung später Einwohner, da ein Punkt für die gesamte Bevölkerung seiner Zelle steht.\n\n\n\nEinen Punktlayer für die Rechnung und einen Polygonlayer für die Karte erzeugen\n\nSucht Layer reprojizieren (native:reprojectlayer). Eingabe zensus_marburg_3035, Ziel-KBS EPSG:25832. Speichert das Ergebnis als zensus_punkte.\nSucht Geometrie nach Ausdruck (native:geometrybyexpression). Eingabe ist wieder zensus_marburg_3035. Wählt als Ausgabegeometrie Polygon und verwendet bounds(buffer($geometry, 50)). Damit entstehen im ursprünglichen Zensus-KBS quadratische Zellen mit 100 m Seitenlänge. Speichert das Ergebnis als zensus_zellen. zensus_punkte und zensus_zellen müssen dieselben Zell-IDs und Einwohnerzahlen enthalten. Für die Karte übertragen wir die Punktentscheidung per zelle_id auf das jeweilige Quadrat.",
+    "crumbs": [
+      "Grünzugang",
+      "Umsetzung"
+    ]
+  },
+  {
+    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b3-osm-parks-laden-und-flächen-messen",
+    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b3-osm-parks-laden-und-flächen-messen",
+    "title": "Grünzugang · Umsetzung",
+    "section": "B3 · OSM-Parks laden und Flächen messen",
+    "text": "B3 · OSM-Parks laden und Flächen messen\n\nInstalliert bei Bedarf QuickOSM über Erweiterungen → Erweiterungen verwalten und installieren…. Öffnet Vektor → QuickOSM → QuickOSM und wechselt zur Schnellabfrage / Quick Query. Wählt Schlüssel leisure, Wert park, räumliche Auswahl Layerausdehnung / Layer extent und den Layer rechengebiet. Führt die Abfrage aus. Verwendet den Ergebnislayer mit Polygonen bzw. Multipolygonen. Speichert diesen Datenstand für beide Läufe. QuickOSM-Dokumentation\nÖffnet Geometrien reparieren (native:fixgeometries) auf dem Parklayer und anschließend Layer reprojizieren mit Ziel-KBS EPSG:25832. Öffnet Nach Position extrahieren. Eingabe sind die reprojizierten Parks, Vergleichslayer rechengebiet, Prädikat schneidet / intersect. Dadurch bleiben die berührenden Parks als vollständige Objekte erhalten.\nÖffnet Nach Ausdruck extrahieren. Schließt Parks mit access=no oder access=private aus. Der Ausdruck liest access sowohl aus einem eigenen Feld als auch aus den von QuickOSM mitgelieferten other_tags. Parks ohne Zugangstag bleiben als potenziell zugänglich in der Auswahl.\ncoalesce(\n  nullif(attribute(@feature, 'access'), ''),\n  map_get(hstore_to_map(coalesce(attribute(@feature, 'other_tags'), '')), 'access'),\n  ''\n) NOT IN ('no', 'private')\nSucht Feldrechner in der Werkzeugkiste (native:fieldcalculator). Ergänzt flaeche_m2 als Dezimalzahl mit area($geometry). Das misst die Fläche des vollständigen OSM-Objekts in Quadratmetern im Layer-KBS EPSG:25832. Speichert das Ergebnis als parks. Für die Mindestgröße zählt jedes Parkobjekt einzeln.\n\nPrüft vor dem Rechnen die Meldung von QuickOSM und die Objektzahl von parks. Klärt eine fehlgeschlagene oder unerwartet leere Abfrage, bevor ihr daraus Versorgungswerte ableitet. Die OSM-Klasse bildet kartierte Parks ab. Ein fehlendes Zugangstag lässt den tatsächlichen Zugang offen. Dokumentiert Abfrage, Abrufdatum und Lizenz sowie den Stand der Gemeindegrenze und des Zensus. OpenStreetMap-Lizenz und Namensnennung",
+    "crumbs": [
+      "Grünzugang",
+      "Umsetzung"
+    ]
+  },
+  {
+    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b4-ref-einmal-mit-den-qgis-werkzeugen-rechnen",
+    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b4-ref-einmal-mit-den-qgis-werkzeugen-rechnen",
+    "title": "Grünzugang · Umsetzung",
+    "section": "B4 · REF einmal mit den QGIS-Werkzeugen rechnen",
+    "text": "B4 · REF einmal mit den QGIS-Werkzeugen rechnen\nVerwendet parks, zensus_punkte und zensus_zellen aus B2 und B3. Führt die Werkzeuge in dieser Reihenfolge aus. Gebt temporären Ausgaben im Layerfenster den angegebenen Namen, damit ihr sie im nächsten Dialog wiederfindet. Für REF gelten 1 ha = 10.000 m² und 300 m Luftlinie. Van den Bosch et al., „Conclusions“\n\n\n\n\n\n\n\n\nWerkzeug\nEingaben und Einstellungen\nAusgabe\n\n\n\n\nNach Ausdruck extrahieren (native:extractbyexpression)\nparks. Ausdruck \"flaeche_m2\" &gt;= 10000.\nref_parks\n\n\nPuffer (native:buffer)\nref_parks. Distanz 300 m, Segmente 20, Ergebnis auflösen aus. So bleibt flaeche_m2 erhalten.\nref_puffer\n\n\nAttribute nach Position verknüpfen (native:joinattributesbylocation)\nEingabe zensus_punkte, Vergleichslayer ref_puffer. Prädikat schneidet / intersect. Nur flaeche_m2 übernehmen, Präfix park_. Erstes passendes Objekt (1:1) wählen. Punkte ohne Treffer behalten.\nref_treffer\n\n\nFeldrechner (native:fieldcalculator)\nref_treffer. Neues Ganzzahlfeld versorgt, Ausdruck if(\"park_flaeche_m2\" IS NULL, 0, 1).\nref_punkte\n\n\nAttribute nach Feldwert verknüpfen (native:joinattributestable)\nEingabe zensus_zellen, zweiter Layer ref_punkte. Auf beiden Seiten zelle_id, nur versorgt übernehmen. Präfix leer. Erstes passendes Objekt (1:1) wählen. Alle Zellen behalten.\nREF_roh\n\n\nFeldrechner (native:fieldcalculator)\nREF_roh. Neues Textfeld ansatz, Ausdruck 'REF'.\nREF\n\n\n\nSpeichert REF im GeoPackage daten/gruenzugang.gpkg. Kontrolliert im Ergebnis eine Zelle mit versorgt = 1 und eine mit versorgt = 0, falls beide vorkommen. Im räumlichen Join zählt ein Zellmittelpunkt bei überlappenden Puffern genau einmal. Im letzten Join zeigt NULL eine fehlende Zuordnung per Zell-ID an. QGIS-Dokumentation zu räumlichen und tabellarischen Verknüpfungen",
+    "crumbs": [
+      "Grünzugang",
+      "Umsetzung"
+    ]
+  },
+  {
+    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b5-befehlsprotokoll-sichern-und-who05-ableiten",
+    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b5-befehlsprotokoll-sichern-und-who05-ableiten",
+    "title": "Grünzugang · Umsetzung",
+    "section": "B5 · Befehlsprotokoll sichern und WHO05 ableiten",
+    "text": "B5 · Befehlsprotokoll sichern und WHO05 ableiten\n\nWo die Befehle stehen\n\nÖffnet in QGIS Verarbeitung → Verlauf… (Strg + Alt + H). QGIS speichert die Werkzeugaufrufe mit Parametern im Verlauf des lokalen QGIS-Profils. Sucht nach Zeitpunkt und Werkzeugnamen die sechs Aufrufe aus B4. QGIS-Dokumentation zum Verarbeitungsverlauf\nWählt je Eintrag Rechtsklick → Als Python-Befehl kopieren. Fügt die sechs processing.run(...)-Aufrufe in der Ausführungsreihenfolge in protokoll/qgis-befehle.md ein. Notiert daneben den Namen der Eingabe und der erwarteten Ausgabe aus der Tabelle. Ergänzt die QGIS-Version sowie daten/gruenzugang.gpkg mit den drei vorbereiteten Layernamen.\nPrüft im Protokoll die Werte 10000, 300, 20, die 1:1-Verknüpfung und die Namen flaeche_m2, zelle_id, versorgt. Temporäre Layer-IDs in den kopierten Befehlen gelten nur für den damaligen Lauf. Die im Protokoll notierten Ein- und Ausgaben machen ihre Funktion nachvollziehbar. QGIS-Dokumentation zum Verarbeitungsverlauf\n\n\n\nAus dem Protokoll ein Skript machen\nDie KI erhält das Befehlsprotokoll und die Layernamen. Lokale Benutzerpfade könnt ihr im geteilten Text durch den Projektordner ersetzen. Nutzt zum Beispiel diesen Auftrag:\n\nErstelle aus den unten stehenden sechs Aufrufen ein kurzes PyQGIS-Skript für die Python-Konsole im geöffneten QGIS-Projekt. Lade parks, zensus_punkte und zensus_zellen aus daten/gruenzugang.gpkg relativ zum Projektordner. Verwende die kopierten QGIS-Algorithmen und ihre Parameter. Ersetze temporäre Layer-IDs durch die Ausgaben der vorherigen processing.run-Aufrufe. Parametriere Mindestfläche, Distanz und Ansatz. Rechne WHO05 mit 5.000 m², 300 m und Ansatz WHO05. Erhalte alle Zellen, IDs, Einwohnerzahlen und die 1:1-Zuordnung. Speichere das Ergebnis getrennt als daten/WHO05.gpkg und lass das manuelle REF-Ergebnis erhalten. Nenne die Stelle, an der ich zu Prüfzwecken auf 10.000 m² und REF_TEST umstellen kann. Markiere Punkte, die anhand des Protokolls offen sind.\n\nSpeichert den überprüften Code als scripts/gruenzugang.py. Öffnet Erweiterungen → Python-Konsole → Editor anzeigen, ladet das Skript, prüft Eingabe- und Ausgabepfade und führt es aus. Für einen Testlauf mit 10000, 300 und REF_TEST wählt ihr eine eigene Ausgabedatei. Vergleicht Zellzahl und versorgt je zelle_id mit eurem manuellen REF-Ergebnis. Erst wenn die Ergebnisse übereinstimmen, setzt ihr 5.000 m² und speichert WHO05. QGIS-Dokumentation zur Python-Konsole · ISGlobal, Abs. 4\nWHO05 in der Werkzeugkiste: Öffnet die Aufrufe aus B4 per Doppelklick im Verlauf. Startet eine neue Kette mit \"flaeche_m2\" &gt;= 5000, aktualisiert in jedem Dialog den Eingabelayer auf die jeweils neue Ausgabe und setzt im letzten Feldrechner 'WHO05'. Speichert den Ergebnislayer als WHO05. QGIS-Dokumentation zum erneuten Start aus dem Verlauf · ISGlobal, Abs. 4",
+    "crumbs": [
+      "Grünzugang",
+      "Umsetzung"
+    ]
+  },
+  {
+    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b6-ergebnisse-prüfen-und-quoten-berechnen",
+    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#b6-ergebnisse-prüfen-und-quoten-berechnen",
+    "title": "Grünzugang · Umsetzung",
+    "section": "B6 · Ergebnisse prüfen und Quoten berechnen",
+    "text": "B6 · Ergebnisse prüfen und Quoten berechnen\n\nÖffnet die Attributtabellen von REF und WHO05. Beide sollen dieselbe Zahl von Objekten wie zensus_zellen und eine Zeile je zelle_id haben. Die Felder ew, versorgt und ansatz müssen vorhanden sein. Prüft mit \"versorgt\" IS NULL auf fehlende Zuordnungen.\nVerknüpft REF und WHO05 mit Attribute nach Feldwert verknüpfen über zelle_id, Methode 1:1. Übernehmt aus WHO05 nur versorgt mit Präfix who_. Extrahiert mit \"versorgt\" IS NOT NULL AND \"who_versorgt\" IS NOT NULL die gemeinsam auswertbaren Zellen. Speichert sie als vergleich. QGIS-Dokumentation zur Verknüpfung nach Feldwert\nFiltert vergleich zur Kontrolle nach \"versorgt\" = 1 AND \"who_versorgt\" = 0. Bei gleichen Daten und gleicher Distanz muss die Trefferzahl null sein. Klärt Abweichungen vor der Kartierung. Öffnet Ansicht → Bedienfelder → Statistische Zusammenfassung. Wählt vergleich und Feld ew. Die Summe ohne Auswahl ist der gemeinsame Nenner. Wählt für REF \"versorgt\" = 1 und für WHO05 \"who_versorgt\" = 1. Aktiviert für jeden Zähler Nur ausgewählte Objekte. Bei keiner ausgewählten Zelle ist der Zähler 0. Berechnet je Variante 100 × Zähler / Nenner. Die Quote setzt einen positiven Nenner voraus. Definition der Quote bei van den Bosch et al. · WHO05-Schwelle bei ISGlobal\nSpeichert das Projekt mit REF, WHO05 und vergleich. Für den Austausch gehören die verwendeten GeoPackages und protokoll/qgis-befehle.md in den Projektordner. Wenn euch das Skript geholfen hat, legt es ebenfalls dazu. Entfernt temporäre Layer und den bundesweiten CSV-Layer aus dem Projekt, sobald die gespeicherten Layer kontrolliert sind.",
+    "crumbs": [
+      "Grünzugang",
+      "Umsetzung"
+    ]
+  },
+  {
+    "objectID": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#optional-bbsr-als-dritte-rechenvariante",
+    "href": "content/gruenzugang/arbeitsblatt/arbeitsauftrag.html#optional-bbsr-als-dritte-rechenvariante",
+    "title": "Grünzugang · Umsetzung",
+    "section": "Optional · BBSR als dritte Rechenvariante",
+    "text": "Optional · BBSR als dritte Rechenvariante\nWertet die Paare 1 ha / 300 m und 10 ha / 700 m getrennt aus. Für eine optionale gemeinsame Quote legt die Musterlösung UND als Auswertungsregel fest. BBSR 2018, Kap. 2.2, S. 26 · Beispiel einer Anwendung beider Stufen bei Grunewald et al. 2019, Tab. 1\n\nVerwendet REF als erste Stufe, sofern die Parkdaten bereits das 700-m-Rechengebiet abdecken. Andernfalls erstellt in B1 das größere Rechengebiet, wiederholt die Parkabfrage und berechnet beide Stufen auf diesem gemeinsamen Parkstand. Nutzt die Kette aus B4 mit 100000 m² und 700 m für die zweite Stufe. Speichert sie als BBSR700.\nVerknüpft den Layer der ersten Stufe mit BBSR700 über zelle_id. Kopiert versorgt aus der zweiten Stufe mit Präfix fern_. Erstellt mit Felder überarbeiten die Ganzzahlfelder stufe_300 aus \"versorgt\" und stufe_700 aus \"fern_versorgt\". Setzt ansatz auf 'BBSR' und berechnet das kombinierte Feld versorgt mit dem folgenden Ausdruck. Speichert zelle_id, ew, ansatz, versorgt und beide Stufen im Layer BBSR.\nCASE\n  WHEN \"versorgt\" = 0 OR \"fern_versorgt\" = 0 THEN 0\n  WHEN \"versorgt\" = 1 AND \"fern_versorgt\" = 1 THEN 1\n  ELSE NULL\nEND\nFür die optionale BBSR-Quote verknüpft die Ausgaben über zelle_id wie in B6. Verwendet denselben Parkstand und denselben auswertbaren Zellbestand für alle Varianten, die ihr in die optionale Vergleichstabelle aufnehmt. Behaltet die beiden Stufen für die Interpretation.",
+    "crumbs": [
+      "Grünzugang",
+      "Umsetzung"
     ]
   }
 ]

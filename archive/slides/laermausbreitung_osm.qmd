@@ -3,7 +3,7 @@ title: "Lärmausbreitung"
 subtitle: "OSM-only-Übung in QGIS"
 format:
   revealjs:
-    theme: [metropolis.scss]
+    theme: [../../_extensions/metropolis-theme/metropolis.scss]
     toc: false
     toc-depth: 2
     chalkboard: true
@@ -18,7 +18,7 @@ format:
     controls-tutorial: true
     hash: true
 lightbox: true
-bibliography: ../assets/geoinfo.bib
+bibliography: ../../assets/geoinfo.bib
 execute:
   echo: false
   warning: false

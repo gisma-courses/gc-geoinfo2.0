@@ -44,7 +44,7 @@ Abgegeben wird das **gespeicherte QGIS-Arbeitsprojekt** mit den bearbeiteten Lay
 ::: {.callout-tip title="QGIS: Was bedeutet hier markieren oder einzeichnen?"}
 **Markieren:** Punktobjekt in einem editierbaren Vektorlayer speichern. **Einzeichnen:** Linienobjekt mit mehreren Stützpunkten speichern. Danach im Attributformular die Felder ausfüllen – in den vorbereiteten Arbeitslayern `typ` (z. B. „Verbindung A–B“), `begruendung` und `status`.
 
-Eine Auswahl oder temporäre Skizze ist kein Ergebnis. Ergebnisse liegen als gespeicherte Objekte in den Arbeitslayern vor.
+Im Schartenlayer stehen `hoehe_m`, `begruendung` und `status` zur Verfügung. Speichert die Ergebnisse als Objekte in den Arbeitslayern.
 :::
 
 ::: {.callout-note title="QGIS: So speichert ihr eine neue Geometrie"}
@@ -52,7 +52,7 @@ Eine Auswahl oder temporäre Skizze ist kein Ergebnis. Ergebnisse liegen als ges
 2. Über das **Stiftsymbol „Bearbeitungsmodus umschalten“** die Bearbeitung einschalten.
 3. **„Punktobjekt hinzufügen“** bzw. **„Linienobjekt hinzufügen“** wählen.
 4. **Punkt:** einmal in die Karte klicken. **Linie:** mit Linksklicks Stützpunkte setzen, **mit Rechtsklick abschließen**.
-5. Im Attributformular `typ` und `begruendung` eintragen (in eigenen Layern die dort angelegten Felder) und bestätigen.
+5. Im Attributformular die Begründung eintragen und bestätigen. Bei einer Verbindung `typ`, bei einer Scharte die geschätzte `hoehe_m` ergänzen, sobald sie begründet ist.
 6. **Layeränderungen speichern** und den Bearbeitungsmodus beenden. Zusätzlich das **QGIS-Projekt speichern** (`Strg+S`).
 
 Wenn die Werkzeuge fehlen: `Ansicht → Werkzeugkästen → Digitalisierung` einschalten. **Layeränderungen** und **Projektänderungen** sind zwei verschiedene Speicherungen.
@@ -198,7 +198,7 @@ Für Gipfelpunkte ist keine Zusatzinstallation von R, SAGA oder GRASS erforderli
 | **DGM** | `dgm_10m` |
 | **Gipfelpunkte** | `Gipfelkandidaten A–F (DEM-Maxima)` oder euer Layer `eigene_gipfel` |
 | **Gipfelmaske** | Leer lassen (Vertiefung, siehe unten) |
-| **Fangradius** | `3` Zellen: Punkte werden auf die höchste Zelle im Umkreis von 30 m gesetzt |
+| **Fangradius** | `3` Zellen je Zeile und Spalte. Das Suchfenster umfasst bis zu 7 × 7 Zellen. |
 | **Mindesthöhenunterschied** | `0 m`; nur bei begründeter Höhentoleranz erhöhen |
 | **Raster-Nachbarschaft** | 8er-Nachbarschaft, sofern diagonale Verbindungen gelten sollen |
 | **Ausgabe** | GeoPackage im Arbeitsordner, z. B. `daten/perfect_peak_ergebnis.gpkg` |
@@ -211,7 +211,7 @@ Statt einzelner Punkte kann das Tool alle positiven Bereiche einer **Gipfelmaske
 Die Maske ist keine technische Nebenbedingung, sondern die fachliche Definition: Welche lokalen Maxima, Mindesthöhen, Plateaus oder Ausschlüsse gelten? Für lokale Maxima braucht ihr einen Maximumfilter, etwa **GRASS → r.neighbors** mit Methode *maximum* und Fenstergröße 31 (sofern der GRASS-Anbieter in eurer QGIS-Installation verfügbar ist). Anschließend markiert der Rasterrechner die Zellen, deren Höhe dem gefilterten Maximum entspricht. DGM und Maske müssen dasselbe Rastergitter besitzen.
 :::
 
-Alle Daten benötigen ein projiziertes KBS mit Meter-Einheiten; Gipfelpunkte müssen auf gültigen DGM-Zellen liegen.
+Das DGM benötigt ein projiziertes KBS mit Meter-Einheiten. Der Gipfellayer benötigt Einzelpunkte mit gültigem KBS. Das Tool transformiert sie für die Berechnung bei Bedarf ins DGM-KBS. Ein Punkt muss auf einer gültigen DGM-Zelle liegen.
 
 ## Ergebnisfelder
 
@@ -229,7 +229,9 @@ Alle Daten benötigen ein projiziertes KBS mit Meter-Einheiten; Gipfelpunkte mü
 | `e_note` | Dokumentiert den Unterschied zwischen Artikel- und Code-Regel |
 | `pp_status` | Gültigkeit des Ergebnisses |
 
-`ok` bedeutet: Dominanz und Scharte sind innerhalb des DGM bestimmt. `edge_relevant` bedeutet: Die Fläche des Gipfels knapp oberhalb der Scharte berührt den DGM-Rand, oder der Rand liegt näher als das gefundene höhere Gelände (`rand_m` < `dominanz_m`). Außerhalb der Daten könnte dann eine höhere Verbindung oder näheres höheres Gelände liegen; das Ergebnis ist nur ausschnittsbezogen. `no_higher_terrain_in_dem`, `not_local_maximum`, `outside_dem` und `nodata_cell` sind keine Nullwerte, sondern begründete offene Ergebnisse.
+`ok` bedeutet, dass Dominanz und Scharte innerhalb des DGM bestimmt sind. `edge_relevant` markiert eine mögliche Abhängigkeit vom DGM-Rand oder von NoData-Lücken. Die Fläche knapp oberhalb der Scharte berührt eine solche Grenze, oder die Grenze liegt näher als das gefundene höhere Gelände. `no_higher_terrain_in_dem`, `not_local_maximum`, `outside_dem` und `nodata_cell` kennzeichnen offene Ergebnisse.
+
+Vorhandene Eingabefelder mit Namen von Ergebnisfeldern erhalten in der Ausgabe den Zusatz `_input`, beispielsweise `dominanz_m_input`. Darin bleiben die ursprünglichen Werte erhalten. Die neu berechnete Dominanz steht in `dominanz_m`.
 
 ## E-Wert: Formel und kritische Umsetzung
 

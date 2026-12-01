@@ -12,7 +12,7 @@ format:
     slide-number: true
 ---
 
-## Worum es geht
+## Worum es geht {.smaller}
 
 ::: {.process}
 **Quelle** → **Begriffe** → **Rechenregel** → **Daten und Operationen** → **Ergebnis mit Aussagegrenze**
@@ -51,7 +51,7 @@ Wiedergabe nach [ISGlobal (2021)](https://www.isglobal.org/en/-/isglobal-present
 Dieselbe Empfehlung, zwei Rechenvorschriften. Welche ist „die WHO“?
 :::
 
-## Pflicht und freiwillige Vertiefung
+## Pflicht und freiwillige Vertiefung {.smaller}
 
 | Ansatz | Regel oder Kennzahl | Umfang für die Gruppe |
 |:----------------|:-------------------------------------|:---------------------|
@@ -65,7 +65,7 @@ Dieselbe Empfehlung, zwei Rechenvorschriften. Welche ist „die WHO“?
 **Freiwillige Denkfrage:** Welche zusätzlichen Daten und Operationen bräuchten die Lesebeispiele?
 :::
 
-## Welche GIS-Operationen fehlen? {#optionaler-quellenblick}
+## Welche GIS-Operationen fehlen für 3-30-300? {#optionaler-quellenblick .smaller}
 
 ::: {.small}
 Freiwillige Auflösung zur Quellenlektüre
@@ -76,14 +76,21 @@ Freiwillige Auflösung zur Quellenlektüre
 | **3** Bäume in Sichtweite. [Konijnendijk, „The 3 trees“][330300-quelle] | Baumstandorte, Blickpunkte, Gebäude- und Geländehöhen | Sichtlinien von Wohnung, Schule und Arbeitsplatz prüfen. Sichtbare Bäume je Blickpunkt zählen. |
 | **30 %** Kronendeckung. [Konijnendijk, „The 30%“][330300-quelle] | Baumkronenflächen und Quartiersgrenzen | Kronen mit Quartiersgrenzen verschneiden. Bedeckte Fläche durch Quartiersfläche teilen. |
 | **300 m** bis zum öffentlichen Grün. [Konijnendijk, „The 300 m“][330300-quelle] | Wohnorte, Grünflächen, Zugänge und Fußwegenetz | Als Modellsetzung den kürzesten Fußweg zum nächsten Zugang rechnen und mit 300 m vergleichen. |
+
+Für die Sichtanalyse müssten wir Blickhöhe und Hindernisse festlegen.
+
+## Welche GIS-Operationen fehlen für BfN? {.smaller}
+
+| Kriterium | Zusätzliche Daten | Mögliche GIS-Umsetzung |
+|:----------------|:-----------------------|:----------------------------------|
 | **BfN · Erreichbarkeit**. [Blum et al. 2024, Abb. 3][bfn-quelle] | Fußwegenetz, Zugänge, geeignete Grünflächen, Einwohner | Je Wohnort erreichbare Flächen bis 500 m Fußweg summieren. Bei insgesamt über 1 ha Einwohner als versorgt zählen. |
 | **BfN · Versorgung**. [Blum et al. 2024, Abb. 3][bfn-quelle] | Geeignete Grünflächen, Einwohner, räumliche Bezugseinheit und Wegeentfernungen | Anrechenbare Grünfläche in m² je Bezugseinheit summieren und durch ihre Einwohnerzahl teilen. Für Wohngebietsgrün gelten 6 m² je Einwohner bei max. 500 m Fußweg. |
 
 ::: {.small}
-Für die Sichtanalyse müssten wir Blickhöhe und Hindernisse festlegen. Für beide Fußwegmodelle müssten wir dokumentieren, welche Eingänge und Wege tatsächlich nutzbar sind.
+Für die Fußwegmodelle dokumentieren wir, welche Eingänge und Wege tatsächlich nutzbar sind.
 :::
 
-## Unsere Frage
+## Unsere Frage {.smaller}
 
 ::: {.framebox}
 **Welche Interpretationsspielräume lassen die Empfehlungen – und wie verändern sie die Ergebnisse für Marburg?**
@@ -116,13 +123,13 @@ REF und WHO05 unterscheiden sich in der Mindestfläche. Für dieselbe Stadt kön
 Erst die Umsetzung zeigt, was eine Regel tatsächlich bedeutet.
 :::
 
-## Die Referenz, durchdekliniert
+## Die Referenz, durchdekliniert {.smaller}
 
 **WHO-Indikator** nach [van den Bosch et al. (2016), Methods und Conclusions][ref-quelle]
 
 | | Begriff | Kriterium | Repräsentation | Operation |
 |:--|:--|:--|:--|:--|
-| **Grün** | städtische Grünfläche | öffentlich, ≥ 1 ha | OSM-Polygone ausgewählter Klassen | Ausdruck, Fläche, Filter |
+| **Grün** | städtische Grünfläche | öffentlich, ≥ 1 ha | OSM-Parks mit `leisure=park` | Ausdruck, Fläche, Filter |
 | **Entfernung** | Nähe | 300 m Luftlinie bis zum Rand | Pufferzone um die Flächen | Puffer 300 m |
 | **Bevölkerung** | Bewohnerinnen und Bewohner | Wohnort innerhalb der Zone | [Zensus 2022, 100-m-Gitter][zensus-quelle] | Lage-Abfrage Zellmittelpunkt |
 | **Ergebnis** | Zugang | Anteil der Bevölkerung | Summe der Einwohner | versorgt / alle |
@@ -203,7 +210,7 @@ Dasselbe Prinzip hatte der Gipfel: ein DGM, mehrere Gipfeldefinitionen.
 **Offen heißt nicht falsch.** Haltet fest, **wo** eine Entscheidung entsteht und **wer** sie für diese Übung trifft.
 :::
 
-## Was die Gruppe gemeinsam bearbeitet
+## Was die Gruppe gemeinsam bearbeitet {.smaller}
 
 1. **REF** einmal in der QGIS-Werkzeugkiste ausführen. [Van den Bosch et al., Abstract][ref-quelle]
 2. Die Python-Aufrufe aus **Verarbeitung → Verlauf** kopieren und im gemeinsamen Befehlsprotokoll sichern. [QGIS-Dokumentation zum Verlauf](https://docs.qgis.org/3.44/en/docs/user_manual/processing/history.html#the-processing-history)
@@ -215,7 +222,7 @@ Dasselbe Prinzip hatte der Gipfel: ein DGM, mehrere Gipfeldefinitionen.
 **Kein Wettbewerb zwischen Quellen.** Wir prüfen die Reproduzierbarkeit unserer Interpretation und Umsetzung.
 :::
 
-## Ergebnis heute
+## Ergebnis heute {.smaller}
 
 ::: {.docgrid}
 ::: {.doccard}
@@ -244,13 +251,15 @@ Ein Datensatz für die Gruppe. Dieselben [OSM-Flächen][osm-quelle], [Zensus-Zel
 **Wichtig:** Nicht die Kolleginnen und Kollegen werden bewertet, sondern **die Nachvollziehbarkeit der Übersetzung vom Text zum GIS-Modell**.
 :::
 
-## Musterlösung · Welche Daten gehen ein? {#musterloesung-gruenzugang}
+## Musterlösung · Welche Daten gehen ein? {#musterloesung-gruenzugang .smaller}
 
 | Fundstelle | Befund aus der Quelle | Umsetzung für Marburg |
 |:----------------------|:---------------------------------|:--------------------------|
 | **REF** · [van den Bosch et al., Abstract](https://research.slu.se/en/publications/development-of-an-urban-green-space-indicator-and-the-public-heal/) | Urban Atlas und Bevölkerungsdaten. Standard ≥ 1 ha und ≤ 300 m bis zum Flächenrand. | Parkpolygone nach Fläche filtern und 300 m puffern. |
 | **WHO05** · [ISGlobal, Abs. 4](https://www.isglobal.org/en/-/isglobal-presenta-el-ranking-de-las-ciudades-europeas-con-mayor-mortalidad-atribuible-a-la-falta-de-espacios-verdes) · [Pereira Barboza et al., S. e719–e720](https://www.fs.usda.gov/nrs/pubs/jrnl/2021/nrs_2021_barboza_001.pdf) | ISGlobal nennt 0,5 ha und 300 m. Die Studie rechnet mit Satellitengrün und Grünflächenanteilen. | Für die zitierte Schwelle die REF-Kette mit 0,5 ha rechnen. |
 | **BBSR, optional** · [Kap. 2.2, S. 26][bbsr-quelle] | Zwei Stufen mit 1 ha / 300 m und 10 ha / 700 m. | Beide Stufen kartieren. **UND** als Regel für die optionale Vergleichsquote. |
+
+## Musterlösung · Wie werden die Einwohner gezählt? {.smaller}
 
 ::: {.small}
 **Grün** · Parkpolygone `leisure=park` bis 300 m über die Stadtgrenze, mit optionalem BBSR-Lauf bis 700 m. `access=no` oder `private` ausschließen. Fehlt das Tag, bleibt der Park im Modell. [OSM-Daten][osm-quelle]

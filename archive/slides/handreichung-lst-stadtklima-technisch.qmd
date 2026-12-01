@@ -26,7 +26,7 @@ Die erwarteten warmen und kühlen Bereiche werden zuerst aus dem Luftbild hergel
 **Wärmebild heißt hier Oberflächentemperatur.** Die Karte misst nicht die Lufttemperatur in 2 m Höhe und auch nicht direkt die menschliche Wärmebelastung.
 :::
 
-![Lernweg: sichtbare Oberfläche, Erwartung und thermischer Abgleich.](../images/fig05_unterrichtsablauf.png){fig-align="center" width="90%"}
+![Lernweg: sichtbare Oberfläche, Erwartung und thermischer Abgleich.](../../images/fig05_unterrichtsablauf.png){fig-align="center" width="90%"}
 
 # Das Modell in drei Schritten
 
@@ -44,7 +44,7 @@ Das Modell fasst reale Oberflächen zu drei Arbeitsklassen zusammen. Es liefert 
 | **Vegetation** | Stadtwald, Parks, Baumgruppen, Grünzüge, Gärten | häufig kühler durch Schatten und Verdunstung; trockene Wiesen sind ein Grenzfall |
 | **Wasser** | Lahn, Teiche und Becken | oft andere, tagsüber häufig kühlere Temperaturantwort als befestigte Flächen |
 
-![Die Oberflächenklassen sind ein bewusst vereinfachtes Arbeitsmodell.](../images/fig03_vier_oberflaechenklassen.png){fig-align="center" width="88%"}
+![Die Oberflächenklassen sind ein bewusst vereinfachtes Arbeitsmodell.](../../images/fig03_vier_oberflaechenklassen.png){fig-align="center" width="88%"}
 
 # 1. Luftbild für Marburg laden
 

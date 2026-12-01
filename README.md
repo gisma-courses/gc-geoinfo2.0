@@ -1,4 +1,4 @@
-![Course Header](https://gisma-courses.github.io/geoinfo-basis-qgis/assets/images/splash-geoinformatik.jpg "Image source: C.Reudenbach")
+![Course Header](assets/images/splash-geoinformatik.jpg "Image source: C.Reudenbach")
 
 
 
@@ -6,15 +6,19 @@ This course is part of [gisma spatial science ressources](https://gisma-courses.
 
 ## Aktueller Kursbestand
 
-Der veröffentlichte Kursbestand umfasst das Fallbeispiel **„Der perfekte Gipfel“**:
-drei aufeinander aufbauende Blöcke (Konzept, Analyse, technische Umsetzung) und
-einen begleitenden QGIS-Arbeitsauftrag. Die Quellen liegen in
-`content/perfekter-gipfel/`; frühere Materialien liegen nachvollziehbar in
-`archive/` und werden nicht gerendert.
+Die Kurswebsite enthält **„Der perfekte Gipfel“** mit drei Foliensätzen, einem
+QGIS-Arbeitsauftrag und einem Résumé sowie **„Grünzugang“** mit Einstiegsfolien und
+einem Arbeitsblatt für alle drei Sitzungen. Die Quellen liegen unter `content/`.
+Frühere Materialien liegen in `archive/`. Die dort referenzierten
+Stadtklima-R-Skripte fehlen in diesem Repository.
+Das alte PDF-Archiv `assets/pdf/geoinfo-basis-qgis.zip` enthält 404-Ausdrucke und
+eignet sich nicht als Kursmaterial.
+
+Mit `quarto render` wird die Kurswebsite nach `docs/` gebaut.
 
 
 
-The [course content](https://gisma-courses.github.io/geoinfo-basis-qgis/) is developed and hosted on Github. 
+The [course content](https://gisma-courses.github.io/gc-geoinfo2.0/) is developed and hosted on GitHub.
 
 
 The responsibility for the content rests with the instructors. Statements, opinions and/or conclusions are the ones from the instructors and do not necessarily reflect the opinion of the representatives of Marburg University.  

@@ -11,7 +11,7 @@ format:
     number-sections: false
 ---
 
-[← Kursübersicht](../../index.qmd) · [Teil 1 – Folien](slides/01-quellen-abstraktion.qmd) · [Umsetzung](arbeitsblatt/arbeitsauftrag.qmd)
+[← Kursübersicht](../../index.qmd) · [Teil 1 – Folien](slides/01-quellen-abstraktion.qmd) · [Umsetzung](arbeitsblatt/arbeitsauftrag.qmd) · [Teil 3 – Befehlsblatt](arbeitsblatt/03-befehlsblatt.qmd)
 
 ## Worum es geht
 
@@ -29,7 +29,7 @@ Wie verändert sich die modellierte Grünversorgung in Marburg, wenn wir die Min
 
 Wir lesen die beiden WHO-Fundstellen und halten fest, welche Teile der Rechenregel daraus folgen. Für beide Rechnungen verwenden wir dieselben Parkpolygone, Einwohnerzahlen und die Gemeindegrenze von Marburg. Die Entscheidung je Zelle fällt am Zellmittelpunkt. [OpenStreetMap](https://www.openstreetmap.org/copyright) · [Zensus 2022, Gitterdaten](https://www.zensus2022.de/DE/Ergebnisse-des-Zensus/_inhalt.html#Gitterdaten2022) · [BKG VG250](https://gdz.bkg.bund.de/index.php/default/verwaltungsgebiete-1-250-000-stand-31-12-vg250-31-12.html)
 
-Wir klicken **REF einmal** in der QGIS-Werkzeugkiste durch und sichern die tatsächlichen Python-Aufrufe in `protokoll/qgis-befehle.md`. Für **WHO05** nutzen wir dieselbe Kette mit der kleineren Mindestfläche. Wer automatisieren möchte, entwickelt aus dem Protokoll mit KI-Unterstützung ein Skript und prüft es zuerst am manuellen REF-Ergebnis. [QGIS-Dokumentation zum Verarbeitungsverlauf](https://docs.qgis.org/3.44/en/docs/user_manual/processing/history.html#the-processing-history)
+In Sitzung 2 erarbeiten wir die REF-Kette in der Werkzeugkiste. In Sitzung 3 starten alle mit dem vorbereiteten Marburger Projekt. Wir klicken einen Filter selbst, ergänzen dessen Python-Aufruf mit fünf vorbereiteten Befehlen und prüfen das daraus erzeugte Skript am bereitgestellten REF-Layer. [Befehlsblatt und Startpaket](arbeitsblatt/03-befehlsblatt.qmd)
 
 ## Ablauf
 
@@ -38,8 +38,8 @@ Die [Folien zu Teil A](slides/01-quellen-abstraktion.qmd) zeigen die Fundstellen
 | Sitzung | Gemeinsame Aufgabe | Ergebnis |
 |:--|:--|:--|
 | **1 · Lesarten und Abstraktion** | REF und WHO05 aus den Fundstellen ableiten und eine Prognose vereinbaren. | Kurzes Regelblatt mit Quellen und Modellsetzungen |
-| **2 · Umsetzung** | Zensus und Parks vorbereiten, REF manuell rechnen, Befehle sichern und WHO05 ableiten. | QGIS-Projekt, zwei Ergebnislayer und Befehlsprotokoll |
-| **3 · Vergleich für Marburg** | Quoten und Karte vergleichen, Prognose abgleichen und Aussagegrenze benennen. | Zwei vergleichbare Quoten und eine Karte der Unterschiede |
+| **2 · Umsetzung** | Zensus und Parks vorbereiten und die REF-Kette in QGIS aufbauen. | Zwischenergebnisse und nachvollziehbare Werkzeugschritte |
+| **3 · Vom Klick zum Skript** | Mit dem Startpaket einen Befehl sichern, das Skript mit REF prüfen und WHO05 rechnen. | Geprüftes Skript, zwei Quoten und ein Kartenbeispiel |
 
 ## Was ihr aus dem perfekten Gipfel mitbringt
 
@@ -47,4 +47,4 @@ Wie beim Gipfel machen wir den Einfluss einer einzelnen Modellentscheidung sicht
 
 ## Portfolio
 
-Gebt das gemeinsame QGIS-Projekt mit `REF` und `WHO05`, Befehlsprotokoll, Regelblatt, Karte und einer knappen Aussage zur modellierten Versorgung in Marburg ab. Ein erstelltes Skript könnt ihr dem Projektordner beilegen. Die BBSR-Rechnung und die zusätzlichen Lesebeispiele sind freiwillig.
+Gebt das QGIS-Projekt mit `REF` und `WHO05`, das verwendete Skript, den Prüfvermerk und ein Kartenbeispiel ab. Ergänzt die beiden Quoten, ihre Differenz und eine knappe Aussage zur modellierten Versorgung in Marburg. Die BBSR-Rechnung und die zusätzlichen Lesebeispiele sind freiwillig.

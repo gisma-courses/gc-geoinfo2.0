@@ -430,6 +430,18 @@ background-size: cover;
  <span class="menu-text">Umsetzung</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../../content/gruenzugang/slides/03-vergleich.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Teil 3 – Vom Klick zum Skript</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../../content/gruenzugang/arbeitsblatt/03-befehlsblatt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Befehlsblatt und Startpaket</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="px-0"><hr class="sidebar-divider hi "></li>
@@ -460,7 +472,7 @@ background-size: cover;
 
 
 
-<p><a href="../../index.html">← Kursübersicht</a> · <a href="../../content/gruenzugang/slides/01-quellen-abstraktion.html">Teil 1 – Folien</a> · <a href="../../content/gruenzugang/arbeitsblatt/arbeitsauftrag.html">Umsetzung</a></p>
+<p><a href="../../index.html">← Kursübersicht</a> · <a href="../../content/gruenzugang/slides/01-quellen-abstraktion.html">Teil 1 – Folien</a> · <a href="../../content/gruenzugang/arbeitsblatt/arbeitsauftrag.html">Umsetzung</a> · <a href="../../content/gruenzugang/arbeitsblatt/03-befehlsblatt.html">Teil 3 – Befehlsblatt</a></p>
 <section id="worum-es-geht" class="level2">
 <h2 class="anchored" data-anchor-id="worum-es-geht">Worum es geht</h2>
 <p>Wie verändert sich die modellierte Grünversorgung in Marburg, wenn wir die Mindestgröße eines Parks von 1 ha auf 0,5 ha absenken? Wir halten Daten und Distanzregel konstant und arbeiten in <strong>einer Gruppe</strong>.</p>
@@ -504,7 +516,7 @@ background-size: cover;
 <section id="wie-wir-vorgehen" class="level2">
 <h2 class="anchored" data-anchor-id="wie-wir-vorgehen">Wie wir vorgehen</h2>
 <p>Wir lesen die beiden WHO-Fundstellen und halten fest, welche Teile der Rechenregel daraus folgen. Für beide Rechnungen verwenden wir dieselben Parkpolygone, Einwohnerzahlen und die Gemeindegrenze von Marburg. Die Entscheidung je Zelle fällt am Zellmittelpunkt. <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://www.zensus2022.de/DE/Ergebnisse-des-Zensus/_inhalt.html#Gitterdaten2022">Zensus 2022, Gitterdaten</a> · <a href="https://gdz.bkg.bund.de/index.php/default/verwaltungsgebiete-1-250-000-stand-31-12-vg250-31-12.html">BKG VG250</a></p>
-<p>Wir klicken <strong>REF einmal</strong> in der QGIS-Werkzeugkiste durch und sichern die tatsächlichen Python-Aufrufe in <code>protokoll/qgis-befehle.md</code>. Für <strong>WHO05</strong> nutzen wir dieselbe Kette mit der kleineren Mindestfläche. Wer automatisieren möchte, entwickelt aus dem Protokoll mit KI-Unterstützung ein Skript und prüft es zuerst am manuellen REF-Ergebnis. <a href="https://docs.qgis.org/3.44/en/docs/user_manual/processing/history.html#the-processing-history">QGIS-Dokumentation zum Verarbeitungsverlauf</a></p>
+<p>In Sitzung 2 erarbeiten wir die REF-Kette in der Werkzeugkiste. In Sitzung 3 starten alle mit dem vorbereiteten Marburger Projekt. Wir klicken einen Filter selbst, ergänzen dessen Python-Aufruf mit fünf vorbereiteten Befehlen und prüfen das daraus erzeugte Skript am bereitgestellten REF-Layer. <a href="../../content/gruenzugang/arbeitsblatt/03-befehlsblatt.html">Befehlsblatt und Startpaket</a></p>
 </section>
 <section id="ablauf" class="level2">
 <h2 class="anchored" data-anchor-id="ablauf">Ablauf</h2>
@@ -530,13 +542,13 @@ background-size: cover;
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>2 · Umsetzung</strong></td>
-<td style="text-align: left;">Zensus und Parks vorbereiten, REF manuell rechnen, Befehle sichern und WHO05 ableiten.</td>
-<td style="text-align: left;">QGIS-Projekt, zwei Ergebnislayer und Befehlsprotokoll</td>
+<td style="text-align: left;">Zensus und Parks vorbereiten und die REF-Kette in QGIS aufbauen.</td>
+<td style="text-align: left;">Zwischenergebnisse und nachvollziehbare Werkzeugschritte</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>3 · Vergleich für Marburg</strong></td>
-<td style="text-align: left;">Quoten und Karte vergleichen, Prognose abgleichen und Aussagegrenze benennen.</td>
-<td style="text-align: left;">Zwei vergleichbare Quoten und eine Karte der Unterschiede</td>
+<td style="text-align: left;"><strong>3 · Vom Klick zum Skript</strong></td>
+<td style="text-align: left;">Mit dem Startpaket einen Befehl sichern, das Skript mit REF prüfen und WHO05 rechnen.</td>
+<td style="text-align: left;">Geprüftes Skript, zwei Quoten und ein Kartenbeispiel</td>
 </tr>
 </tbody>
 </table>
@@ -547,7 +559,7 @@ background-size: cover;
 </section>
 <section id="portfolio" class="level2">
 <h2 class="anchored" data-anchor-id="portfolio">Portfolio</h2>
-<p>Gebt das gemeinsame QGIS-Projekt mit <code>REF</code> und <code>WHO05</code>, Befehlsprotokoll, Regelblatt, Karte und einer knappen Aussage zur modellierten Versorgung in Marburg ab. Ein erstelltes Skript könnt ihr dem Projektordner beilegen. Die BBSR-Rechnung und die zusätzlichen Lesebeispiele sind freiwillig.</p>
+<p>Gebt das QGIS-Projekt mit <code>REF</code> und <code>WHO05</code>, das verwendete Skript, den Prüfvermerk und ein Kartenbeispiel ab. Ergänzt die beiden Quoten, ihre Differenz und eine knappe Aussage zur modellierten Versorgung in Marburg. Die BBSR-Rechnung und die zusätzlichen Lesebeispiele sind freiwillig.</p>
 
 
 </section>
@@ -556,7 +568,7 @@ background-size: cover;
 <div class="footer-banner">
 
     <a href="https://gisma-courses.github.io/gc/" target="_blank">GISMA (2026)</a> |
-    <a href="../unit00/impressum.html" target="_blank">Impressum</a>
+    <a href="https://www.uni-marburg.de/de/impressum" target="_blank">Impressum der Universität Marburg</a>
 
 </div>
 

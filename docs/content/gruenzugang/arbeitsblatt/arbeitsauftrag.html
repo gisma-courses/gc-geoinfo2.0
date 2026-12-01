@@ -29,6 +29,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../../">
+<link href="../../../content/gruenzugang/slides/03-vergleich.html" rel="next">
 <link href="../../../content/gruenzugang/slides/01-quellen-abstraktion.html" rel="prev">
 <link href="../../../images/logo.png" rel="icon" type="image/png">
 <script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -429,6 +430,18 @@ background-size: cover;
  <span class="menu-text">Umsetzung</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../../../content/gruenzugang/slides/03-vergleich.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Teil 3 – Vom Klick zum Skript</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../../../content/gruenzugang/arbeitsblatt/03-befehlsblatt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Befehlsblatt und Startpaket</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="px-0"><hr class="sidebar-divider hi "></li>
@@ -481,16 +494,16 @@ background-size: cover;
 <p><a href="../../../content/gruenzugang/index.html">← Überblick</a> · <a href="../../../content/gruenzugang/slides/01-quellen-abstraktion.html">Folien Teil 1</a></p>
 <section id="arbeitsauftrag" class="level1">
 <h1>Arbeitsauftrag</h1>
-<p>Wir arbeiten <strong>als eine Gruppe</strong>. Zuerst bauen wir den Referenzlauf <strong>REF</strong> in QGIS und sichern die zugehörigen Befehle. Für den gemeinsamen Vergleich <strong>WHO05</strong> ändern wir anschließend die Mindestfläche. Mit KI-Unterstützung lässt sich aus dem Befehlsprotokoll ein Skript für den zweiten Lauf ableiten. Die Werkzeugkiste bleibt als Alternative verfügbar. <a href="https://research.slu.se/en/publications/development-of-an-urban-green-space-indicator-and-the-public-heal/">Van den Bosch et al., Abstract</a> · <a href="https://www.isglobal.org/en/-/isglobal-presenta-el-ranking-de-las-ciudades-europeas-con-mayor-mortalidad-atribuible-a-la-falta-de-espacios-verdes">ISGlobal, Abs. 4</a></p>
+<p>Wir erarbeiten den Referenzlauf <strong>REF</strong> in QGIS. In Sitzung 3 verwenden alle denselben vorbereiteten Datenstand, sichern einen eigenen QGIS-Befehl und prüfen die automatisierte Rechnung zuerst an <strong>REF</strong>. Für <strong>WHO05</strong> ändern wir anschließend die Mindestfläche. <a href="https://research.slu.se/en/publications/development-of-an-urban-green-space-indicator-and-the-public-heal/">Van den Bosch et al., Abstract</a> · <a href="https://www.isglobal.org/en/-/isglobal-presenta-el-ranking-de-las-ciudades-europeas-con-mayor-mortalidad-atribuible-a-la-falta-de-espacios-verdes">ISGlobal, Abs. 4</a></p>
 <p><strong>Freiwillig:</strong> BBSR kann als dritte Variante gerechnet werden. 3-30-300 und die BfN-Kennzahlen dienen der freiwilligen Quellenlektüre. <a href="https://epflicht.ulb.uni-bonn.de/download/pdf/372854">BBSR 2018, S. 26</a> · <a href="https://doi.org/10.1007/s11676-022-01523-z">Konijnendijk 2023</a> · <a href="https://epflicht.ulb.uni-bonn.de/download/pdf/772215#page=6">Blum et al.&nbsp;2024, Abb. 2–4</a></p>
 <ol type="1">
 <li><strong>Teil A:</strong> Zwei Quellen lesen, eine Modellentscheidung benennen und eine Prognose notieren.</li>
-<li><strong>Teil B:</strong> Zensus und Parks vorbereiten, REF mit QGIS-Werkzeugen rechnen, Befehle sichern und WHO05 auswerten.</li>
-<li><strong>Teil C:</strong> Zwei Quoten und die Karte vergleichen. Eine Aussage zur modellierten Versorgung in Marburg formulieren.</li>
+<li><strong>Teil B:</strong> Zensus und Parks vorbereiten und die REF-Kette mit QGIS-Werkzeugen erarbeiten. B5 und B6 beschreiben den vollständigen Ablauf für die selbst erstellten Eingaben.</li>
+<li><strong>Teil C:</strong> Mit dem gemeinsamen Startpaket vom Klick zum geprüften Skript gehen und die beiden Varianten vergleichen.</li>
 </ol>
 <section id="abgabe" class="level2">
 <h2 class="anchored" data-anchor-id="abgabe">Abgabe</h2>
-<p>Ein gemeinsames QGIS-Projekt mit <code>REF</code> und <code>WHO05</code>, den zugehörigen GeoPackage-Layern und dem Befehlsprotokoll <code>protokoll/qgis-befehle.md</code>. Ergänzt ein kurzes Regelblatt mit Fundstellen, Datenstand, Prognose und Aussagegrenze. Falls ihr den WHO05-Lauf automatisiert, legt <code>scripts/gruenzugang.py</code> dazu.</p>
+<p>Für Sitzung 3 gelten die <a href="../../../content/gruenzugang/arbeitsblatt/03-befehlsblatt.html#abgabe">Abgabehinweise im Befehlsblatt</a>. Das Regelblatt aus Teil A hält die Fundstellen, Modellsetzungen und eure Prognose fest.</p>
 </section>
 </section>
 <section id="teil-a-lesarten-und-abstraktion-sitzung-1" class="level1">
@@ -731,7 +744,7 @@ background-size: cover;
 ) NOT IN ('no', 'private')</code></pre></li>
 <li><p>Sucht <strong>Feldrechner</strong> in der Werkzeugkiste (<code>native:fieldcalculator</code>). Ergänzt <code>flaeche_m2</code> als <strong>Dezimalzahl</strong> mit <code>area($geometry)</code>. Das misst die Fläche des vollständigen OSM-Objekts in Quadratmetern im Layer-KBS EPSG:25832. Speichert das Ergebnis als <code>parks</code>. Für die Mindestgröße zählt jedes Parkobjekt einzeln.</p></li>
 </ol>
-<p>Die OSM-Klasse bildet kartierte Parks ab. Ein fehlendes Zugangstag lässt den tatsächlichen Zugang offen. Dokumentiert Abfrage, Abrufdatum und Lizenz sowie den Stand der Gemeindegrenze und des Zensus. <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Lizenz und Namensnennung</a></p>
+<p>Prüft vor dem Rechnen die Meldung von QuickOSM und die Objektzahl von <code>parks</code>. Klärt eine fehlgeschlagene oder unerwartet leere Abfrage, bevor ihr daraus Versorgungswerte ableitet. Die OSM-Klasse bildet kartierte Parks ab. Ein fehlendes Zugangstag lässt den tatsächlichen Zugang offen. Dokumentiert Abfrage, Abrufdatum und Lizenz sowie den Stand der Gemeindegrenze und des Zensus. <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Lizenz und Namensnennung</a></p>
 </section>
 <section id="b4-ref-einmal-mit-den-qgis-werkzeugen-rechnen" class="level2">
 <h2 class="anchored" data-anchor-id="b4-ref-einmal-mit-den-qgis-werkzeugen-rechnen">B4 · REF einmal mit den QGIS-Werkzeugen rechnen</h2>
@@ -809,7 +822,7 @@ background-size: cover;
 <ol type="1">
 <li>Öffnet die Attributtabellen von <code>REF</code> und <code>WHO05</code>. Beide sollen dieselbe Zahl von Objekten wie <code>zensus_zellen</code> und eine Zeile je <code>zelle_id</code> haben. Die Felder <code>ew</code>, <code>versorgt</code> und <code>ansatz</code> müssen vorhanden sein. Prüft mit <code>"versorgt" IS NULL</code> auf fehlende Zuordnungen.</li>
 <li>Verknüpft <code>REF</code> und <code>WHO05</code> mit <strong>Attribute nach Feldwert verknüpfen</strong> über <code>zelle_id</code>, Methode <strong>1:1</strong>. Übernehmt aus WHO05 nur <code>versorgt</code> mit Präfix <code>who_</code>. Extrahiert mit <code>"versorgt" IS NOT NULL AND "who_versorgt" IS NOT NULL</code> die gemeinsam auswertbaren Zellen. Speichert sie als <code>vergleich</code>. <a href="https://docs.qgis.org/3.44/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html#join-attributes-by-field-value">QGIS-Dokumentation zur Verknüpfung nach Feldwert</a></li>
-<li>Öffnet <strong>Ansicht → Bedienfelder → Statistische Zusammenfassung</strong>. Wählt <code>vergleich</code> und Feld <code>ew</code>. Die <strong>Summe</strong> ohne Auswahl ist der gemeinsame Nenner. Wählt für REF <code>"versorgt" = 1</code> und für WHO05 <code>"who_versorgt" = 1</code>. Aktiviert für jeden Zähler <strong>Nur ausgewählte Objekte</strong>. Bei keiner ausgewählten Zelle ist der Zähler 0. Berechnet je Variante <code>100 × Zähler / Nenner</code>. Die Quote setzt einen positiven Nenner voraus. WHO05 muss bei diesem Datenstand gleich viele oder mehr Einwohner erfassen. <a href="https://research.slu.se/en/publications/development-of-an-urban-green-space-indicator-and-the-public-heal/">Definition der Quote bei van den Bosch et al.</a> · <a href="https://www.isglobal.org/en/-/isglobal-presenta-el-ranking-de-las-ciudades-europeas-con-mayor-mortalidad-atribuible-a-la-falta-de-espacios-verdes">WHO05-Schwelle bei ISGlobal</a></li>
+<li>Filtert <code>vergleich</code> zur Kontrolle nach <code>"versorgt" = 1 AND "who_versorgt" = 0</code>. Bei gleichen Daten und gleicher Distanz muss die Trefferzahl null sein. Klärt Abweichungen vor der Kartierung. Öffnet <strong>Ansicht → Bedienfelder → Statistische Zusammenfassung</strong>. Wählt <code>vergleich</code> und Feld <code>ew</code>. Die <strong>Summe</strong> ohne Auswahl ist der gemeinsame Nenner. Wählt für REF <code>"versorgt" = 1</code> und für WHO05 <code>"who_versorgt" = 1</code>. Aktiviert für jeden Zähler <strong>Nur ausgewählte Objekte</strong>. Bei keiner ausgewählten Zelle ist der Zähler 0. Berechnet je Variante <code>100 × Zähler / Nenner</code>. Die Quote setzt einen positiven Nenner voraus. <a href="https://research.slu.se/en/publications/development-of-an-urban-green-space-indicator-and-the-public-heal/">Definition der Quote bei van den Bosch et al.</a> · <a href="https://www.isglobal.org/en/-/isglobal-presenta-el-ranking-de-las-ciudades-europeas-con-mayor-mortalidad-atribuible-a-la-falta-de-espacios-verdes">WHO05-Schwelle bei ISGlobal</a></li>
 <li>Speichert das Projekt mit <code>REF</code>, <code>WHO05</code> und <code>vergleich</code>. Für den Austausch gehören die verwendeten GeoPackages und <code>protokoll/qgis-befehle.md</code> in den Projektordner. Wenn euch das Skript geholfen hat, legt es ebenfalls dazu. Entfernt temporäre Layer und den bundesweiten CSV-Layer aus dem Projekt, sobald die gespeicherten Layer kontrolliert sind.</li>
 </ol>
 </section>
@@ -830,9 +843,10 @@ END</code></pre></li>
 </section>
 <section id="teil-c-vergleich-für-marburg-sitzung-3" class="level1">
 <h1>Teil C · Vergleich für Marburg (Sitzung 3)</h1>
+<p>Für die gemeinsame Sitzung beginnt ihr mit dem <a href="../../../content/gruenzugang/arbeitsblatt/03-befehlsblatt.html">Befehlsblatt und Startpaket</a>. Dort liegen vorbereitete Eingaben, ein geprüfter REF-Layer und die Skripte für einen durchgehenden Einstieg. Anschließend bearbeitet ihr den folgenden Vergleich.</p>
 <ol type="1">
 <li>Stellt <code>REF</code> und <code>WHO05</code> in einer kleinen Tabelle gegenüber. Gebt die beiden Quoten und ihre Differenz in Prozentpunkten an.</li>
-<li>Erstellt im Layer <code>vergleich</code> mit dem <strong>Feldrechner</strong> ein Ganzzahlfeld <code>beide</code> als <code>"versorgt" + "who_versorgt"</code>. Kartiert es mit <strong>Layereigenschaften → Symbolisierung → Kategorisiert</strong>. <code>0</code> bedeutet in beiden Läufen unversorgt, <code>1</code> bedeutet nur in WHO05 versorgt, <code>2</code> bedeutet in beiden versorgt. Markiert eine Stelle, an der der kleinere Parkflächenfilter einen Unterschied macht. <a href="https://research.slu.se/en/publications/development-of-an-urban-green-space-indicator-and-the-public-heal/">REF</a> · <a href="https://www.isglobal.org/en/-/isglobal-presenta-el-ranking-de-las-ciudades-europeas-con-mayor-mortalidad-atribuible-a-la-falta-de-espacios-verdes">WHO05</a></li>
+<li>Verwendet den Layer <strong>Vergleich REF und WHO05</strong> aus dem Prüfskript. <code>0</code> bedeutet in beiden Läufen unversorgt, <code>1</code> bedeutet nur in WHO05 versorgt, <code>2</code> bedeutet in beiden versorgt. Markiert eine Zelle, an der die kleinere Mindestfläche einen Unterschied macht. <a href="https://research.slu.se/en/publications/development-of-an-urban-green-space-indicator-and-the-public-heal/">REF</a> · <a href="https://www.isglobal.org/en/-/isglobal-presenta-el-ranking-de-las-ciudades-europeas-con-mayor-mortalidad-atribuible-a-la-falta-de-espacios-verdes">WHO05</a></li>
 <li>Prüft eure Prognose und formuliert eine Aussagegrenze. Die Karte zeigt modellierte Nähe zu kartierten Parks. Die tatsächliche Nutzung wäre eine eigene Untersuchungsfrage. <a href="https://doi.org/10.3390/ijerph19042226">Masterson et al.&nbsp;2022, „Results“ und „Discussion“</a></li>
 </ol>
 </section>
@@ -850,7 +864,7 @@ END</code></pre></li>
 <div class="footer-banner">
 
     <a href="https://gisma-courses.github.io/gc/" target="_blank">GISMA (2026)</a> |
-    <a href="../unit00/impressum.html" target="_blank">Impressum</a>
+    <a href="https://www.uni-marburg.de/de/impressum" target="_blank">Impressum der Universität Marburg</a>
 
 </div>
 
@@ -1280,6 +1294,9 @@ END</code></pre></li>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../../../content/gruenzugang/slides/03-vergleich.html" class="pagination-link" aria-label="Teil 3 – Vom Klick zum Skript">
+        <span class="nav-page-text">Teil 3 – Vom Klick zum Skript</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->

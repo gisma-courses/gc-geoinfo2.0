@@ -1,0 +1,109 @@
+---
+title: "Grünzugang · Vom Klick zum geprüften Skript"
+subtitle: "Sitzung 3 mit einem gemeinsamen Marburger Datenstand"
+title-block-banner: ../../../images/banner-gz.png
+title-block-banner-color: black
+lang: de
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+---
+
+[← Überblick](../index.qmd) · [Folien für Sitzung 3](../slides/03-vergleich.qmd) · [QGIS-Startpaket herunterladen](../../../assets/data/Gruenzugang_Marburg_QGIS.zip)
+
+## 1 · Projekt öffnen
+
+Entpackt das Startpaket vollständig und öffnet `Gruenzugang_Marburg.qgz` in QGIS. Für die Sitzung arbeitet ihr mit diesem Datenstand. Das entpackte Projekt enthält `parks`, `zensus_punkte`, `zensus_zellen` und einen geprüften Layer `REF`. Ihr könnt hier direkt einsteigen, auch wenn euer eigener Workflow aus Sitzung 2 noch offen ist.
+
+Der Layer `REF` enthält **1.913 Zellen mit insgesamt 72.823 Einwohnern**. Jede Zelle hat eine Kennung `zelle_id`, eine Einwohnerzahl `ew` und eine Entscheidung `versorgt` mit Wert 0 oder 1. Die Datennachweise stehen im Projektordner in `quellen.json`.
+
+## 2 · Einen Schritt klicken und den Befehl sichern
+
+1. Öffnet **Verarbeitung → Werkzeugkiste** und sucht **Nach Ausdruck extrahieren** (`native:extractbyexpression`).
+2. Wählt `parks`. Verwendet den Ausdruck `"flaeche_m2" >= 10000` und eine temporäre Ausgabe. Ihr solltet **9 Parks** erhalten.
+3. Wiederholt denselben Schritt mit `"flaeche_m2" >= 5000`. Jetzt solltet ihr **11 Parks** erhalten. Erklärt den Unterschied anhand des Flächenfelds eines hinzugekommenen Parks.
+4. Öffnet **Verarbeitung → Verlauf**. Kopiert beim **1-ha-Aufruf** über das Kontextmenü **Als Python-Befehl kopieren**. Sichert diesen Befehl als ersten Schritt in eurem Befehlsprotokoll. Lokale Benutzerpfade könnt ihr beim Teilen durch einen Platzhalter ersetzen. [QGIS-Verarbeitungsverlauf](https://docs.qgis.org/3.44/en/docs/user_manual/processing/history.html)
+
+## 3 · Fünf vorbereitete Aufrufe ergänzen
+
+Euer kopierter Aufruf erzeugt `park_auswahl`. Die folgenden fünf Aufrufe sind vorbereitet. Die Namen links sind die Ausgaben, die der nächste Schritt verwenden kann. `distanz_m` ist für beide Läufe 300. `ansatz` ist beim ersten Skriptlauf `"REF_TEST"`. `zensus_punkte` und `zensus_zellen` sind die vorbereiteten Eingabelayer.
+
+```python
+# 2. Die ausgewählten Parks puffern.
+puffer = processing.run("native:buffer", {
+    "INPUT": park_auswahl, "DISTANCE": distanz_m, "SEGMENTS": 20,
+    "DISSOLVE": False, "OUTPUT": "memory:",
+})["OUTPUT"]
+
+# 3. Je Zellmittelpunkt höchstens einen passenden Puffer übernehmen.
+treffer = processing.run("native:joinattributesbylocation", {
+    "INPUT": zensus_punkte, "JOIN": puffer, "PREDICATE": [0],
+    "JOIN_FIELDS": ["flaeche_m2"], "METHOD": 1,
+    "DISCARD_NONMATCHING": False, "PREFIX": "park_", "OUTPUT": "memory:",
+})["OUTPUT"]
+
+# 4. Aus dem Treffer die Entscheidung 0 oder 1 machen.
+punkte = processing.run("native:fieldcalculator", {
+    "INPUT": treffer, "FIELD_NAME": "versorgt", "FIELD_TYPE": 1,
+    "FORMULA": 'if("park_flaeche_m2" IS NULL, 0, 1)', "OUTPUT": "memory:",
+})["OUTPUT"]
+
+# 5. Die Entscheidung per Zell-ID auf die Kartenquadrate übertragen.
+zellen = processing.run("native:joinattributestable", {
+    "INPUT": zensus_zellen, "INPUT_2": punkte,
+    "FIELD": "zelle_id", "FIELD_2": "zelle_id",
+    "FIELDS_TO_COPY": ["versorgt"], "METHOD": 1,
+    "DISCARD_NONMATCHING": False, "PREFIX": "", "OUTPUT": "memory:",
+})["OUTPUT"]
+
+# 6. Den berechneten Ansatz in der Attributtabelle benennen.
+ergebnis = processing.run("native:fieldcalculator", {
+    "INPUT": zellen, "FIELD_NAME": "ansatz", "FIELD_TYPE": 2,
+    "FORMULA": repr(ansatz), "OUTPUT": "memory:",
+})["OUTPUT"]
+```
+
+### Auftrag für den KI-Chat
+
+Kopiert den Auftrag zusammen mit eurem Filterbefehl und den fünf vorbereiteten Aufrufen. Wer ohne KI arbeitet, verwendet die Fassung aus `scripts/gruenzugang_qgis.py` und verfolgt die gleichen sechs Schritte im Code.
+
+```text
+Verbinde meinen QGIS-Filterbefehl und die fünf vorbereiteten Aufrufe
+zu einem Python-Skript für den Editor der QGIS-Python-Konsole.
+Das Projekt Gruenzugang_Marburg.qgz ist bereits geöffnet.
+
+Lade parks, zensus_punkte und zensus_zellen aus daten/gruenzugang.gpkg,
+relativ zur Projektdatei. Benenne die Ausgabe des ersten Schritts
+park_auswahl. Ersetze die temporären Layer-IDs aus meinem kopierten
+Aufruf durch den geladenen Layer oder die Ausgabe des vorigen Schritts.
+
+Lege Mindestfläche, Distanz und Ansatz oben im Skript fest.
+Verwende für den ersten Lauf 10000 m², 300 m und REF_TEST.
+Übernimm die sechs Operationen einschließlich der 1:1-Joins.
+Erhalte alle zelle_id, ew und versorgt. Leite den Dateinamen und
+den Layernamen aus dem eingestellten Ansatz ab. Schreibe beim
+ersten Lauf genau einen Layer REF_TEST in daten/REF_TEST.gpkg
+und lade ihn ins Projekt. Erhalte die Eingabedaten.
+Zeige kurz, wo die Flächenschwelle und die Entscheidung 0/1 stehen.
+
+Mein QGIS-Filterbefehl und die fünf vorbereiteten Aufrufe folgen hier.
+```
+
+Speichert das erzeugte Skript zum Beispiel als `scripts/mein_gruenzugang.py`. Öffnet **Erweiterungen → Python-Konsole → Editor anzeigen**. Ladet die Datei im Editor und führt sie aus. Prüft vorher die drei Eingabelayer, die Werte oben im Skript und den Ausgabepfad. [QGIS-Python-Konsole](https://docs.qgis.org/3.44/en/docs/user_manual/plugins/python_console.html)
+
+Wenn euer Skript nach einem kurzen Versuch noch hakt, öffnet `scripts/gruenzugang_qgis.py` aus dem Paket. Findet die Flächenschwelle und die Entscheidung 0/1 im Code. Führt den Referenzlauf und die folgenden Prüfungen mit dieser Fassung aus.
+
+## 4 · Referenz bestätigen und WHO05 rechnen
+
+1. Führt `scripts/gruenzugang_pruefen.py` im selben Editor mit `ANSATZ = "REF_TEST"` aus. Die Prüfung erwartet **1.913 verglichene IDs, null fehlende oder zusätzliche IDs, null geänderte Einwohnerzahlen und null abweichende Entscheidungen**. Sie meldet auch doppelte IDs oder ungültige Werte. Haltet die Ausgabe im Prüfvermerk fest.
+2. Sobald die Prüfung bestanden ist, ändert ihr im **Rechenskript** die Mindestfläche auf `5000` und den Ansatz auf `"WHO05"`. Die Distanz bleibt `300`. Führt das Skript für `daten/WHO05.gpkg` aus.
+3. Setzt im **Prüfskript** den Ansatz auf `"WHO05"` und führt es erneut aus. Es kontrolliert die Zell-IDs und Einwohnerzahlen. Bei gleichen Daten und gleicher Distanz darf eine in REF versorgte Zelle in WHO05 nicht auf 0 wechseln. Nach bestandener Prüfung gibt das Skript die beiden Quoten aus und legt den Layer **Vergleich REF und WHO05** an.
+4. Sichert euren Kartenausschnitt mit der farbigen Legende. Exportiert dann den temporären Vergleichslayer über **Rechtsklick → Exportieren → Objekte speichern als …** nach `daten/vergleich.gpkg`. Wählt **Gespeicherte Datei zur Karte hinzufügen** und speichert das Projekt.
+
+## 5 · Ergebnis erklären und abgeben {#abgabe}
+
+Wählt im Vergleichslayer eine orange Zelle aus. Orange bedeutet, dass die Zelle erst bei WHO05 als versorgt gilt. Prüft, welcher Park den Wechsel erklärt. Gebt die Parkfläche und die Entfernung des Zellmittelpunkts an. Für den Einstieg könnt ihr euch im Umfeld des Parks **Am Bismarckturm** umsehen.
+
+**Abgabe:** Euer Skript, ein kurzer Prüfvermerk mit Zahl der geprüften Zellen und Abweichungen sowie ein Kartenausschnitt mit der ausgewählten Zell-ID. Gebt die beiden Einwohnerquoten und ihre Differenz in Prozentpunkten an. Erklärt, welche Aussage über die Luftliniennähe zu kartierten Parks ihr damit treffen könnt.

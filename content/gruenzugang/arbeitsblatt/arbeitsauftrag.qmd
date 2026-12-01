@@ -15,17 +15,17 @@ format:
 
 # Arbeitsauftrag
 
-Wir arbeiten **als eine Gruppe**. Zuerst bauen wir den Referenzlauf **REF** in QGIS und sichern die zugehörigen Befehle. Für den gemeinsamen Vergleich **WHO05** ändern wir anschließend die Mindestfläche. Mit KI-Unterstützung lässt sich aus dem Befehlsprotokoll ein Skript für den zweiten Lauf ableiten. Die Werkzeugkiste bleibt als Alternative verfügbar. [Van den Bosch et al., Abstract][ref-quelle] · [ISGlobal, Abs. 4][who05-quelle]
+Wir erarbeiten den Referenzlauf **REF** in QGIS. In Sitzung 3 verwenden alle denselben vorbereiteten Datenstand, sichern einen eigenen QGIS-Befehl und prüfen die automatisierte Rechnung zuerst an **REF**. Für **WHO05** ändern wir anschließend die Mindestfläche. [Van den Bosch et al., Abstract][ref-quelle] · [ISGlobal, Abs. 4][who05-quelle]
 
 **Freiwillig:** BBSR kann als dritte Variante gerechnet werden. 3-30-300 und die BfN-Kennzahlen dienen der freiwilligen Quellenlektüre. [BBSR 2018, S. 26][bbsr-quelle] · [Konijnendijk 2023][330300-quelle] · [Blum et al. 2024, Abb. 2–4][bfn-quelle]
 
 1. **Teil A:** Zwei Quellen lesen, eine Modellentscheidung benennen und eine Prognose notieren.
-2. **Teil B:** Zensus und Parks vorbereiten, REF mit QGIS-Werkzeugen rechnen, Befehle sichern und WHO05 auswerten.
-3. **Teil C:** Zwei Quoten und die Karte vergleichen. Eine Aussage zur modellierten Versorgung in Marburg formulieren.
+2. **Teil B:** Zensus und Parks vorbereiten und die REF-Kette mit QGIS-Werkzeugen erarbeiten. B5 und B6 beschreiben den vollständigen Ablauf für die selbst erstellten Eingaben.
+3. **Teil C:** Mit dem gemeinsamen Startpaket vom Klick zum geprüften Skript gehen und die beiden Varianten vergleichen.
 
 ## Abgabe
 
-Ein gemeinsames QGIS-Projekt mit `REF` und `WHO05`, den zugehörigen GeoPackage-Layern und dem Befehlsprotokoll `protokoll/qgis-befehle.md`. Ergänzt ein kurzes Regelblatt mit Fundstellen, Datenstand, Prognose und Aussagegrenze. Falls ihr den WHO05-Lauf automatisiert, legt `scripts/gruenzugang.py` dazu.
+Für Sitzung 3 gelten die [Abgabehinweise im Befehlsblatt](03-befehlsblatt.qmd#abgabe). Das Regelblatt aus Teil A hält die Fundstellen, Modellsetzungen und eure Prognose fest.
 
 # Teil A · Lesarten und Abstraktion (Sitzung 1)
 
@@ -146,7 +146,7 @@ Für alle weiteren gespeicherten Szenarien und Zwischenlayer könnt ihr dasselbe
 
 4. Sucht **Feldrechner** in der Werkzeugkiste (`native:fieldcalculator`). Ergänzt `flaeche_m2` als **Dezimalzahl** mit `area($geometry)`. Das misst die Fläche des vollständigen OSM-Objekts in Quadratmetern im Layer-KBS EPSG:25832. Speichert das Ergebnis als `parks`. Für die Mindestgröße zählt jedes Parkobjekt einzeln.
 
-Die OSM-Klasse bildet kartierte Parks ab. Ein fehlendes Zugangstag lässt den tatsächlichen Zugang offen. Dokumentiert Abfrage, Abrufdatum und Lizenz sowie den Stand der Gemeindegrenze und des Zensus. [OpenStreetMap-Lizenz und Namensnennung](https://www.openstreetmap.org/copyright)
+Prüft vor dem Rechnen die Meldung von QuickOSM und die Objektzahl von `parks`. Klärt eine fehlgeschlagene oder unerwartet leere Abfrage, bevor ihr daraus Versorgungswerte ableitet. Die OSM-Klasse bildet kartierte Parks ab. Ein fehlendes Zugangstag lässt den tatsächlichen Zugang offen. Dokumentiert Abfrage, Abrufdatum und Lizenz sowie den Stand der Gemeindegrenze und des Zensus. [OpenStreetMap-Lizenz und Namensnennung](https://www.openstreetmap.org/copyright)
 
 ## B4 · REF einmal mit den QGIS-Werkzeugen rechnen
 
@@ -185,7 +185,7 @@ Speichert den überprüften Code als `scripts/gruenzugang.py`. Öffnet **Erweite
 
 1. Öffnet die Attributtabellen von `REF` und `WHO05`. Beide sollen dieselbe Zahl von Objekten wie `zensus_zellen` und eine Zeile je `zelle_id` haben. Die Felder `ew`, `versorgt` und `ansatz` müssen vorhanden sein. Prüft mit `"versorgt" IS NULL` auf fehlende Zuordnungen.
 2. Verknüpft `REF` und `WHO05` mit **Attribute nach Feldwert verknüpfen** über `zelle_id`, Methode **1:1**. Übernehmt aus WHO05 nur `versorgt` mit Präfix `who_`. Extrahiert mit `"versorgt" IS NOT NULL AND "who_versorgt" IS NOT NULL` die gemeinsam auswertbaren Zellen. Speichert sie als `vergleich`. [QGIS-Dokumentation zur Verknüpfung nach Feldwert][qgis-attribut-join]
-3. Öffnet **Ansicht → Bedienfelder → Statistische Zusammenfassung**. Wählt `vergleich` und Feld `ew`. Die **Summe** ohne Auswahl ist der gemeinsame Nenner. Wählt für REF `"versorgt" = 1` und für WHO05 `"who_versorgt" = 1`. Aktiviert für jeden Zähler **Nur ausgewählte Objekte**. Bei keiner ausgewählten Zelle ist der Zähler 0. Berechnet je Variante `100 × Zähler / Nenner`. Die Quote setzt einen positiven Nenner voraus. WHO05 muss bei diesem Datenstand gleich viele oder mehr Einwohner erfassen. [Definition der Quote bei van den Bosch et al.][ref-quelle] · [WHO05-Schwelle bei ISGlobal][who05-quelle]
+3. Filtert `vergleich` zur Kontrolle nach `"versorgt" = 1 AND "who_versorgt" = 0`. Bei gleichen Daten und gleicher Distanz muss die Trefferzahl null sein. Klärt Abweichungen vor der Kartierung. Öffnet **Ansicht → Bedienfelder → Statistische Zusammenfassung**. Wählt `vergleich` und Feld `ew`. Die **Summe** ohne Auswahl ist der gemeinsame Nenner. Wählt für REF `"versorgt" = 1` und für WHO05 `"who_versorgt" = 1`. Aktiviert für jeden Zähler **Nur ausgewählte Objekte**. Bei keiner ausgewählten Zelle ist der Zähler 0. Berechnet je Variante `100 × Zähler / Nenner`. Die Quote setzt einen positiven Nenner voraus. [Definition der Quote bei van den Bosch et al.][ref-quelle] · [WHO05-Schwelle bei ISGlobal][who05-quelle]
 4. Speichert das Projekt mit `REF`, `WHO05` und `vergleich`. Für den Austausch gehören die verwendeten GeoPackages und `protokoll/qgis-befehle.md` in den Projektordner. Wenn euch das Skript geholfen hat, legt es ebenfalls dazu. Entfernt temporäre Layer und den bundesweiten CSV-Layer aus dem Projekt, sobald die gespeicherten Layer kontrolliert sind.
 
 ## Optional · BBSR als dritte Rechenvariante
@@ -207,8 +207,10 @@ Wertet die Paare **1 ha / 300 m** und **10 ha / 700 m** getrennt aus. Für eine 
 
 # Teil C · Vergleich für Marburg (Sitzung 3)
 
+Für die gemeinsame Sitzung beginnt ihr mit dem [Befehlsblatt und Startpaket](03-befehlsblatt.qmd). Dort liegen vorbereitete Eingaben, ein geprüfter REF-Layer und die Skripte für einen durchgehenden Einstieg. Anschließend bearbeitet ihr den folgenden Vergleich.
+
 1. Stellt `REF` und `WHO05` in einer kleinen Tabelle gegenüber. Gebt die beiden Quoten und ihre Differenz in Prozentpunkten an.
-2. Erstellt im Layer `vergleich` mit dem **Feldrechner** ein Ganzzahlfeld `beide` als `"versorgt" + "who_versorgt"`. Kartiert es mit **Layereigenschaften → Symbolisierung → Kategorisiert**. `0` bedeutet in beiden Läufen unversorgt, `1` bedeutet nur in WHO05 versorgt, `2` bedeutet in beiden versorgt. Markiert eine Stelle, an der der kleinere Parkflächenfilter einen Unterschied macht. [REF][ref-quelle] · [WHO05][who05-quelle]
+2. Verwendet den Layer **Vergleich REF und WHO05** aus dem Prüfskript. `0` bedeutet in beiden Läufen unversorgt, `1` bedeutet nur in WHO05 versorgt, `2` bedeutet in beiden versorgt. Markiert eine Zelle, an der die kleinere Mindestfläche einen Unterschied macht. [REF][ref-quelle] · [WHO05][who05-quelle]
 3. Prüft eure Prognose und formuliert eine Aussagegrenze. Die Karte zeigt modellierte Nähe zu kartierten Parks. Die tatsächliche Nutzung wäre eine eigene Untersuchungsfrage. [Masterson et al. 2022, „Results“ und „Discussion“][nutzung-quelle]
 
 # Hintergrund · freiwillige Lektüre

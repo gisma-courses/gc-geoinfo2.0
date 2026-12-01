@@ -35,6 +35,7 @@ from qgis.core import (
     QgsProcessingParameterFeatureSource,
     QgsProcessingParameterNumber,
     QgsProcessingParameterRasterLayer,
+    QgsUnitTypes,
     QgsWkbTypes,
 )
 from qgis.PyQt.QtCore import QVariant
@@ -92,6 +93,17 @@ def distance_to_edge(rows, cols, row, col, xres, yres):
     )
 
 
+def distance_to_nodata(missing, cols, row, col, xres, yres):
+    """Distance from a cell centre to the nearest missing cell footprint."""
+    best = float("inf")
+    for index in missing:
+        other_row, other_col = divmod(index, cols)
+        dx = max(0.0, abs(other_col - col) - 0.5) * xres
+        dy = max(0.0, abs(other_row - row) - 0.5) * yres
+        best = min(best, hypot(dx, dy))
+    return best
+
+
 def nearest_higher_distance(values, cols, row, col, height, tolerance, xres, yres):
     """Distance between raster-cell centres, matching GDAL proximity."""
     best = None
@@ -133,11 +145,10 @@ def connected_to_higher(values, rows, cols, offsets, start_index,
             if next_row < 0 or next_row >= rows or next_col < 0 or next_col >= cols:
                 continue
             next_index = next_row * cols + next_col
-            if (
-                not seen[next_index]
-                and values[next_index] is not None
-                and values[next_index] >= threshold
-            ):
+            height = values[next_index]
+            if height is None:
+                touches_edge = True
+            elif not seen[next_index] and height >= threshold:
                 seen[next_index] = 1
                 queue.append(next_index)
     return reaches_higher, touches_edge
@@ -226,8 +237,9 @@ class PerfectPeakMetrics(QgsProcessingAlgorithm):
         return """
         Berechnet für vorgegebene Gipfelpunkte oder alle positiven Bereiche einer
         Gipfelmaske die rasterbasierte Dominanz sowie ein Scharten- und
-        Prominenzintervall. Das DGM und die Eingaben müssen in einem projizierten
-        KBS mit Meter-Einheiten vorliegen.
+        Prominenzintervall. Das DGM muss in einem projizierten KBS mit
+        Meter-Einheiten vorliegen. Punkte mit gültigem KBS werden bei Bedarf
+        für die Berechnung transformiert.
 
         Gipfelpunkte werden auf die höchste Zelle im Fangradius gesetzt;
         snap_m gibt die Verschiebung an.
@@ -235,8 +247,8 @@ class PerfectPeakMetrics(QgsProcessingAlgorithm):
         Status:
         ok – Dominanz und Scharte sind innerhalb des DGM bestimmt.
         edge_relevant – die Fläche des Gipfels oberhalb der Scharte berührt
-        den DGM-Rand oder der DGM-Rand liegt näher als das gefundene höhere
-        Gelände; das Ergebnis ist nur ausschnittsbezogen.
+        den DGM-Rand oder eine NoData-Lücke, oder der Rand bzw. eine Lücke
+        liegt näher als das gefundene höhere Gelände.
         no_higher_terrain_in_dem – im DGM gibt es kein höheres Gelände.
         not_local_maximum – auch nach dem Fangen ist der Punkt kein lokales
         Maximum; Fangradius erhöhen oder Punkt prüfen.
@@ -270,6 +282,7 @@ class PerfectPeakMetrics(QgsProcessingAlgorithm):
                 "Mindesthöhenunterschied für 'höheres Gelände' (m)",
                 defaultValue=0.0,
                 parentParameterName=self.DEM,
+                minValue=0.0,
             )
         )
         self.addParameter(
@@ -304,6 +317,16 @@ class PerfectPeakMetrics(QgsProcessingAlgorithm):
             raise QgsProcessingException("Das DGM fehlt.")
         if source is None and peak_mask is None:
             raise QgsProcessingException("Gipfelpunkte oder Gipfelmaske fehlen.")
+        if not dem.crs().isValid() or dem.crs().isGeographic() or dem.crs().mapUnits() != QgsUnitTypes.DistanceMeters:
+            raise QgsProcessingException("Das DGM braucht ein projiziertes KBS mit Meter-Einheiten.")
+        if source is not None:
+            if QgsWkbTypes.isMultiType(source.wkbType()):
+                raise QgsProcessingException(
+                    "Der Gipfellayer muss Einzelpunkte enthalten. Mehrfachpunkte "
+                    "zuerst mit „Mehrteilige zu einteiligen Geometrien“ umwandeln."
+                )
+            if not source.sourceCrs().isValid():
+                raise QgsProcessingException("Dem Gipfellayer fehlt ein gültiges KBS.")
 
         provider = dem.dataProvider()
         extent = provider.extent()
@@ -327,6 +350,7 @@ class PerfectPeakMetrics(QgsProcessingAlgorithm):
         cell_count = cols * rows
         values = [None] * cell_count
         valid_values = []
+        missing = []
         for row in range(rows):
             for col in range(cols):
                 index = row * cols + col
@@ -334,6 +358,8 @@ class PerfectPeakMetrics(QgsProcessingAlgorithm):
                     value = float(block.value(row, col))
                     values[index] = value
                     valid_values.append(value)
+                else:
+                    missing.append(index)
 
         if not valid_values:
             raise QgsProcessingException("Das DGM enthält nur NoData-Zellen.")
@@ -341,8 +367,7 @@ class PerfectPeakMetrics(QgsProcessingAlgorithm):
 
         neighbour_offsets = OFFSETS_4 if connectivity == 0 else OFFSETS_8
 
-        out_fields = QgsFields(source.fields()) if source is not None else QgsFields()
-        for name, field_type in (
+        metrics = (
             ("pp_id", QVariant.String),
             ("snap_m", QVariant.Double),
             ("peak_h_m", QVariant.Double),
@@ -358,7 +383,25 @@ class PerfectPeakMetrics(QgsProcessingAlgorithm):
             ("e_code_hi", QVariant.Double),
             ("e_note", QVariant.String),
             ("pp_status", QVariant.String),
-        ):
+        )
+        out_fields = QgsFields()
+        if source is not None:
+            input_fields = source.fields()
+            reserved = {name.casefold() for name, _ in metrics}
+            used = reserved | {field.name().casefold() for field in input_fields}
+            for input_field in input_fields:
+                field = QgsField(input_field)
+                if field.name().casefold() in reserved:
+                    original_name = field.name()
+                    name = f"{original_name}_input"
+                    suffix = 2
+                    while name.casefold() in used:
+                        name = f"{original_name}_input_{suffix}"
+                        suffix += 1
+                    field.setName(name)
+                    used.add(name.casefold())
+                out_fields.append(field)
+        for name, field_type in metrics:
             field_length = 96 if name == "e_note" else 32
             out_fields.append(QgsField(name, field_type, "", field_length, 3))
 
@@ -490,7 +533,10 @@ class PerfectPeakMetrics(QgsProcessingAlgorithm):
                     centre_y = extent.yMaximum() - (row + 0.5) * yres
                     snap_distance = hypot(centre_x - point.x(), centre_y - point.y())
                     # Output geometry = analysed raster cell (in DGM CRS).
-                    geometry = QgsGeometry.fromPointXY(QgsPointXY(centre_x, centre_y))
+                    analysed_point = geometry.constGet().clone()
+                    analysed_point.setX(centre_x)
+                    analysed_point.setY(centre_y)
+                    geometry = QgsGeometry(analysed_point)
                     if reverse_transform is not None:
                         geometry.transform(reverse_transform)
                     peak_height = values[index]
@@ -515,7 +561,11 @@ class PerfectPeakMetrics(QgsProcessingAlgorithm):
                             else:
                                 prominence_low = max(0.0, peak_height - saddle_high)
                                 prominence_high = max(0.0, peak_height - saddle_low)
-                                dominance_edge = dominance > edge_distance
+                                known_extent = min(
+                                    edge_distance,
+                                    distance_to_nodata(missing, cols, row, col, xres, yres),
+                                )
+                                dominance_edge = dominance > known_extent
                                 status = (
                                     "edge_relevant"
                                     if island_edge or dominance_edge
@@ -560,7 +610,8 @@ class PerfectPeakMetrics(QgsProcessingAlgorithm):
                     status,
                 ]
             )
-            sink.addFeature(result, QgsFeatureSink.FastInsert)
+            if not sink.addFeature(result, QgsFeatureSink.FastInsert):
+                raise QgsProcessingException(self.writeFeatureError(sink, parameters, self.OUTPUT))
 
             feedback.pushInfo("peak_{0}: {1}".format(feature_number + 1, status))
             feedback.setProgress(int((feature_number + 1) * 100 / total))

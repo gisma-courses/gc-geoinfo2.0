@@ -3,14 +3,14 @@ title: "Sichtachsen und tote Winkel an der Lahnwiese - DOM1-basierte Viewshed-An
 subtitle: "Ersatzsitzung Thema 2"
 format:
   revealjs:
-    theme: [metropolis.scss]
+    theme: [../../_extensions/metropolis-theme/metropolis.scss]
     toc: false
     toc-depth: 2
     chalkboard: true
     menu: false
     slide-number: true
 lightbox: true
-bibliography: ../assets/geoinfo.bib
+bibliography: ../../assets/geoinfo.bib
 lang: de
 ---
 

@@ -34,7 +34,8 @@ Den Abschluss bildet das [Resume](resume.qmd): Was davon ist Grundlagenkurs Geoi
 ## Material
 
 - [Panoramaartikel (DAV Panorama 2/2012, S. 112–117)](../../assets/pdf/DAV_Panorama_2_2012.pdf)
-- [QGIS-Projekt `Perfekter_Gipfel_QGIS.zip`](../../assets/data/Perfekter_Gipfel_QGIS.zip) mit Geländemodell, Schummerung, Höhenlinien und PyQGIS-Tool – Anleitung in der [Umsetzung](arbeitsblatt/arbeitsauftrag.qmd)
+- [QGIS-Projekt `Perfekter_Gipfel_QGIS.zip`](../../assets/data/Perfekter_Gipfel_QGIS.zip) mit Geländemodell, Schummerung und Höhenlinien
+- [PyQGIS-Tool `perfect_peak_metrics.py`](../../scripts/perfect_peak_metrics.py) zum separaten Download. Die Installation steht in der [Umsetzung](arbeitsblatt/arbeitsauftrag.qmd#pyqgis-tool-dominanz-und-prominenzintervall).
 
 ## Portfolio
 

@@ -5,7 +5,7 @@ author: "KlimaResilienzSchule"
 date: "2026-10-22"
 format:
   revealjs:
-    theme: [default, metropolis.scss]
+    theme: [default, ../../_extensions/metropolis-theme/metropolis.scss]
     toc: false
     chalkboard: true
     menu: false
@@ -49,7 +49,7 @@ Vor dem Wärmebild fragen wir: **Welche Oberfläche nimmt viel Energie auf, spei
 | Lahn oder Teich | häufig kühlere Tagesoberfläche, thermisch träge |
 | trockene Wiese, Schotter, Baustelle | offen: möglicher Grenzfall |
 
-![Die Oberflächenklassen bündeln sichtbare Stadtflächen zu einem einfachen Arbeitsmodell.](../images/figures/fig03_vier_oberflaechenklassen.png){width="75%"}
+![Die Oberflächenklassen bündeln sichtbare Stadtflächen zu einem einfachen Arbeitsmodell.](../../images/fig03_vier_oberflaechenklassen.png){width="75%"}
 
 ## 2. Stadtstruktur lesen
 
@@ -70,7 +70,7 @@ Erst jetzt kommt die LST-Karte hinzu. Wir prüfen dieselben Flächen erneut:
 2. **Abweichung:** Eine erwartete warme Fläche erscheint weniger warm oder umgekehrt.
 3. **Erklärung:** Schatten, Feuchte, Material, Aufnahmezeit, Wolkenrest oder Mischpixel könnten eine Rolle spielen.
 
-![Vom sichtbaren Muster zum thermischen Test.](../images/figures/fig05_unterrichtsablauf.png){width="76%"}
+![Vom sichtbaren Muster zum thermischen Test.](../../images/fig05_unterrichtsablauf.png){width="76%"}
 
 ## Modellbeziehung
 

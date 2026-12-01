@@ -459,6 +459,18 @@ window.Quarto = {
  <span class="menu-text">Umsetzung</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../../../content/gruenzugang/slides/03-vergleich.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Teil 3 – Vom Klick zum Skript</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../../../content/gruenzugang/arbeitsblatt/03-befehlsblatt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Befehlsblatt und Startpaket</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="px-0"><hr class="sidebar-divider hi "></li>
@@ -546,7 +558,7 @@ window.Quarto = {
 </div>
 <div class="callout-body-container callout-body">
 <p><strong>Markieren:</strong> Punktobjekt in einem editierbaren Vektorlayer speichern. <strong>Einzeichnen:</strong> Linienobjekt mit mehreren Stützpunkten speichern. Danach im Attributformular die Felder ausfüllen – in den vorbereiteten Arbeitslayern <code>typ</code> (z. B. „Verbindung A–B“), <code>begruendung</code> und <code>status</code>.</p>
-<p>Eine Auswahl oder temporäre Skizze ist kein Ergebnis. Ergebnisse liegen als gespeicherte Objekte in den Arbeitslayern vor.</p>
+<p>Im Schartenlayer stehen <code>hoehe_m</code>, <code>begruendung</code> und <code>status</code> zur Verfügung. Speichert die Ergebnisse als Objekte in den Arbeitslayern.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled" title="QGIS: So speichert ihr eine neue Geometrie">
@@ -564,7 +576,7 @@ window.Quarto = {
 <li>Über das <strong>Stiftsymbol „Bearbeitungsmodus umschalten“</strong> die Bearbeitung einschalten.</li>
 <li><strong>„Punktobjekt hinzufügen“</strong> bzw. <strong>„Linienobjekt hinzufügen“</strong> wählen.</li>
 <li><strong>Punkt:</strong> einmal in die Karte klicken. <strong>Linie:</strong> mit Linksklicks Stützpunkte setzen, <strong>mit Rechtsklick abschließen</strong>.</li>
-<li>Im Attributformular <code>typ</code> und <code>begruendung</code> eintragen (in eigenen Layern die dort angelegten Felder) und bestätigen.</li>
+<li>Im Attributformular die Begründung eintragen und bestätigen. Bei einer Verbindung <code>typ</code>, bei einer Scharte die geschätzte <code>hoehe_m</code> ergänzen, sobald sie begründet ist.</li>
 <li><strong>Layeränderungen speichern</strong> und den Bearbeitungsmodus beenden. Zusätzlich das <strong>QGIS-Projekt speichern</strong> (<code>Strg+S</code>).</li>
 </ol>
 <p>Wenn die Werkzeuge fehlen: <code>Ansicht → Werkzeugkästen → Digitalisierung</code> einschalten. <strong>Layeränderungen</strong> und <strong>Projektänderungen</strong> sind zwei verschiedene Speicherungen.</p>
@@ -800,7 +812,7 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Fangradius</strong></td>
-<td style="text-align: left;"><code>3</code> Zellen: Punkte werden auf die höchste Zelle im Umkreis von 30 m gesetzt</td>
+<td style="text-align: left;"><code>3</code> Zellen je Zeile und Spalte. Das Suchfenster umfasst bis zu 7 × 7 Zellen.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Mindesthöhenunterschied</strong></td>
@@ -834,7 +846,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>Alle Daten benötigen ein projiziertes KBS mit Meter-Einheiten; Gipfelpunkte müssen auf gültigen DGM-Zellen liegen.</p>
+<p>Das DGM benötigt ein projiziertes KBS mit Meter-Einheiten. Der Gipfellayer benötigt Einzelpunkte mit gültigem KBS. Das Tool transformiert sie für die Berechnung bei Bedarf ins DGM-KBS. Ein Punkt muss auf einer gültigen DGM-Zelle liegen.</p>
 </section>
 <section id="ergebnisfelder" class="level2">
 <h2 class="anchored" data-anchor-id="ergebnisfelder">Ergebnisfelder</h2>
@@ -896,7 +908,8 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p><code>ok</code> bedeutet: Dominanz und Scharte sind innerhalb des DGM bestimmt. <code>edge_relevant</code> bedeutet: Die Fläche des Gipfels knapp oberhalb der Scharte berührt den DGM-Rand, oder der Rand liegt näher als das gefundene höhere Gelände (<code>rand_m</code> &lt; <code>dominanz_m</code>). Außerhalb der Daten könnte dann eine höhere Verbindung oder näheres höheres Gelände liegen; das Ergebnis ist nur ausschnittsbezogen. <code>no_higher_terrain_in_dem</code>, <code>not_local_maximum</code>, <code>outside_dem</code> und <code>nodata_cell</code> sind keine Nullwerte, sondern begründete offene Ergebnisse.</p>
+<p><code>ok</code> bedeutet, dass Dominanz und Scharte innerhalb des DGM bestimmt sind. <code>edge_relevant</code> markiert eine mögliche Abhängigkeit vom DGM-Rand oder von NoData-Lücken. Die Fläche knapp oberhalb der Scharte berührt eine solche Grenze, oder die Grenze liegt näher als das gefundene höhere Gelände. <code>no_higher_terrain_in_dem</code>, <code>not_local_maximum</code>, <code>outside_dem</code> und <code>nodata_cell</code> kennzeichnen offene Ergebnisse.</p>
+<p>Vorhandene Eingabefelder mit Namen von Ergebnisfeldern erhalten in der Ausgabe den Zusatz <code>_input</code>, beispielsweise <code>dominanz_m_input</code>. Darin bleiben die ursprünglichen Werte erhalten. Die neu berechnete Dominanz steht in <code>dominanz_m</code>.</p>
 </section>
 <section id="e-wert-formel-und-kritische-umsetzung" class="level2">
 <h2 class="anchored" data-anchor-id="e-wert-formel-und-kritische-umsetzung">E-Wert: Formel und kritische Umsetzung</h2>
@@ -990,7 +1003,7 @@ window.Quarto = {
 <div class="footer-banner">
 
     <a href="https://gisma-courses.github.io/gc/" target="_blank">GISMA (2026)</a> |
-    <a href="../unit00/impressum.html" target="_blank">Impressum</a>
+    <a href="https://www.uni-marburg.de/de/impressum" target="_blank">Impressum der Universität Marburg</a>
 
 </div>
 

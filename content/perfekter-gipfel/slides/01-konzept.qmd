@@ -25,7 +25,7 @@ Der „perfekte Gipfel“ ist kein Sonderfall. Er zeigt das Grundmuster jeder GI
 ## Ausgangspunkt: eine anschauliche Frage
 
 ::: {layout-align="center"}
-[![](../../../assets/images/pp/agis-workflow1.png){.tallfig}](../../../assets/pdf/DAV_Panorama_2_2012.pdf)
+[![](../../../assets/images/pp/agis-workflow1.png){.tallfig fig-alt="Einstieg über den Beitrag „Der perfekte Gipfel“ im DAV-Panorama"}](../../../assets/pdf/DAV_Panorama_2_2012.pdf)
 :::
 
 ::: {.keyline}
@@ -35,7 +35,7 @@ Die Frage lautet nicht: „Welcher Gipfel sieht wichtig aus?“ Sondern: **Welch
 ## Vom Begriff zu Kriterien
 
 ::: {layout-ncol="2" layout-valign="center"}
-![](../../../assets/images/pp/agis-concept1.png){.tallfig}
+![](../../../assets/images/pp/agis-concept1.png){.tallfig fig-alt="Der Panoramaartikel vergleicht Gipfel anhand ihrer Höhen und räumlichen Beziehungen"}
 
 ::: {.framebox}
 **Benötigte Größen**
@@ -54,7 +54,7 @@ Nicht jede Größe liegt direkt im DGM vor. Dominanz, Scharte und Prominenz werd
 
 ## Die E-Formel ist eine Modellentscheidung
 
-![](../../../assets/images/pp/formel.png){.fullfig}
+![](../../../assets/images/pp/formel.png){.fullfig fig-alt="E-Formel mit Höhe, Dominanz und Prominenz. Oberhalb von 100 km entfällt der Dominanzterm."}
 
 ::: {.keyline}
 Die Formel setzt voraus, dass $h$, $d$ und $p$ bereits fachlich begründet bestimmt wurden. Sie ersetzt diese Entscheidungen nicht.
@@ -119,17 +119,17 @@ Nicht die Bedienungsschritte sind der Workflow. Der Workflow beschreibt, **welch
 
 ## Umsetzung kann interaktiv beginnen
 
-![](../../../assets/images/pp/projektuebersicht.png){.tallfig}
+![](../../../assets/images/pp/projektuebersicht.png){.tallfig fig-alt="Geländekarte mit Gipfelkandidaten A–F, Startausschnitt um A und B und DGM-Rand"}
 
 Die lokale Hypothese wird als Linie und Schartenpunkt gespeichert. Sie ist ein prüfbarer Start, kein endgültiger Nachweis.
 
 ## … und reproduzierbar werden
 
-![](../../../assets/images/pp/hoehenstufen_dominanz.png){.fullfig}
+![](../../../assets/images/pp/hoehenstufen_dominanz.png){.fullfig fig-alt="Rasterdarstellungen zum höheren Gelände, zur Entfernung und zur Prüfung der Verbindung über Höhenstufen"}
 
 Rastermaske, Proximity und Höhenstufen machen die einzelnen Prüfungen wiederholbar. Das Skript automatisiert nur diese klar definierten Schritte.
 
-## Nicht Code, sondern eine nachvollziehbare Regel
+## Eine nachvollziehbare Rechenregel {.smaller}
 
 ::: {.docgrid}
 ::: {.doccard}
@@ -140,7 +140,7 @@ DGM, Gipfelpunkt oder Gipfelmaske
 ::: {.doccard}
 **Parameter**
 
-Höhentoleranz, Nachbarschaft, Stufenweite
+Fangfenster, Höhentoleranz, Nachbarschaft
 :::
 ::: {.doccard}
 **Ergebnis**
@@ -169,19 +169,19 @@ Eine gute Umsetzung zeigt Eingaben, Parameter, Ergebnis und Abbruchregel – una
 
 ## Prominenz durch Fluten denken
 
-![](../../../assets/images/pp/flood0.png){.fullfig}
+![](../../../assets/images/pp/flood0.png){.fullfig fig-alt="Flutung bei hoher Schwelle mit getrennten Gipfelbereichen"}
 
 Bei hoher Schwelle sind Gipfelbereiche getrennt. Mit sinkender Schwelle wachsen die Zusammenhangsflächen.
 
 ## Die maßgebliche Verbindung suchen
 
-![](../../../assets/images/pp/flood1.png){.fullfig}
+![](../../../assets/images/pp/flood1.png){.fullfig fig-alt="Flutung bei sinkender Schwelle mit wachsenden Zusammenhangsflächen"}
 
 Gesucht ist nicht der erstbeste Grat, sondern die **höchste** Schwelle, bei der die Fläche des Zielgipfels höheres Gelände erreicht.
 
 ## Abbruch und Aussagegrenze
 
-![](../../../assets/images/pp/flood2.png){.fullfig}
+![](../../../assets/images/pp/flood2.png){.fullfig fig-alt="Beispiel für die Verbindung mehrerer Gipfelbereiche im historischen Verfahren"}
 
 ::: {.keyline}
 Dokumentiert werden die letzte getrennte und die erste verbundene Stufe. Berührt die Fläche den DGM-Rand, bleibt das Ergebnis ausschnittsbezogen.

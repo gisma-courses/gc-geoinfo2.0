@@ -11,7 +11,9 @@ project:
     - content/perfekter-gipfel/resume.qmd
     - content/gruenzugang/index.qmd
     - content/gruenzugang/slides/01-quellen-abstraktion.qmd
+    - content/gruenzugang/slides/03-vergleich.qmd
     - content/gruenzugang/arbeitsblatt/arbeitsauftrag.qmd
+    - content/gruenzugang/arbeitsblatt/03-befehlsblatt.qmd
 
 website:
   favicon: images/logo.png
@@ -139,6 +141,10 @@ website:
               text: "Teil 1 – Lesarten und Abstraktion"
             - href: content/gruenzugang/arbeitsblatt/arbeitsauftrag.qmd
               text: "Umsetzung"
+            - href: content/gruenzugang/slides/03-vergleich.qmd
+              text: "Teil 3 – Vom Klick zum Skript"
+            - href: content/gruenzugang/arbeitsblatt/03-befehlsblatt.qmd
+              text: "Befehlsblatt und Startpaket"
               
         # - text: "---"
         # - section: "Reader Projektarbeit "
