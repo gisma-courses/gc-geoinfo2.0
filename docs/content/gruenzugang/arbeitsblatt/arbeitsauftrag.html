@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -735,6 +770,109 @@ background-size: cover;
 <li>Sucht <strong>Layer reprojizieren</strong> (<code>native:reprojectlayer</code>). Eingabe <code>zensus_marburg_3035</code>, Ziel-KBS <strong>EPSG:25832</strong>. Speichert das Ergebnis als <code>zensus_punkte</code>.</li>
 <li>Sucht <strong>Geometrie nach Ausdruck</strong> (<code>native:geometrybyexpression</code>). Eingabe ist wieder <strong><code>zensus_marburg_3035</code></strong>. Wählt als Ausgabegeometrie <strong>Polygon</strong> und verwendet <code>bounds(buffer($geometry, 50))</code>. Damit entstehen im ursprünglichen Zensus-KBS quadratische Zellen mit 100 m Seitenlänge. Speichert das Ergebnis als <code>zensus_zellen</code>. <code>zensus_punkte</code> und <code>zensus_zellen</code> müssen dieselben Zell-IDs und Einwohnerzahlen enthalten. Für die Karte übertragen wir die Punktentscheidung per <code>zelle_id</code> auf das jeweilige Quadrat.</li>
 </ol>
+<div id="exkurs-zensus-sqlite" class="callout callout-style-default callout-note callout-titled" title="Exkurs · Das bundesweite Zensusgitter in SQLite abfragen">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Exkurs · Das bundesweite Zensusgitter in SQLite abfragen
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Für wiederholte Auswertungen könnt ihr die Bevölkerungszahlen des <strong>Zensus 2022 im 100-m-Gitter</strong> einmalig in SQLite importieren. Die Datenbank enthält dann die vollständige Deutschland-Datei dieser Auflösung. Mit SQL wählt ihr einen Ausschnitt aus und könnt die Einwohnerzahlen später mit den räumlichen Ergebnissen aus QGIS verbinden. <a href="https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Zensus2022/_inhalt.html">Destatis · Bevölkerungszahlen in Gitterzellen</a></p>
+<p><strong>1 · Die vollständige Tabelle importieren</strong></p>
+<p>Legt <code>Zensus2022_Bevoelkerungszahl.zip</code> aus B2 im Projektunterordner <code>daten</code> ab. Speichert den folgenden Code daneben als <code>zensus_import.py</code>. Öffnet ein Terminal in <code>daten</code> und startet die Datei mit <code>python3 zensus_import.py</code> (unter Windows mit <code>py -3 zensus_import.py</code>). Der Import liest die CSV direkt aus dem ZIP, schreibt jede Zelle in die Datenbank und legt einen Index auf die Koordinaten an. Fehlende oder ungültige Einwohnerwerte werden zu <code>NULL</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sqlite3</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> io <span class="im">import</span> TextIOWrapper</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> zipfile <span class="im">import</span> ZipFile</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>database <span class="op">=</span> Path(<span class="st">"zensus_2022.sqlite"</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> database.exists():</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">SystemExit</span>(<span class="st">"zensus_2022.sqlite existiert bereits. Öffnet sie für weitere Abfragen."</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> ZipFile(<span class="st">"Zensus2022_Bevoelkerungszahl.zip"</span>) <span class="im">as</span> archive:</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> archive.<span class="bu">open</span>(<span class="st">"Zensus2022_Bevoelkerungszahl_100m-Gitter.csv"</span>) <span class="im">as</span> member:</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>        rows <span class="op">=</span> csv.DictReader(TextIOWrapper(member, encoding<span class="op">=</span><span class="st">"utf-8-sig"</span>, newline<span class="op">=</span><span class="st">""</span>), delimiter<span class="op">=</span><span class="st">";"</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>        <span class="kw">def</span> zellen():</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> row <span class="kw">in</span> rows:</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>                ew <span class="op">=</span> row[<span class="st">"Einwohner"</span>].strip()</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>                <span class="cf">yield</span> (</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>                    row[<span class="st">"GITTER_ID_100m"</span>],</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>                    <span class="bu">int</span>(row[<span class="st">"x_mp_100m"</span>]),</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>                    <span class="bu">int</span>(row[<span class="st">"y_mp_100m"</span>]),</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>                    <span class="bu">int</span>(ew) <span class="cf">if</span> ew.isascii() <span class="kw">and</span> ew.isdecimal() <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>                )</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> sqlite3.<span class="ex">connect</span>(database) <span class="im">as</span> db:</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>            db.execute(<span class="st">"BEGIN"</span>)</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>            db.execute(<span class="st">"""</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="st">                CREATE TABLE zensus_100m (</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="st">                    zelle_id TEXT PRIMARY KEY NOT NULL,</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="st">                    x_m INTEGER NOT NULL,</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="st">                    y_m INTEGER NOT NULL,</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="st">                    ew INTEGER CHECK (ew &gt;= 0)</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="st">                )</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="st">            """</span>)</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>            db.executemany(<span class="st">"INSERT INTO zensus_100m VALUES (?, ?, ?, ?)"</span>, zellen())</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>            db.execute(<span class="st">"CREATE INDEX zensus_xy ON zensus_100m(x_m, y_m)"</span>)</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>            anzahl, mit_einwohnerzahl <span class="op">=</span> db.execute(</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>                <span class="st">"SELECT COUNT(*), COUNT(ew) FROM zensus_100m"</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>            ).fetchone()</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>anzahl<span class="sc">}</span><span class="ss"> Zellen importiert, </span><span class="sc">{</span>mit_einwohnerzahl<span class="sc">}</span><span class="ss"> mit gültiger Einwohnerzahl."</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Beim verwendeten ZIP zeigt der Import <strong>3.088.037 Zellen</strong>. Die entstandene Datei <code>zensus_2022.sqlite</code> könnt ihr für weitere Abfragen wiederverwenden.</p>
+<p><strong>2 · Einen Ausschnitt aus SQLite holen</strong></p>
+<p>Öffnet im selben Terminal die Datenbank mit <code>sqlite3 zensus_2022.sqlite</code>. Gebt in der SQLite-Kommandozeile den folgenden Block ein. Die Zeilen mit Punkt konfigurieren den CSV-Export. Die Zahlen im <code>WHERE</code> beschreiben ein nach außen gerundetes Rechteck um Marburg in <strong>EPSG:3035</strong>. Für ein anderes Gebiet verwendet ihr dessen Ausdehnung im selben KBS. <a href="https://sqlite.org/cli.html">SQLite-Kommandozeile</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>.headers <span class="kw">on</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>.<span class="kw">mode</span> csv</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>.separator <span class="ot">";"</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>.once zensus_kandidaten_marburg.csv</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> zelle_id, x_m, y_m, ew</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> zensus_100m</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> x_m <span class="kw">BETWEEN</span> <span class="dv">4224000</span> <span class="kw">AND</span> <span class="dv">4241000</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> y_m <span class="kw">BETWEEN</span> <span class="dv">3070000</span> <span class="kw">AND</span> <span class="dv">3084000</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> ew <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span>;</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Ladet <code>zensus_kandidaten_marburg.csv</code> in QGIS wie oben als Punktlayer mit <strong>Semikolon</strong>, <strong>X = <code>x_m</code></strong>, <strong>Y = <code>y_m</code></strong> und <strong>EPSG:3035</strong>. Nennt den Layer <code>zensus_sql</code>. Der SQL-Export enthält auch Zellen im Rechteck außerhalb der Gemeindegrenze.</p>
+<p><strong>3 · Die Gemeindegrenze mit räumlichem SQL anwenden</strong></p>
+<p>Projiziert den Layer <code>marburg</code> mit <strong>Layer reprojizieren</strong> nach <strong>EPSG:3035</strong> und nennt die Ausgabe <code>marburg_3035</code>. Öffnet <strong>Layer → Layer hinzufügen → Virtuellen Layer hinzufügen/bearbeiten …</strong> und fügt die Abfrage ein. <code>ST_Intersects</code> nutzt die Geometrien und wählt dieselben Zellmittelpunkte wie <strong>Nach Position extrahieren → schneidet</strong>. Nur Zellen mit einem Treffer in der Gemeinde bleiben im Ergebnis. <a href="https://docs.qgis.org/3.44/en/docs/user_manual/working_with_vector/virtual_layers.html">Virtuelle Layer in QGIS</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> z.zelle_id, z.ew, z.geometry <span class="kw">AS</span> geometry <span class="co">/*:point:3035*/</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> zensus_sql <span class="kw">AS</span> z</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="kw">EXISTS</span> (</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">SELECT</span> <span class="dv">1</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FROM</span> marburg_3035 <span class="kw">AS</span> m</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">WHERE</span> ST_Intersects(z.geometry, m.geometry)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Exportiert den virtuellen Layer nach <code>daten/gruenzugang.gpkg</code> mit dem Layernamen <code>zensus_marburg_3035</code>. Die Felder <code>zelle_id</code> und <code>ew</code> liegen bereits im Arbeitsformat vor. Erstellt daraus wie in B2 beschrieben die Punkte in <strong>EPSG:25832</strong> und die Zensusquadrate. Die Parkpuffer und die Entscheidungen REF und WHO05 berechnet ihr mit dem anschließenden QGIS-Workflow.</p>
+<p><strong>4 · Die Quoten per SQL auswerten</strong></p>
+<p>Wenn ihr den geprüften Layer <strong>Vergleich REF und WHO05</strong> aus Sitzung 3 als <code>daten/vergleich.gpkg</code> mit dem Layernamen <code>vergleich</code> gespeichert habt, öffnet SQLite wieder aus dem Ordner <code>daten</code>. <code>ATTACH</code> bindet das GeoPackage als zweite SQLite-Datenbank ein. Das GeoPackage liefert die Entscheidungen <code>ref</code> und <code>who05</code>. Über <code>zelle_id</code> holt der Join die Gewichte aus der vollständigen Zensustabelle. Die beiden Quoten haben denselben Nenner. <a href="https://sqlite.org/lang_attach.html">SQLite · ATTACH DATABASE</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>ATTACH <span class="kw">DATABASE</span> <span class="st">'vergleich.gpkg'</span> <span class="kw">AS</span> qgis;</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WITH</span> summen <span class="kw">AS</span> (</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> zellen,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>           <span class="fu">SUM</span>(z.ew) <span class="kw">AS</span> einwohner,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>           <span class="fu">SUM</span>(z.ew <span class="op">*</span> v.<span class="fu">ref</span>) <span class="kw">AS</span> ref_versorgt,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>           <span class="fu">SUM</span>(z.ew <span class="op">*</span> v.who05) <span class="kw">AS</span> who05_versorgt</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FROM</span> qgis.vergleich <span class="kw">AS</span> v</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">JOIN</span> zensus_100m <span class="kw">AS</span> z <span class="kw">USING</span> (zelle_id)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> zellen, einwohner,</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>       ref_versorgt,</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>       <span class="fu">ROUND</span>(<span class="fl">100.0</span> <span class="op">*</span> ref_versorgt <span class="op">/</span> <span class="fu">NULLIF</span>(einwohner, <span class="dv">0</span>), <span class="dv">2</span>) <span class="kw">AS</span> ref_prozent,</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>       who05_versorgt,</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>       <span class="fu">ROUND</span>(<span class="fl">100.0</span> <span class="op">*</span> who05_versorgt <span class="op">/</span> <span class="fu">NULLIF</span>(einwohner, <span class="dv">0</span>), <span class="dv">2</span>) <span class="kw">AS</span> who05_prozent,</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>       <span class="fu">ROUND</span>(<span class="fl">100.0</span> <span class="op">*</span> (who05_versorgt <span class="op">-</span> ref_versorgt)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>             <span class="op">/</span> <span class="fu">NULLIF</span>(einwohner, <span class="dv">0</span>), <span class="dv">2</span>) <span class="kw">AS</span> differenz_prozentpunkte</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> summen;</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Vergleicht Zellzahl, Einwohnerzahl und Quoten mit der QGIS-Prüfung. Auf dem gemeinsamen Kursdatenstand sollen sie übereinstimmen.</p>
+</div>
+</div>
+</div>
 </section>
 </section>
 <section id="b3-osm-parks-laden-und-flächen-messen" class="level2">

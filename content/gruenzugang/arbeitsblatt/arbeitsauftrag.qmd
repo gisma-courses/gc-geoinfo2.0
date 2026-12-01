@@ -130,6 +130,123 @@ Für alle weiteren gespeicherten Szenarien und Zwischenlayer könnt ihr dasselbe
 8. Sucht **Layer reprojizieren** (`native:reprojectlayer`). Eingabe `zensus_marburg_3035`, Ziel-KBS **EPSG:25832**. Speichert das Ergebnis als `zensus_punkte`.
 9. Sucht **Geometrie nach Ausdruck** (`native:geometrybyexpression`). Eingabe ist wieder **`zensus_marburg_3035`**. Wählt als Ausgabegeometrie **Polygon** und verwendet `bounds(buffer($geometry, 50))`. Damit entstehen im ursprünglichen Zensus-KBS quadratische Zellen mit 100 m Seitenlänge. Speichert das Ergebnis als `zensus_zellen`. `zensus_punkte` und `zensus_zellen` müssen dieselben Zell-IDs und Einwohnerzahlen enthalten. Für die Karte übertragen wir die Punktentscheidung per `zelle_id` auf das jeweilige Quadrat.
 
+::: {#exkurs-zensus-sqlite .callout-note collapse="true" title="Exkurs · Das bundesweite Zensusgitter in SQLite abfragen"}
+
+Für wiederholte Auswertungen könnt ihr die Bevölkerungszahlen des **Zensus 2022 im 100-m-Gitter** einmalig in SQLite importieren. Die Datenbank enthält dann die vollständige Deutschland-Datei dieser Auflösung. Mit SQL wählt ihr einen Ausschnitt aus und könnt die Einwohnerzahlen später mit den räumlichen Ergebnissen aus QGIS verbinden. [Destatis · Bevölkerungszahlen in Gitterzellen](https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Zensus2022/_inhalt.html)
+
+**1 · Die vollständige Tabelle importieren**
+
+Legt `Zensus2022_Bevoelkerungszahl.zip` aus B2 im Projektunterordner `daten` ab. Speichert den folgenden Code daneben als `zensus_import.py`. Öffnet ein Terminal in `daten` und startet die Datei mit `python3 zensus_import.py` (unter Windows mit `py -3 zensus_import.py`). Der Import liest die CSV direkt aus dem ZIP, schreibt jede Zelle in die Datenbank und legt einen Index auf die Koordinaten an. Fehlende oder ungültige Einwohnerwerte werden zu `NULL`.
+
+```python
+import csv
+import sqlite3
+from io import TextIOWrapper
+from pathlib import Path
+from zipfile import ZipFile
+
+database = Path("zensus_2022.sqlite")
+if database.exists():
+    raise SystemExit("zensus_2022.sqlite existiert bereits. Öffnet sie für weitere Abfragen.")
+
+with ZipFile("Zensus2022_Bevoelkerungszahl.zip") as archive:
+    with archive.open("Zensus2022_Bevoelkerungszahl_100m-Gitter.csv") as member:
+        rows = csv.DictReader(TextIOWrapper(member, encoding="utf-8-sig", newline=""), delimiter=";")
+
+        def zellen():
+            for row in rows:
+                ew = row["Einwohner"].strip()
+                yield (
+                    row["GITTER_ID_100m"],
+                    int(row["x_mp_100m"]),
+                    int(row["y_mp_100m"]),
+                    int(ew) if ew.isascii() and ew.isdecimal() else None,
+                )
+
+        with sqlite3.connect(database) as db:
+            db.execute("BEGIN")
+            db.execute("""
+                CREATE TABLE zensus_100m (
+                    zelle_id TEXT PRIMARY KEY NOT NULL,
+                    x_m INTEGER NOT NULL,
+                    y_m INTEGER NOT NULL,
+                    ew INTEGER CHECK (ew >= 0)
+                )
+            """)
+            db.executemany("INSERT INTO zensus_100m VALUES (?, ?, ?, ?)", zellen())
+            db.execute("CREATE INDEX zensus_xy ON zensus_100m(x_m, y_m)")
+            anzahl, mit_einwohnerzahl = db.execute(
+                "SELECT COUNT(*), COUNT(ew) FROM zensus_100m"
+            ).fetchone()
+
+print(f"{anzahl} Zellen importiert, {mit_einwohnerzahl} mit gültiger Einwohnerzahl.")
+```
+
+Beim verwendeten ZIP zeigt der Import **3.088.037 Zellen**. Die entstandene Datei `zensus_2022.sqlite` könnt ihr für weitere Abfragen wiederverwenden.
+
+**2 · Einen Ausschnitt aus SQLite holen**
+
+Öffnet im selben Terminal die Datenbank mit `sqlite3 zensus_2022.sqlite`. Gebt in der SQLite-Kommandozeile den folgenden Block ein. Die Zeilen mit Punkt konfigurieren den CSV-Export. Die Zahlen im `WHERE` beschreiben ein nach außen gerundetes Rechteck um Marburg in **EPSG:3035**. Für ein anderes Gebiet verwendet ihr dessen Ausdehnung im selben KBS. [SQLite-Kommandozeile](https://sqlite.org/cli.html)
+
+```sql
+.headers on
+.mode csv
+.separator ";"
+.once zensus_kandidaten_marburg.csv
+SELECT zelle_id, x_m, y_m, ew
+FROM zensus_100m
+WHERE x_m BETWEEN 4224000 AND 4241000
+  AND y_m BETWEEN 3070000 AND 3084000
+  AND ew IS NOT NULL;
+```
+
+Ladet `zensus_kandidaten_marburg.csv` in QGIS wie oben als Punktlayer mit **Semikolon**, **X = `x_m`**, **Y = `y_m`** und **EPSG:3035**. Nennt den Layer `zensus_sql`. Der SQL-Export enthält auch Zellen im Rechteck außerhalb der Gemeindegrenze.
+
+**3 · Die Gemeindegrenze mit räumlichem SQL anwenden**
+
+Projiziert den Layer `marburg` mit **Layer reprojizieren** nach **EPSG:3035** und nennt die Ausgabe `marburg_3035`. Öffnet **Layer → Layer hinzufügen → Virtuellen Layer hinzufügen/bearbeiten …** und fügt die Abfrage ein. `ST_Intersects` nutzt die Geometrien und wählt dieselben Zellmittelpunkte wie **Nach Position extrahieren → schneidet**. Nur Zellen mit einem Treffer in der Gemeinde bleiben im Ergebnis. [Virtuelle Layer in QGIS](https://docs.qgis.org/3.44/en/docs/user_manual/working_with_vector/virtual_layers.html)
+
+```sql
+SELECT z.zelle_id, z.ew, z.geometry AS geometry /*:point:3035*/
+FROM zensus_sql AS z
+WHERE EXISTS (
+    SELECT 1
+    FROM marburg_3035 AS m
+    WHERE ST_Intersects(z.geometry, m.geometry)
+);
+```
+
+Exportiert den virtuellen Layer nach `daten/gruenzugang.gpkg` mit dem Layernamen `zensus_marburg_3035`. Die Felder `zelle_id` und `ew` liegen bereits im Arbeitsformat vor. Erstellt daraus wie in B2 beschrieben die Punkte in **EPSG:25832** und die Zensusquadrate. Die Parkpuffer und die Entscheidungen REF und WHO05 berechnet ihr mit dem anschließenden QGIS-Workflow.
+
+**4 · Die Quoten per SQL auswerten**
+
+Wenn ihr den geprüften Layer **Vergleich REF und WHO05** aus Sitzung 3 als `daten/vergleich.gpkg` mit dem Layernamen `vergleich` gespeichert habt, öffnet SQLite wieder aus dem Ordner `daten`. `ATTACH` bindet das GeoPackage als zweite SQLite-Datenbank ein. Das GeoPackage liefert die Entscheidungen `ref` und `who05`. Über `zelle_id` holt der Join die Gewichte aus der vollständigen Zensustabelle. Die beiden Quoten haben denselben Nenner. [SQLite · ATTACH DATABASE](https://sqlite.org/lang_attach.html)
+
+```sql
+ATTACH DATABASE 'vergleich.gpkg' AS qgis;
+
+WITH summen AS (
+    SELECT COUNT(*) AS zellen,
+           SUM(z.ew) AS einwohner,
+           SUM(z.ew * v.ref) AS ref_versorgt,
+           SUM(z.ew * v.who05) AS who05_versorgt
+    FROM qgis.vergleich AS v
+    JOIN zensus_100m AS z USING (zelle_id)
+)
+SELECT zellen, einwohner,
+       ref_versorgt,
+       ROUND(100.0 * ref_versorgt / NULLIF(einwohner, 0), 2) AS ref_prozent,
+       who05_versorgt,
+       ROUND(100.0 * who05_versorgt / NULLIF(einwohner, 0), 2) AS who05_prozent,
+       ROUND(100.0 * (who05_versorgt - ref_versorgt)
+             / NULLIF(einwohner, 0), 2) AS differenz_prozentpunkte
+FROM summen;
+```
+
+Vergleicht Zellzahl, Einwohnerzahl und Quoten mit der QGIS-Prüfung. Auf dem gemeinsamen Kursdatenstand sollen sie übereinstimmen.
+
+:::
+
 ## B3 · OSM-Parks laden und Flächen messen
 
 1. Installiert bei Bedarf **QuickOSM** über **Erweiterungen → Erweiterungen verwalten und installieren…**. Öffnet **Vektor → QuickOSM → QuickOSM** und wechselt zur **Schnellabfrage / Quick Query**. Wählt Schlüssel `leisure`, Wert `park`, räumliche Auswahl **Layerausdehnung / Layer extent** und den Layer `rechengebiet`. Führt die Abfrage aus. Verwendet den Ergebnislayer mit **Polygonen bzw. Multipolygonen**. Speichert diesen Datenstand für beide Läufe. [QuickOSM-Dokumentation](https://quickosm.github.io/QuickOSM/)
