@@ -23,9 +23,9 @@ Wir erarbeiten den Referenzlauf **REF** in QGIS. In Sitzung 3 verwenden alle den
 2. **Teil B:** Zensus und Parks vorbereiten und die REF-Kette mit QGIS-Werkzeugen erarbeiten. B5 und B6 beschreiben den vollständigen Ablauf für die selbst erstellten Eingaben.
 3. **Teil C:** Mit dem gemeinsamen Startpaket vom Klick zum geprüften Skript gehen und die beiden Varianten vergleichen.
 
-## Abgabe
+## Arbeitsprodukt
 
-Für Sitzung 3 gelten die [Abgabehinweise im Befehlsblatt](03-befehlsblatt.qmd#abgabe). Das Regelblatt aus Teil A hält die Fundstellen, Modellsetzungen und eure Prognose fest.
+Das [Arbeitsprodukt für Sitzung 3](03-befehlsblatt.qmd#arbeitsprodukt) ist im Befehlsblatt beschrieben. Das Regelblatt aus Teil A hält die Fundstellen, Modellsetzungen und eure Prognose fest.
 
 # Teil A · Lesarten und Abstraktion (Sitzung 1)
 
@@ -173,7 +173,7 @@ Speichert `REF` im GeoPackage `daten/gruenzugang.gpkg`. Kontrolliert im Ergebnis
 
 ### Aus dem Protokoll ein Skript machen
 
-Die KI erhält das Befehlsprotokoll und die Layernamen. Lokale Benutzerpfade könnt ihr im geteilten Text durch den Projektordner ersetzen. Nutzt zum Beispiel diesen Auftrag:
+Öffnet Chat AI der GWDG. Wählt **Föderierte Anmeldung → Philipps-Universität Marburg** und meldet euch mit eurem Uni-Account an. Fügt das Befehlsprotokoll, die Layernamen und den folgenden Auftrag ein. Lokale Benutzerpfade könnt ihr vorab durch den Projektordner ersetzen. [Chat AI öffnen](https://chat-ai.academiccloud.de/) · [Anmeldehilfe des Hochschulrechenzentrums](https://www.uni-marburg.de/de/hrz/dienste/ki-dienste#zugang)
 
 > Erstelle aus den unten stehenden sechs Aufrufen ein kurzes PyQGIS-Skript für die Python-Konsole im geöffneten QGIS-Projekt. Lade `parks`, `zensus_punkte` und `zensus_zellen` aus `daten/gruenzugang.gpkg` relativ zum Projektordner. Verwende die kopierten QGIS-Algorithmen und ihre Parameter. Ersetze temporäre Layer-IDs durch die Ausgaben der vorherigen `processing.run`-Aufrufe. Parametriere Mindestfläche, Distanz und Ansatz. Rechne WHO05 mit 5.000 m², 300 m und Ansatz `WHO05`. Erhalte alle Zellen, IDs, Einwohnerzahlen und die 1:1-Zuordnung. Speichere das Ergebnis getrennt als `daten/WHO05.gpkg` und lass das manuelle REF-Ergebnis erhalten. Nenne die Stelle, an der ich zu Prüfzwecken auf 10.000 m² und `REF_TEST` umstellen kann. Markiere Punkte, die anhand des Protokolls offen sind.
 

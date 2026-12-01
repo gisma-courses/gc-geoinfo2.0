@@ -11,7 +11,7 @@ format:
     number-sections: false
 ---
 
-[← Kursübersicht](../../index.qmd) · [Teil 1 – Folien](slides/01-quellen-abstraktion.qmd) · [Umsetzung](arbeitsblatt/arbeitsauftrag.qmd) · [Teil 3 – Befehlsblatt](arbeitsblatt/03-befehlsblatt.qmd)
+[← Kursübersicht](../../index.qmd) · [Teil 1 – Folien](slides/01-quellen-abstraktion.qmd) · [Umsetzung](arbeitsblatt/arbeitsauftrag.qmd) · [Teil 3 – Befehlsblatt](arbeitsblatt/03-befehlsblatt.qmd) · [Résumé](resume.qmd)
 
 ## Worum es geht
 
@@ -39,12 +39,12 @@ Die [Folien zu Teil A](slides/01-quellen-abstraktion.qmd) zeigen die Fundstellen
 |:--|:--|:--|
 | **1 · Lesarten und Abstraktion** | REF und WHO05 aus den Fundstellen ableiten und eine Prognose vereinbaren. | Kurzes Regelblatt mit Quellen und Modellsetzungen |
 | **2 · Umsetzung** | Zensus und Parks vorbereiten und die REF-Kette in QGIS aufbauen. | Zwischenergebnisse und nachvollziehbare Werkzeugschritte |
-| **3 · Vom Klick zum Skript** | Mit dem Startpaket einen Befehl sichern, das Skript mit REF prüfen und WHO05 rechnen. | Geprüftes Skript, zwei Quoten und ein Kartenbeispiel |
+| **3 · Vom Klick zum Skript** | Einen Befehl sichern, REF und WHO05 mit dem Editor-Skript prüfen und den Ablauf als Processing-Werkzeug verwenden. | Geprüftes Skript, kommentiertes Werkzeug, zwei Quoten und ein Kartenbeispiel |
 
 ## Was ihr aus dem perfekten Gipfel mitbringt
 
 Wie beim Gipfel machen wir den Einfluss einer einzelnen Modellentscheidung sichtbar. Bei gleichen Eingabedaten kann eine niedrigere Mindestgröße mehr Flächen und damit mehr Einwohner erfassen. Die Karte zeigt die Luftliniennähe zu kartierten Parks. Ob Menschen diese Parks tatsächlich nutzen, ist eine eigene Untersuchungsfrage. [Van den Bosch et al. 2016](https://research.slu.se/en/publications/development-of-an-urban-green-space-indicator-and-the-public-heal/) · [ISGlobal 2021](https://www.isglobal.org/en/-/isglobal-presenta-el-ranking-de-las-ciudades-europeas-con-mayor-mortalidad-atribuible-a-la-falta-de-espacios-verdes) · [Masterson et al. 2022](https://doi.org/10.3390/ijerph19042226)
 
-## Portfolio
+## Arbeitsprodukt
 
-Gebt das QGIS-Projekt mit `REF` und `WHO05`, das verwendete Skript, den Prüfvermerk und ein Kartenbeispiel ab. Ergänzt die beiden Quoten, ihre Differenz und eine knappe Aussage zur modellierten Versorgung in Marburg. Die BBSR-Rechnung und die zusätzlichen Lesebeispiele sind freiwillig.
+Zum Arbeitsprodukt gehören das QGIS-Projekt mit `REF` und `WHO05`, das Editor-Skript, das kommentierte Werkzeug, der Prüfvermerk und ein Kartenbeispiel. Ergänzt die beiden Quoten, ihre Differenz und eine knappe Aussage zur modellierten Versorgung in Marburg. So ist das Ergebnis auch für eine mögliche Abgabe vorbereitet. Die BBSR-Rechnung und die zusätzlichen Lesebeispiele sind freiwillig.

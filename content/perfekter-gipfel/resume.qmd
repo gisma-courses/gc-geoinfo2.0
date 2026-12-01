@@ -52,7 +52,7 @@ Ohne QGIS ließe sich keine dieser Fragen beantworten. Die Bedienung ist Vorauss
 | Rasterrechner | das Kriterium „höher als $h$“ als Maske |
 | GDAL Proximity | Dominanz als Distanz zum höheren Gelände |
 | Processing-Skript | dieselbe Regel für viele Gipfel wiederholen |
-| Projekt mit relativen Pfaden speichern | Nachvollziehbarkeit und Abgabe |
+| Projekt mit relativen Pfaden speichern | Nachvollziehbares und übertragbares Arbeitsprodukt |
 
 Wer weiß, **wozu** ein Werkzeug eingesetzt wird, kann es sicher bedienen, Fehler erkennen – und es bei Bedarf durch ein anderes ersetzen. Die Methode bleibt dieselbe.
 
@@ -129,7 +129,7 @@ Die Kursübersicht beschreibt für jeden Block drei Schritte. Beim Gipfel waren 
 2. **Umsetzung in QGIS** – Arbeitsblatt und Teil 3: Hypothese, Maske, Distanz, Höhenstufen.
 3. **Vergleich und Einordnung** – Teil 2 und Schritte 5–6: Gegenprüfung, Status, Artikel gegen Code.
 
-Grünzugang und Raumkonstruktion folgen demselben Muster mit anderen Begriffen, Daten und Werkzeugen. Portfolio und Klausur prüfen genau diese Verbindung: nicht, ob ein Werkzeug bedient wurde, sondern ob Annahmen, Daten, Methode und Aussagegrenzen begründet sind.
+Grünzugang und Raumkonstruktion folgen demselben Muster mit anderen Begriffen, Daten und Werkzeugen. Beim Grünzugang kommt der kontrollierte Vergleich zweier Modellvarianten über dieselben Zensuszellen hinzu. In euren Arbeitsprodukten haltet ihr fest, wie Annahmen, Daten, Methode und Aussagegrenzen zusammenhängen. Diese Verbindung erklärt ihr auch in der Klausur. [Résumé zum Grünzugang](../gruenzugang/resume.qmd)
 
 ## Fazit
 

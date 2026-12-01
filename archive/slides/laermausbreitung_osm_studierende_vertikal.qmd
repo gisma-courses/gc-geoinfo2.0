@@ -35,7 +35,7 @@ Kombiniert werden:
 - Abstand als Ausbreitungsproxy
 - Nutzungsorte als Relevanzproxy
 
-Abgabe: **eine Karte und fünf Sätze**.
+Das Arbeitsprodukt besteht aus **einer Karte und fünf Sätzen**.
 
 ## Technik: Projekt öffnen {.smaller}
 

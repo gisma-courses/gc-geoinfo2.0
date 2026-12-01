@@ -35,7 +35,7 @@ Genutzt werden nur OSM-Daten:
 - Abstand zur Straße
 - Nutzungsorte
 
-Abgabe: **Karte + fünf Sätze**.
+Das Arbeitsprodukt besteht aus **einer Karte und fünf Sätzen**.
 
 ## Technik: Projekt öffnen {.smaller}
 

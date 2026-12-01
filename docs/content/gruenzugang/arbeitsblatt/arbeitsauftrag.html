@@ -442,6 +442,12 @@ background-size: cover;
  <span class="menu-text">Befehlsblatt und Startpaket</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../../../content/gruenzugang/resume.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Résumé und Ausblick</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="px-0"><hr class="sidebar-divider hi "></li>
@@ -458,7 +464,7 @@ background-size: cover;
   <ul class="collapse">
   <li><a href="#arbeitsauftrag" id="toc-arbeitsauftrag" class="nav-link active" data-scroll-target="#arbeitsauftrag">Arbeitsauftrag</a>
   <ul class="collapse">
-  <li><a href="#abgabe" id="toc-abgabe" class="nav-link" data-scroll-target="#abgabe">Abgabe</a></li>
+  <li><a href="#arbeitsprodukt" id="toc-arbeitsprodukt" class="nav-link" data-scroll-target="#arbeitsprodukt">Arbeitsprodukt</a></li>
   </ul></li>
   <li><a href="#teil-a-lesarten-und-abstraktion-sitzung-1" id="toc-teil-a-lesarten-und-abstraktion-sitzung-1" class="nav-link" data-scroll-target="#teil-a-lesarten-und-abstraktion-sitzung-1">Teil A · Lesarten und Abstraktion (Sitzung 1)</a>
   <ul class="collapse">
@@ -501,9 +507,9 @@ background-size: cover;
 <li><strong>Teil B:</strong> Zensus und Parks vorbereiten und die REF-Kette mit QGIS-Werkzeugen erarbeiten. B5 und B6 beschreiben den vollständigen Ablauf für die selbst erstellten Eingaben.</li>
 <li><strong>Teil C:</strong> Mit dem gemeinsamen Startpaket vom Klick zum geprüften Skript gehen und die beiden Varianten vergleichen.</li>
 </ol>
-<section id="abgabe" class="level2">
-<h2 class="anchored" data-anchor-id="abgabe">Abgabe</h2>
-<p>Für Sitzung 3 gelten die <a href="../../../content/gruenzugang/arbeitsblatt/03-befehlsblatt.html#abgabe">Abgabehinweise im Befehlsblatt</a>. Das Regelblatt aus Teil A hält die Fundstellen, Modellsetzungen und eure Prognose fest.</p>
+<section id="arbeitsprodukt" class="level2">
+<h2 class="anchored" data-anchor-id="arbeitsprodukt">Arbeitsprodukt</h2>
+<p>Das <a href="../../../content/gruenzugang/arbeitsblatt/03-befehlsblatt.html#arbeitsprodukt">Arbeitsprodukt für Sitzung 3</a> ist im Befehlsblatt beschrieben. Das Regelblatt aus Teil A hält die Fundstellen, Modellsetzungen und eure Prognose fest.</p>
 </section>
 </section>
 <section id="teil-a-lesarten-und-abstraktion-sitzung-1" class="level1">
@@ -809,7 +815,7 @@ background-size: cover;
 </section>
 <section id="aus-dem-protokoll-ein-skript-machen" class="level3">
 <h3 class="anchored" data-anchor-id="aus-dem-protokoll-ein-skript-machen">Aus dem Protokoll ein Skript machen</h3>
-<p>Die KI erhält das Befehlsprotokoll und die Layernamen. Lokale Benutzerpfade könnt ihr im geteilten Text durch den Projektordner ersetzen. Nutzt zum Beispiel diesen Auftrag:</p>
+<p>Öffnet Chat AI der GWDG. Wählt <strong>Föderierte Anmeldung → Philipps-Universität Marburg</strong> und meldet euch mit eurem Uni-Account an. Fügt das Befehlsprotokoll, die Layernamen und den folgenden Auftrag ein. Lokale Benutzerpfade könnt ihr vorab durch den Projektordner ersetzen. <a href="https://chat-ai.academiccloud.de/">Chat AI öffnen</a> · <a href="https://www.uni-marburg.de/de/hrz/dienste/ki-dienste#zugang">Anmeldehilfe des Hochschulrechenzentrums</a></p>
 <blockquote class="blockquote">
 <p>Erstelle aus den unten stehenden sechs Aufrufen ein kurzes PyQGIS-Skript für die Python-Konsole im geöffneten QGIS-Projekt. Lade <code>parks</code>, <code>zensus_punkte</code> und <code>zensus_zellen</code> aus <code>daten/gruenzugang.gpkg</code> relativ zum Projektordner. Verwende die kopierten QGIS-Algorithmen und ihre Parameter. Ersetze temporäre Layer-IDs durch die Ausgaben der vorherigen <code>processing.run</code>-Aufrufe. Parametriere Mindestfläche, Distanz und Ansatz. Rechne WHO05 mit 5.000 m², 300 m und Ansatz <code>WHO05</code>. Erhalte alle Zellen, IDs, Einwohnerzahlen und die 1:1-Zuordnung. Speichere das Ergebnis getrennt als <code>daten/WHO05.gpkg</code> und lass das manuelle REF-Ergebnis erhalten. Nenne die Stelle, an der ich zu Prüfzwecken auf 10.000 m² und <code>REF_TEST</code> umstellen kann. Markiere Punkte, die anhand des Protokolls offen sind.</p>
 </blockquote>

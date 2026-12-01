@@ -14,6 +14,7 @@ project:
     - content/gruenzugang/slides/03-vergleich.qmd
     - content/gruenzugang/arbeitsblatt/arbeitsauftrag.qmd
     - content/gruenzugang/arbeitsblatt/03-befehlsblatt.qmd
+    - content/gruenzugang/resume.qmd
 
 website:
   favicon: images/logo.png
@@ -145,6 +146,8 @@ website:
               text: "Teil 3 – Vom Klick zum Skript"
             - href: content/gruenzugang/arbeitsblatt/03-befehlsblatt.qmd
               text: "Befehlsblatt und Startpaket"
+            - href: content/gruenzugang/resume.qmd
+              text: "Résumé und Ausblick"
               
         # - text: "---"
         # - section: "Reader Projektarbeit "

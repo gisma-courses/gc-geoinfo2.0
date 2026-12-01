@@ -37,6 +37,6 @@ Den Abschluss bildet das [Resume](resume.qmd): Was davon ist Grundlagenkurs Geoi
 - [QGIS-Projekt `Perfekter_Gipfel_QGIS.zip`](../../assets/data/Perfekter_Gipfel_QGIS.zip) mit Geländemodell, Schummerung und Höhenlinien
 - [PyQGIS-Tool `perfect_peak_metrics.py`](../../scripts/perfect_peak_metrics.py) zum separaten Download. Die Installation steht in der [Umsetzung](arbeitsblatt/arbeitsauftrag.qmd#pyqgis-tool-dominanz-und-prominenzintervall).
 
-## Portfolio
+## Arbeitsprodukt
 
-Das gespeicherte QGIS-Arbeitsprojekt mit den bearbeiteten Layern und eine kurze Einordnung eines ausgewählten Gipfels: Screenshot der Karte, Gipfelregel und Parameter, Prüfung des höheren Geländes, Schartenhypothese, ermittelte Werte, Vergleich mit einer Variante und Status der Aussage. Die Einzelheiten stehen unter [Abgabe](arbeitsblatt/arbeitsauftrag.qmd#abgabe).
+Zum Arbeitsprodukt gehören das gespeicherte QGIS-Projekt mit den bearbeiteten Layern und eine kurze Einordnung eines ausgewählten Gipfels. Dokumentiert den Kartenausschnitt, die Gipfelregel und Parameter, die Prüfung des höheren Geländes, die Schartenhypothese, die ermittelten Werte, eine Vergleichsvariante und den Status der Aussage. Das Ergebnis kann bei Bedarf als Abgabe dienen. [Arbeitsprodukt im Arbeitsblatt](arbeitsblatt/arbeitsauftrag.qmd#arbeitsprodukt)

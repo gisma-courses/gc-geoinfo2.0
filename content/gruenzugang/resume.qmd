@@ -1,29 +1,45 @@
 ---
-title: "Resume: Grünzugang"
-subtitle: "Klingt gut – und was heißt es, wenn man es rechnet?"
+title: "Résumé: Grünzugang"
+subtitle: "Von der Empfehlung zum überprüfbaren räumlichen Vergleich"
 title-block-banner: ../../images/banner-gz.png
 title-block-banner-color: black
 lang: de
-draft: true
 format:
   html:
     toc: false
 ---
 
-<!-- ENTWURF – Struktur steht, Inhalte folgen. -->
+[← Überblick](index.qmd) · [Befehlsblatt und Arbeitsprodukt](arbeitsblatt/03-befehlsblatt.qmd#arbeitsprodukt) · [Résumé zum perfekten Gipfel](../perfekter-gipfel/resume.qmd)
 
-## Was davon ist Grundlagenkurs Geoinformatik?
+## Was ist aus der Frage geworden?
 
-<!-- Tabelle analog zum Gipfel: Abstraktion, Realität und Repräsentation, Datenbeschaffung und Datenkritik, Methode, Transparenz und Reproduzierbarkeit – jetzt am Grünzugang. -->
+Aus „Wie gut ist Marburg mit Grün versorgt?“ ist eine überprüfbare Frage geworden. **Wie verändert sich der Einwohneranteil in Reichweite eines kartierten Parks, wenn die Mindestfläche von 1 ha auf 0,5 ha sinkt?** Beide Läufe verwenden dieselben Parks, Zensusdaten und dieselbe 300-m-Luftlinie bis zur Parkfläche. Damit lässt sich der Effekt dieser einen Entscheidung auf Karte und Quote untersuchen. Für Wege, Zugänge oder tatsächliche Nutzung bräuchte man weitere Daten.
 
-## Was ihr diesmal selbst gemacht habt
+**Das Arbeitsprodukt** verbindet die Karte mit der Rechnung. Es zeigt beide Einwohnerquoten, ihre Differenz in Prozentpunkten und eine Zelle, deren Entscheidung sich ändert. Das Editor-Skript, das kommentierte Processing-Werkzeug und der Prüfvermerk halten fest, wie das Ergebnis zustande kam. [Arbeitsprodukt im Befehlsblatt](arbeitsblatt/03-befehlsblatt.qmd#arbeitsprodukt)
 
-<!-- Ansatz beim Wort genommen, Regel aus der Quelle gelesen, Referenzkette nachgebaut und umgebaut, Ansätze für Marburg verglichen – gegenüber dem Gipfel. -->
+## Welche Kompetenzen kommen zum Gipfelblock hinzu?
 
-## Und die Werkzeuge?
+| Kompetenz | Grünzugang | Anschluss an Block 1 |
+|:--|:--|:--|
+| **Eine Quelle in eine Rechenregel übersetzen** | Ihr haltet fest, welche Schwellen die Quellen nennen und welche Festlegungen ihr für Marburg ergänzt. Dazu gehören die Auswahl der OSM-Parks und der Bezug auf die Parkfläche. | Beim Gipfel habt ihr die Artikelformel, die fachlichen Begriffe und die tatsächlich implementierte Regel verglichen. |
+| **Räumliche Einheiten gezielt einsetzen** | Der Zensus-Zellmittelpunkt entscheidet über die Nähe. Auf der Karte erscheint das zugehörige Quadrat. Die Zell-ID verbindet beide Darstellungen, die Einwohnerzahl bestimmt das Gewicht in der Quote. | Beim Gipfel bestimmte das DGM-Raster, auf welcher Zelle eine Höhe abgelesen wird und welche Zellen als verbunden gelten. |
+| **Untersuchungsgebiet und Rechengebiet festlegen** | Für die Quote zählt die Bevölkerung innerhalb Marburgs. Parks aus einem Umfeld von 300 m können auch Zellen innerhalb der Gemeinde versorgen. Daher greift die Parkabfrage über die Stadtgrenze hinaus. | Am Rand des DGM konnten höheres Gelände oder eine wichtige Verbindung außerhalb des Ausschnitts liegen. In beiden Fällen bestimmt die Datenabdeckung, welche Beziehungen sichtbar werden. |
+| **Eine Variante kontrolliert vergleichen** | Ihr ändert die Mindestfläche und haltet Distanz, Datenstand und Bezugsbevölkerung fest. So lässt sich ein Unterschied auf diese Änderung zurückführen. | Die Rechnungen mit verschiedenen Gipfelregeln oder Nachbarschaften haben gezeigt, wie stark ein Ergebnis von seinen Modellannahmen abhängen kann. |
+| **Eine Auswertung reproduzieren und prüfen** | Ihr verbindet dokumentierte Werkzeugaufrufe zu einem Editor-Skript und verwendet denselben Ablauf anschließend als Werkzeug mit veränderbaren Parametern. Ihr prüft beide Fassungen anhand der Zell-IDs. | Beim Gipfel habt ihr Kennwerte, Parameter und Gültigkeitsstatus zusammen betrachtet. Hier prüft ihr zusätzlich, ob zwei Implementierungen für jede räumliche Einheit dasselbe Ergebnis liefern. |
 
-<!-- QuickOSM, Ausdrücke, Puffer, Netzwerkanalyse, grafischer Modellierer – jeweils mit fachlichem Zweck. -->
+## Was macht den Vergleich belastbar?
 
-## Fazit
+1. **Gleicher Nenner.** Die Quote ist die Summe der Einwohner in den versorgten Zellen geteilt durch die Summe der Einwohner in allen ausgewerteten Zellen. Wenn von zwei Zellen mit 10 und 100 Einwohnern nur die erste versorgt ist, sind rund 9 % der Bevölkerung erfasst. Deshalb dokumentiert ihr, welche Zellen in beiden Varianten zählen.
+2. **Eine Erwartung vor der Rechnung.** Bei 0,5 ha bleiben alle Parks aus dem 1-ha-Lauf erhalten. Bei gleichen Daten und gleicher Distanz muss folglich jede in REF als versorgt eingestufte Zelle auch in WHO05 versorgt sein. Ein unerwarteter Wechsel zeigt, wo ihr Eingaben, Parameter oder Zuordnungen prüfen müsst.
+3. **Zelle für Zelle prüfen.** Für denselben Ansatz vergleicht ihr die Zell-IDs, Einwohnerzahlen und Entscheidungen. Gleiche Quoten können sich aus verschiedenen Zellzuordnungen ergeben. Der zellweise Vergleich prüft daher auch die Karte. Er gilt für den Referenzlauf und für die Übertragung vom Editor in die Processing-Werkzeugkiste.
 
-<!-- Übertragbarkeit auf Block 3 (Raumkonstruktion). -->
+## Was lässt sich auf andere Fälle übertragen?
+
+Wenn ihr etwa die Erreichbarkeit von Schulen oder Haltestellen untersuchen wollt, könnt ihr denselben Ablauf verwenden:
+
+1. **Bezugsgruppe und Einheit bestimmen.** Wer soll erreicht werden, und wie wird ihr Standort abgebildet?
+2. **Erreichbarkeit messbar machen.** Welche Zielobjekte zählen, welche Distanz gilt, und wie weit müssen die Eingangsdaten reichen?
+3. **Eine Variante begründen.** Haltet fest, welche Annahme ihr ändert, und formuliert vor der Rechnung eine Erwartung.
+4. **Das Ergebnis für eine Einheit und für das Gebiet erklären.** Zeigt am Einzelfall, wodurch sich die Entscheidung ändert, und beschreibt, was daraus für Karte und Quote folgt.
+
+Für den nächsten Themenblock ist besonders die Distanzregel wichtig. Beim Wechsel von Luftlinie zu Fußwegen werden Netz, Zugänge und Barrieren zu Bestandteilen des Modells. Damit könnt ihr eine andere Form von Erreichbarkeit untersuchen und den Einfluss dieser Entscheidung sichtbar machen.

@@ -58,11 +58,11 @@ Weitere Semestertermine dienen als Werkstatt und Puffer.
 
 Angeleitete Übungen und kurze studentische Impulse begleiten die Arbeit. Skripte und Reproduzierbarkeit sind optionale Vertiefungen.
 
-## Studienleistung und Prüfung
+## Arbeitsprodukte und Prüfung
 
-### Portfolio · bestanden / nicht bestanden
+### Arbeitsprodukte
 
-Je Block eine Karte oder ein Screenshot mit Parametern, kurzem Variantenvergleich und Aussagegrenzen.
+Je Block eine Karte oder ein Screenshot mit Parametern, kurzem Variantenvergleich und Aussagegrenzen. Bei einer vereinbarten Abgabe dient das Arbeitsprodukt als Grundlage.
 
 ### Klausur · benotet, auf Papier
 

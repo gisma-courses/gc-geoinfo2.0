@@ -43,10 +43,10 @@ Kopiert den Python-Befehl des **1-ha-Laufs** aus **Verarbeitung → Verlauf**.
 Parks filtern → puffern → Zellmittelpunkte zuordnen → 0 oder 1 setzen → auf Zellen übertragen → Ansatz benennen
 :::
 
-Gebt euren Filterbefehl und die fünf Aufrufe aus dem Befehlsblatt in den KI-Chat. Die Ausgabe des ersten Schritts wird zur Eingabe des Puffers.
+Gebt euren Filterbefehl und die fünf Aufrufe aus dem Befehlsblatt in **Chat AI der Academic Cloud** ein. Die Ausgabe des ersten Schritts wird zur Eingabe des Puffers. [Chat AI öffnen](https://chat-ai.academiccloud.de/)
 
 ::: {.notes}
-Zeigt den kopierten Befehl einer Gruppe. Hebt darin die Flächenschwelle und den temporären Layerbezug hervor. Wenn Gruppen nach einem kurzen Versuch steckenbleiben, gebt die Fassung aus scripts/gruenzugang_qgis.py frei und lasst sie den Rechenkern markieren.
+Zeigt den kopierten Befehl einer Gruppe. Hebt darin die Flächenschwelle und den temporären Layerbezug hervor. Bei einer Fehlermeldung, einer fehlenden Ergebnisdatei oder einer fehlgeschlagenen Zellprüfung können die Gruppen mit scripts/gruenzugang_qgis.py weiterarbeiten.
 :::
 
 ## Zuerst REF wiederholen
@@ -73,15 +73,24 @@ Setzt im Rechenskript **5.000 m²** und `WHO05` ein. Die Distanz bleibt **300 m*
 Jede in REF versorgte Zelle muss auch bei WHO05 versorgt sein.
 :::
 
+## Das Skript als Werkzeug verwenden
+
+1. Lasst aus eurem geprüften Editor-Skript ein kommentiertes Processing-Werkzeug erstellen.
+2. Fügt die Python-Datei über **Werkzeugkiste → Skripte** hinzu.
+3. Wählt Layer und Parameter im Dialog und speichert die beiden Läufe in `daten/toolbox/`.
+4. Prüft die Ergebnisse wieder zellweise. WHO05 aus der Werkzeugkiste muss mit WHO05 aus dem Editor übereinstimmen.
+
+[Zusatzaufgabe und KI-Auftrag öffnen](../arbeitsblatt/03-befehlsblatt.qmd#processing-werkzeug)
+
 ## Eine orange Zelle erklären
 
 - Welcher Park kommt für diese Zelle durch die kleinere Schwelle hinzu?
 - Wie groß ist er und wie weit liegt er vom Zellmittelpunkt entfernt?
 - Welche Aussage trägt die Modellregel für die Einwohner dieser Zelle?
 
-**Abgabe:** Skript, Prüfvermerk, beide Quoten und Kartenausschnitt mit der ausgewählten Zell-ID.
+**Arbeitsprodukt** · Editor-Skript, kommentiertes Werkzeug, Prüfvermerk, beide Quoten und Kartenausschnitt mit der ausgewählten Zell-ID.
 
-[Befehlsblatt und Abgabe öffnen](../arbeitsblatt/03-befehlsblatt.qmd)
+[Arbeitsprodukt im Befehlsblatt](../arbeitsblatt/03-befehlsblatt.qmd#arbeitsprodukt)
 
 ::: {.notes}
 Kontrollwerte für den Paketdatenstand: REF 15.637 von 72.823 Einwohnern (21,4726 %), WHO05 17.955 von 72.823 (24,6557 %). Der Zuwachs beträgt 2.318 Einwohner oder 3,1831 Prozentpunkte.

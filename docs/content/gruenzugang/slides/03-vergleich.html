@@ -204,9 +204,9 @@ Chris Reudenbach
 <div class="process">
 <p>Parks filtern → puffern → Zellmittelpunkte zuordnen → 0 oder 1 setzen → auf Zellen übertragen → Ansatz benennen</p>
 </div>
-<p>Gebt euren Filterbefehl und die fünf Aufrufe aus dem Befehlsblatt in den KI-Chat. Die Ausgabe des ersten Schritts wird zur Eingabe des Puffers.</p>
+<p>Gebt euren Filterbefehl und die fünf Aufrufe aus dem Befehlsblatt in <strong>Chat AI der Academic Cloud</strong> ein. Die Ausgabe des ersten Schritts wird zur Eingabe des Puffers. <a href="https://chat-ai.academiccloud.de/">Chat AI öffnen</a></p>
 <aside class="notes">
-<p>Zeigt den kopierten Befehl einer Gruppe. Hebt darin die Flächenschwelle und den temporären Layerbezug hervor. Wenn Gruppen nach einem kurzen Versuch steckenbleiben, gebt die Fassung aus scripts/gruenzugang_qgis.py frei und lasst sie den Rechenkern markieren.</p>
+<p>Zeigt den kopierten Befehl einer Gruppe. Hebt darin die Flächenschwelle und den temporären Layerbezug hervor. Bei einer Fehlermeldung, einer fehlenden Ergebnisdatei oder einer fehlgeschlagenen Zellprüfung können die Gruppen mit scripts/gruenzugang_qgis.py weiterarbeiten.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -256,6 +256,16 @@ Chris Reudenbach
 <p>Jede in REF versorgte Zelle muss auch bei WHO05 versorgt sein.</p>
 </div>
 </section>
+<section id="das-skript-als-werkzeug-verwenden" class="slide level2">
+<h2>Das Skript als Werkzeug verwenden</h2>
+<ol type="1">
+<li>Lasst aus eurem geprüften Editor-Skript ein kommentiertes Processing-Werkzeug erstellen.</li>
+<li>Fügt die Python-Datei über <strong>Werkzeugkiste → Skripte</strong> hinzu.</li>
+<li>Wählt Layer und Parameter im Dialog und speichert die beiden Läufe in <code>daten/toolbox/</code>.</li>
+<li>Prüft die Ergebnisse wieder zellweise. WHO05 aus der Werkzeugkiste muss mit WHO05 aus dem Editor übereinstimmen.</li>
+</ol>
+<p><a href="../../../content/gruenzugang/arbeitsblatt/03-befehlsblatt.html#processing-werkzeug">Zusatzaufgabe und KI-Auftrag öffnen</a></p>
+</section>
 <section id="eine-orange-zelle-erklären" class="slide level2">
 <h2>Eine orange Zelle erklären</h2>
 <ul>
@@ -263,8 +273,8 @@ Chris Reudenbach
 <li>Wie groß ist er und wie weit liegt er vom Zellmittelpunkt entfernt?</li>
 <li>Welche Aussage trägt die Modellregel für die Einwohner dieser Zelle?</li>
 </ul>
-<p><strong>Abgabe:</strong> Skript, Prüfvermerk, beide Quoten und Kartenausschnitt mit der ausgewählten Zell-ID.</p>
-<p><a href="../../../content/gruenzugang/arbeitsblatt/03-befehlsblatt.html">Befehlsblatt und Abgabe öffnen</a></p>
+<p><strong>Arbeitsprodukt</strong> · Editor-Skript, kommentiertes Werkzeug, Prüfvermerk, beide Quoten und Kartenausschnitt mit der ausgewählten Zell-ID.</p>
+<p><a href="../../../content/gruenzugang/arbeitsblatt/03-befehlsblatt.html#arbeitsprodukt">Arbeitsprodukt im Befehlsblatt</a></p>
 <aside class="notes">
 <p>Kontrollwerte für den Paketdatenstand: REF 15.637 von 72.823 Einwohnern (21,4726 %), WHO05 17.955 von 72.823 (24,6557 %). Der Zuwachs beträgt 2.318 Einwohner oder 3,1831 Prozentpunkte.</p>
 <p>Ein mögliches Beispiel ist die Zelle <code>CRS3035RES100mN3077100E4235100</code>. Ihr Mittelpunkt liegt rund 29 m vom Park Am Bismarckturm entfernt. Der Park ist rund 0,59 ha groß. Die Zelle ist in REF unversorgt und in WHO05 versorgt.</p>

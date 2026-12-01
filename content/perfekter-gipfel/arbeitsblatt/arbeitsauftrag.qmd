@@ -28,9 +28,9 @@ Ihr arbeitet vollständig **digital in QGIS**. Die gefundenen Gipfel werden als 
 4. **Aussagegrenzen benennen** (Schritt 5). Unterscheidet zwischen bestimmt, auf den Datenausschnitt beschränkt und noch offen. Ein begründet vorläufiges Ergebnis ist zulässig; zeigt, welche Information fehlt.
 5. **Vom Vorgehen zum Algorithmus** (Schritt 6). Beschreibt, wie ein Programm Gipfel finden, Verbindungen prüfen, eine Suche beenden und unvollständige Daten erkennen müsste. Vergleicht euren Ablauf danach mit dem Repository [`perfectPeak`](https://github.com/gisma/perfectPeak/tree/37b49f1).
 
-## Abgabe
+## Arbeitsprodukt
 
-Abgegeben wird das **gespeicherte QGIS-Arbeitsprojekt** mit den bearbeiteten Layern. Für das Portfolio ergänzt ihr eine kurze Einordnung eures ausgewählten Gipfels: einen Screenshot der Karte, eure Gipfelregel und die verwendeten Parameter, die Prüfung des höheren Geländes, die Schartenhypothese, die ermittelten Werte, einen Vergleich mit einer Variante (etwa der Gipfelregel einer anderen Gruppe oder 4er- statt 8er-Nachbarschaft) und den Status der Aussage. **Ein Ausdruck oder eine Papierkarte ist nicht erforderlich.**
+Speichert das **QGIS-Arbeitsprojekt** mit den bearbeiteten Layern. Ergänzt eine kurze Einordnung eures Gipfels mit Kartenausschnitt, Gipfelregel und Parametern, Prüfung des höheren Geländes, Schartenhypothese, ermittelten Werten, einem Variantenvergleich und dem Status der Aussage. Als Vergleich eignet sich etwa die Gipfelregel einer anderen Gruppe oder die 4er- gegenüber der 8er-Nachbarschaft. Bei einer vereinbarten Abgabe verwendet ihr dieses digitale Arbeitsprodukt.
 
 # QGIS-Workflow
 

@@ -14,6 +14,7 @@ from qgis.core import (
 from qgis.PyQt.QtCore import QVariant
 
 ANSATZ = "REF_TEST"
+ERGEBNISORDNER = "daten"  # Für die Werkzeugkiste: "daten/toolbox"
 
 
 def zellwerte(layer):
@@ -37,11 +38,13 @@ def main():
     project = QgsProject.instance()
     if not project.fileName():
         raise RuntimeError("Öffnet zuerst Gruenzugang_Marburg.qgz.")
-    data = Path(project.fileName()).parent / "daten"
+    project_folder = Path(project.fileName()).parent
+    data = project_folder / "daten"
+    output = project_folder / ERGEBNISORDNER / f"{ANSATZ}.gpkg"
     ref = QgsVectorLayer(f"{data / 'gruenzugang.gpkg'}|layername=REF", "REF", "ogr")
-    result = QgsVectorLayer(str(data / f"{ANSATZ}.gpkg"), ANSATZ, "ogr")
+    result = QgsVectorLayer(str(output), ANSATZ, "ogr")
     if not ref.isValid() or not result.isValid():
-        raise RuntimeError(f"Erwartet werden REF in gruenzugang.gpkg und daten/{ANSATZ}.gpkg mit einem Ergebnislayer.")
+        raise RuntimeError(f"Erwartet werden REF in gruenzugang.gpkg und {output} mit einem Ergebnislayer.")
 
     baseline = zellwerte(ref)
     current = zellwerte(result)
@@ -59,6 +62,28 @@ def main():
         raise ValueError("Die Prüfung ist fehlgeschlagen. Kontrolliert die Eingabelayer, Parameter und Joins.")
     print("Zellprüfung bestanden.")
     if ANSATZ == "REF_TEST":
+        return
+
+    toolbox = output.parent.resolve() != data.resolve()
+    if toolbox:
+        editor = QgsVectorLayer(str(data / "WHO05.gpkg"), "WHO05 aus dem Editor", "ogr")
+        if not editor.isValid():
+            raise RuntimeError("Für den Werkzeugtest braucht ihr zuerst daten/WHO05.gpkg aus dem Editor-Lauf.")
+        editor_values = zellwerte(editor)
+        differences = sum(editor_values.get(key) != current.get(key) for key in editor_values.keys() | current.keys())
+        print(f"Toolbox und Editor: {differences} abweichende Zellen bei WHO05.")
+        if differences:
+            raise ValueError("WHO05 aus der Werkzeugkiste weicht vom bestätigten Editor-Lauf ab.")
+
+    total = sum(weight for weight, served in baseline.values())
+    if total <= 0:
+        raise ValueError("Der REF-Layer benötigt eine positive Gesamteinwohnerzahl.")
+    n_ref = sum(weight for weight, served in baseline.values() if served)
+    n_who = sum(weight for weight, served in current.values() if served)
+    print(f"Einwohner gesamt: {total}. REF: {n_ref} ({100 * n_ref / total:.4f} %), "
+          f"WHO05: {n_who} ({100 * n_who / total:.4f} %).")
+    print(f"Zuwachs: {n_who - n_ref} Einwohner, {100 * (n_who - n_ref) / total:.4f} Prozentpunkte.")
+    if toolbox:
         return
 
     compare = QgsVectorLayer("Polygon", "Vergleich REF und WHO05", "memory")
@@ -93,12 +118,6 @@ def main():
     compare.updateExtents()
     project.addMapLayer(compare)
 
-    total = sum(weight for weight, served in baseline.values())
-    n_ref = sum(weight for weight, served in baseline.values() if served)
-    n_who = sum(weight for weight, served in current.values() if served)
-    print(f"Einwohner gesamt: {total}. REF: {n_ref} ({100 * n_ref / total:.4f} %), "
-          f"WHO05: {n_who} ({100 * n_who / total:.4f} %).")
-    print(f"Zuwachs: {n_who - n_ref} Einwohner, {100 * (n_who - n_ref) / total:.4f} Prozentpunkte.")
     print("Zum Sichern der Vergleichskarte den Layer als GeoPackage exportieren.")
 
 

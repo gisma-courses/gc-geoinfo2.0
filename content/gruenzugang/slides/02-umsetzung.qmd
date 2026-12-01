@@ -48,6 +48,6 @@ Prüfziel ist nicht die fachliche Angemessenheit der publizierten Schwellen, son
 
 <!-- REF/WHO05/BBSR mit identischen zelle_id und ew, ansatz, versorgt (1/0/NULL), optional wert; BBSR zusätzlich stufe_300 und stufe_700; auf identischen, gültigen Zellen vergleichen. -->
 
-# Abgabe
+# Arbeitsprodukt
 
 <!-- REF, WHO05 und BBSR mit gespeicherten Modellen und Layern; Regelblätter und Zusammenführungsregel BBSR. -->

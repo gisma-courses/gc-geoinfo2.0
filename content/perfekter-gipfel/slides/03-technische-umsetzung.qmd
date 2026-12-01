@@ -100,9 +100,9 @@ Das PyQGIS-Tool verarbeitet Gipfelpunkte – vorbereitet oder selbst erfasst –
 Installation, Eingaben und Felddefinitionen stehen im Automatisierungskapitel des Arbeitsblatts.
 :::
 
-## Abgabe und Reflexion
+## Arbeitsprodukt und Reflexion
 
-Abgegeben wird ein gespeichertes QGIS-Projekt mit Ergebnislayern, digitalen Hypothesen und einer kurzen Begründung:
+Haltet Ergebnislayer, digitale Hypothesen und eine kurze Begründung im gespeicherten QGIS-Projekt fest.
 
 ::: {.keyline}
 **Welcher Wert folgt aus welcher Regel, welchen Daten und welcher räumlichen Grenze?**

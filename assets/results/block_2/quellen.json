@@ -1,0 +1,44 @@
+{
+  "bkg": {
+    "produkt": "VG250-EW, Stand 31.12.2024",
+    "dienst": "https://sgx.geodatenzentrum.de/wfs_vg250-ew",
+    "filter": {
+      "layer": "vg250_gem",
+      "ags": "06534014"
+    },
+    "lizenz": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
+    "nachweis": "© BKG 2024, dl-de/by-2-0, Datenquelle bearbeitet",
+    "lizenz_url": "https://www.govdata.de/dl-de/by-2-0",
+    "datensatz_url": "https://gdz.bkg.bund.de/index.php/default/verwaltungsgebiete-1-250-000-mit-einwohnerzahlen-stand-31-12-wfs-vg250-ew.html",
+    "ausgabe": "gruenzugang_marburg.gpkg|layername=marburg"
+  },
+  "zensus": {
+    "produkt": "Zensus 2022, Bevölkerungszahl in 100-m-Gitterzellen",
+    "quelle": "https://www.destatis.de/static/DE/zensus/gitterdaten/Zensus2022_Bevoelkerungszahl.zip",
+    "originaldatei": "Zensus2022_Bevoelkerungszahl_100m-Gitter.csv",
+    "nachweis": "Statistische Ämter des Bundes und der Länder, Zensus 2022",
+    "sha256_zip": "1a8428d31eab264c8717bfdcbf40fbd66c217edb2e2a98d0e67741bd8a1a941a",
+    "ausgabe": "zensus_100m_marburg.csv"
+  },
+  "osm": {
+    "nachweis": "© OpenStreetMap-Mitwirkende",
+    "lizenz": "ODbL",
+    "lizenz_url": "https://www.openstreetmap.org/copyright",
+    "datenstand_utc": "2026-12-01T11:08:39Z",
+    "endpoint": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "abfrage": "[out:xml][timeout:25];nwr[\"leisure\"=\"park\"](50.734,8.622,50.863,8.864);(._;>;);out body;",
+    "ausgabe": "parks_osm.osm"
+  },
+  "verfahren": {
+    "software": "QGIS 3.34.4",
+    "import_epsg": 3035,
+    "analyse_epsg": 25832,
+    "abstand_m": 300,
+    "puffer_segmente": 20,
+    "mindestflaeche_m2": {
+      "REF": 10000,
+      "WHO05": 5000
+    },
+    "zaehlregel": "Einwohnerzahl je Zensus-Zellmittelpunkt innerhalb der Gemeinde. Treffer, wenn der Mittelpunkt einen qualifizierten Parkpuffer schneidet."
+  }
+}

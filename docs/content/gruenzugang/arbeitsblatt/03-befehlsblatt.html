@@ -64,6 +64,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../../">
+<link href="../../../content/gruenzugang/resume.html" rel="next">
 <link href="../../../content/gruenzugang/slides/03-vergleich.html" rel="prev">
 <link href="../../../images/logo.png" rel="icon" type="image/png">
 <script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -476,6 +477,12 @@ background-size: cover;
  <span class="menu-text">Befehlsblatt und Startpaket</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../../../content/gruenzugang/resume.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Résumé und Ausblick</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="px-0"><hr class="sidebar-divider hi "></li>
@@ -494,7 +501,8 @@ background-size: cover;
   <li><a href="#einen-schritt-klicken-und-den-befehl-sichern" id="toc-einen-schritt-klicken-und-den-befehl-sichern" class="nav-link" data-scroll-target="#einen-schritt-klicken-und-den-befehl-sichern">2 · Einen Schritt klicken und den Befehl sichern</a></li>
   <li><a href="#fünf-vorbereitete-aufrufe-ergänzen" id="toc-fünf-vorbereitete-aufrufe-ergänzen" class="nav-link" data-scroll-target="#fünf-vorbereitete-aufrufe-ergänzen">3 · Fünf vorbereitete Aufrufe ergänzen</a></li>
   <li><a href="#referenz-bestätigen-und-who05-rechnen" id="toc-referenz-bestätigen-und-who05-rechnen" class="nav-link" data-scroll-target="#referenz-bestätigen-und-who05-rechnen">4 · Referenz bestätigen und WHO05 rechnen</a></li>
-  <li><a href="#abgabe" id="toc-abgabe" class="nav-link" data-scroll-target="#abgabe">5 · Ergebnis erklären und abgeben</a></li>
+  <li><a href="#processing-werkzeug" id="toc-processing-werkzeug" class="nav-link" data-scroll-target="#processing-werkzeug">5 · Aus dem Skript ein Werkzeug für die Processing-Werkzeugkiste machen</a></li>
+  <li><a href="#arbeitsprodukt" id="toc-arbeitsprodukt" class="nav-link" data-scroll-target="#arbeitsprodukt">6 · Ergebnis erklären und Arbeitsprodukt sichern</a></li>
   </ul>
 <div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/gisma-courses/gc-geoinfo2.0/edit/main/content/gruenzugang/arbeitsblatt/03-befehlsblatt.qmd" class="toc-action"><i class="bi bi-github"></i>Seite editieren</a></li><li><a href="https://github.com/gisma-courses/gc-geoinfo2.0/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div></nav>
     </div>
@@ -506,7 +514,7 @@ background-size: cover;
 
 
 
-<p><a href="../../../content/gruenzugang/index.html">← Überblick</a> · <a href="../../../content/gruenzugang/slides/03-vergleich.html">Folien für Sitzung 3</a> · <a href="../../../assets/data/Gruenzugang_Marburg_QGIS.zip">QGIS-Startpaket herunterladen</a></p>
+<p><a href="../../../content/gruenzugang/index.html">← Überblick</a> · <a href="../../../content/gruenzugang/slides/03-vergleich.html">Folien für Sitzung 3</a> · <a href="../../../assets/data/Gruenzugang_Marburg_QGIS.zip">QGIS-Startpaket herunterladen</a> · <a href="../../../content/gruenzugang/resume.html">Résumé</a></p>
 <section id="projekt-öffnen" class="level2">
 <h2 class="anchored" data-anchor-id="projekt-öffnen">1 · Projekt öffnen</h2>
 <p>Entpackt das Startpaket vollständig und öffnet <code>Gruenzugang_Marburg.qgz</code> in QGIS. Für die Sitzung arbeitet ihr mit diesem Datenstand. Das entpackte Projekt enthält <code>parks</code>, <code>zensus_punkte</code>, <code>zensus_zellen</code> und einen geprüften Layer <code>REF</code>. Ihr könnt hier direkt einsteigen, auch wenn euer eigener Workflow aus Sitzung 2 noch offen ist.</p>
@@ -556,9 +564,10 @@ background-size: cover;
 <span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="st">"INPUT"</span>: zellen, <span class="st">"FIELD_NAME"</span>: <span class="st">"ansatz"</span>, <span class="st">"FIELD_TYPE"</span>: <span class="dv">2</span>,</span>
 <span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    <span class="st">"FORMULA"</span>: <span class="bu">repr</span>(ansatz), <span class="st">"OUTPUT"</span>: <span class="st">"memory:"</span>,</span>
 <span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>})[<span class="st">"OUTPUT"</span>]</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<section id="auftrag-für-den-ki-chat" class="level3">
-<h3 class="anchored" data-anchor-id="auftrag-für-den-ki-chat">Auftrag für den KI-Chat</h3>
-<p>Kopiert den Auftrag zusammen mit eurem Filterbefehl und den fünf vorbereiteten Aufrufen. Wer ohne KI arbeitet, verwendet die Fassung aus <code>scripts/gruenzugang_qgis.py</code> und verfolgt die gleichen sechs Schritte im Code.</p>
+<section id="auftrag-für-chat-ai" class="level3">
+<h3 class="anchored" data-anchor-id="auftrag-für-chat-ai">Auftrag für Chat AI</h3>
+<p>Öffnet <strong>Chat AI</strong> in der Academic Cloud der GWDG. Wählt <strong>Föderierte Anmeldung</strong>, dann <strong>Philipps-Universität Marburg</strong>, und meldet euch mit eurem Uni-Account an. <a href="https://chat-ai.academiccloud.de/">Chat AI öffnen</a> · <a href="https://www.uni-marburg.de/de/hrz/dienste/ki-dienste#zugang">Anmeldehilfe des Marburger Hochschulrechenzentrums</a></p>
+<p>Fügt den folgenden Auftrag zusammen mit eurem Filterbefehl und den fünf vorbereiteten Aufrufen in Chat AI ein. Wer ohne KI arbeitet, verwendet die Fassung aus <code>scripts/gruenzugang_qgis.py</code> und verfolgt die gleichen sechs Schritte im Code.</p>
 <pre class="text"><code>Verbinde meinen QGIS-Filterbefehl und die fünf vorbereiteten Aufrufe
 zu einem Python-Skript für den Editor der QGIS-Python-Konsole.
 Das Projekt Gruenzugang_Marburg.qgz ist bereits geöffnet.
@@ -578,23 +587,71 @@ und lade ihn ins Projekt. Erhalte die Eingabedaten.
 Zeige kurz, wo die Flächenschwelle und die Entscheidung 0/1 stehen.
 
 Mein QGIS-Filterbefehl und die fünf vorbereiteten Aufrufe folgen hier.</code></pre>
-<p>Speichert das erzeugte Skript zum Beispiel als <code>scripts/mein_gruenzugang.py</code>. Öffnet <strong>Erweiterungen → Python-Konsole → Editor anzeigen</strong>. Ladet die Datei im Editor und führt sie aus. Prüft vorher die drei Eingabelayer, die Werte oben im Skript und den Ausgabepfad. <a href="https://docs.qgis.org/3.44/en/docs/user_manual/plugins/python_console.html">QGIS-Python-Konsole</a></p>
-<p>Wenn euer Skript nach einem kurzen Versuch noch hakt, öffnet <code>scripts/gruenzugang_qgis.py</code> aus dem Paket. Findet die Flächenschwelle und die Entscheidung 0/1 im Code. Führt den Referenzlauf und die folgenden Prüfungen mit dieser Fassung aus.</p>
+<p>Speichert das erzeugte Skript als <code>scripts/mein_gruenzugang.py</code>. Öffnet <strong>Erweiterungen → Python-Konsole → Editor anzeigen</strong>. Im Editor öffnet und startet ihr gleich nacheinander zwei Dateien. Das Rechenskript erzeugt Lage und Attribute der Ergebniszellen. Das Prüfskript vergleicht diese Datei mit dem mitgelieferten <code>REF</code>. <a href="https://docs.qgis.org/3.44/en/docs/user_manual/plugins/python_console.html">QGIS-Python-Konsole</a></p>
 </section>
 </section>
 <section id="referenz-bestätigen-und-who05-rechnen" class="level2">
 <h2 class="anchored" data-anchor-id="referenz-bestätigen-und-who05-rechnen">4 · Referenz bestätigen und WHO05 rechnen</h2>
+<section id="einen-testlauf-erzeugen-und-prüfen" class="level3">
+<h3 class="anchored" data-anchor-id="einen-testlauf-erzeugen-und-prüfen">4.1 · Einen Testlauf erzeugen und prüfen</h3>
 <ol type="1">
-<li>Führt <code>scripts/gruenzugang_pruefen.py</code> im selben Editor mit <code>ANSATZ = "REF_TEST"</code> aus. Die Prüfung erwartet <strong>1.913 verglichene IDs, null fehlende oder zusätzliche IDs, null geänderte Einwohnerzahlen und null abweichende Entscheidungen</strong>. Sie meldet auch doppelte IDs oder ungültige Werte. Haltet die Ausgabe im Prüfvermerk fest.</li>
-<li>Sobald die Prüfung bestanden ist, ändert ihr im <strong>Rechenskript</strong> die Mindestfläche auf <code>5000</code> und den Ansatz auf <code>"WHO05"</code>. Die Distanz bleibt <code>300</code>. Führt das Skript für <code>daten/WHO05.gpkg</code> aus.</li>
-<li>Setzt im <strong>Prüfskript</strong> den Ansatz auf <code>"WHO05"</code> und führt es erneut aus. Es kontrolliert die Zell-IDs und Einwohnerzahlen. Bei gleichen Daten und gleicher Distanz darf eine in REF versorgte Zelle in WHO05 nicht auf 0 wechseln. Nach bestandener Prüfung gibt das Skript die beiden Quoten aus und legt den Layer <strong>Vergleich REF und WHO05</strong> an.</li>
-<li>Sichert euren Kartenausschnitt mit der farbigen Legende. Exportiert dann den temporären Vergleichslayer über <strong>Rechtsklick → Exportieren → Objekte speichern als …</strong> nach <code>daten/vergleich.gpkg</code>. Wählt <strong>Gespeicherte Datei zur Karte hinzufügen</strong> und speichert das Projekt.</li>
+<li>Öffnet <code>scripts/mein_gruenzugang.py</code> im Editor. Prüft <strong>10.000 m²</strong>, <strong>300 m</strong> und <strong>REF_TEST</strong>. Klickt <strong>Skript ausführen</strong>. Im Projektordner sollte danach die Datei <code>daten/REF_TEST.gpkg</code> liegen.</li>
+<li>Öffnet im Editor <code>scripts/gruenzugang_pruefen.py</code>. Lasst oben <code>ANSATZ = "REF_TEST"</code> und <code>ERGEBNISORDNER = "daten"</code> stehen und klickt <strong>Skript ausführen</strong>. Lest das Ergebnis im Ausgabebereich der Konsole. Erwartet werden <strong>1.913 verglichene Zell-IDs und null Abweichungen</strong> bei Zell-IDs, Einwohnerzahlen und der Entscheidung <code>versorgt</code>. Übernehmt die Prüfmeldung in euren Prüfvermerk.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled" title="Wenn der Testlauf fehlschlägt">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tipp</span>Wenn der Testlauf fehlschlägt
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Nehmt die mitgelieferte Rechenversion, wenn beim ersten Lauf eine Fehlermeldung erscheint, <code>daten/REF_TEST.gpkg</code> fehlt oder die Zellprüfung in Schritt 2 fehlschlägt. Falls bereits eine fehlgeschlagene Testdatei vorliegt, entfernt deren Layer aus der QGIS-Layerliste und benennt die Datei im Projektordner beispielsweise in <code>REF_TEST_erster_versuch.gpkg</code> um.</p>
+<p>Öffnet dann <code>scripts/gruenzugang_qgis.py</code> aus dem Paket im Python-Editor. Die Werte für den Referenzlauf stehen oben schon richtig. Findet die Zeile mit der Mindestfläche und den Ausdruck, der <code>versorgt</code> auf 0 oder 1 setzt. Führt die Datei aus und wiederholt danach Schritt 2 mit <code>scripts/gruenzugang_pruefen.py</code>.</p>
+</div>
+</div>
+</section>
+<section id="who05-mit-der-bestätigten-rechenversion-berechnen" class="level3">
+<h3 class="anchored" data-anchor-id="who05-mit-der-bestätigten-rechenversion-berechnen">4.2 · WHO05 mit der bestätigten Rechenversion berechnen</h3>
+<ol type="1">
+<li>Öffnet wieder die Datei, mit der ihr den erfolgreichen Testlauf gerechnet habt. Ändert dort die Mindestfläche auf <code>5000</code> und den Namen des Ansatzes auf <code>"WHO05"</code>. Lasst die Distanz auf <code>300</code>. Führt die Datei aus. Sie erzeugt <code>daten/WHO05.gpkg</code>.</li>
+<li>Öffnet wieder <code>scripts/gruenzugang_pruefen.py</code>. Setzt <code>ANSATZ = "WHO05"</code> und lasst <code>ERGEBNISORDNER = "daten"</code> stehen. Führt die Datei aus. Der Test prüft die Zell-IDs und Einwohnerzahlen und kontrolliert, ob jede in REF versorgte Zelle auch in WHO05 versorgt ist. Nach dem Test stehen die beiden Quoten in der Konsole. In der Layerliste erscheint <strong>Vergleich REF und WHO05</strong>.</li>
+<li>Sichert einen Kartenausschnitt mit der farbigen Legende. Exportiert den temporären Vergleichslayer über <strong>Rechtsklick → Exportieren → Objekte speichern als …</strong> nach <code>daten/vergleich.gpkg</code>. Wählt <strong>Gespeicherte Datei zur Karte hinzufügen</strong> und speichert das Projekt.</li>
 </ol>
 </section>
-<section id="abgabe" class="level2">
-<h2 class="anchored" data-anchor-id="abgabe">5 · Ergebnis erklären und abgeben</h2>
+</section>
+<section id="processing-werkzeug" class="level2">
+<h2 class="anchored" data-anchor-id="processing-werkzeug">5 · Aus dem Skript ein Werkzeug für die Processing-Werkzeugkiste machen</h2>
+<p>Jetzt verwendet ihr euren geprüften Rechenablauf als Werkzeug mit einem Dialog für die Layer, die Mindestfläche, die Distanz und die Ergebnisdatei. Fügt in Chat AI den folgenden Zusatzauftrag und das <strong>Rechenskript</strong> ein, mit dem ihr Schritt 4 abgeschlossen habt. <a href="https://chat-ai.academiccloud.de/">Chat AI öffnen</a></p>
+<pre class="text"><code>Erzeuge aus dem folgenden geprüften Editor-Skript ein kommentiertes
+Werkzeug für die QGIS-Processing-Werkzeugkiste. Liefere eine einzelne
+Python-Datei mit einer Klasse, die QgsProcessingAlgorithm erweitert.
+Verwende den Werkzeugnamen „Grünzugang berechnen – eigene Fassung“
+und die Algorithmus-ID gruenzugang_eigen.
+
+Biete im Dialog Parkpolygone, Zensus-Zellmittelpunkte und Zensusquadrate
+als Eingabelayer an. Parametriere die Mindestfläche in m², die Distanz
+in m, den Namen des Ansatzes und einen Vektor-Ausgabelayer. Verwende
+10000, 300 und REF_TEST als Startwerte. Bewahre die sechs bereits
+geprüften Rechenschritte und die Felder zelle_id, ew, versorgt, ansatz.
+Gib QGIS-Kontext und Feedback an die Teilschritte weiter.
+
+Kommentiere die sechs Schritte und erkläre im Code, wo die
+Dialogparameter eingelesen und das Ergebnis an QGIS zurückgegeben wird.
+Das geprüfte Rechenskript folgt hier.</code></pre>
+<ol type="1">
+<li>Speichert die neue Datei als <code>scripts/mein_gruenzugang_werkzeug.py</code>. Öffnet <strong>Verarbeitung → Werkzeugkiste → Skripte → Skript zur Werkzeugkiste hinzufügen …</strong> und wählt diese Datei. Öffnet das Werkzeug über die Suche nach <strong>Grünzugang berechnen</strong>. Die mitgelieferte, kommentierte Fassung findet ihr bei Bedarf in <code>scripts/gruenzugang_processing.py</code>. Sie erscheint unter <strong>Skripte → Grünzugang → Grünzugang berechnen</strong>. <a href="https://docs.qgis.org/3.44/en/docs/user_manual/processing/toolbox.html">QGIS-Werkzeugkiste</a></li>
+<li>Wählt im Werkzeugdialog <code>parks</code>, <code>zensus_punkte</code> und <code>zensus_zellen</code>. Gebt <strong>10.000 m²</strong>, <strong>300 m</strong> und <strong>REF_TEST</strong> an. Wählt als Ausgabe <strong>In Datei speichern …</strong> und verwendet <code>daten/toolbox/REF_TEST.gpkg</code> im Projektordner. <code>daten/toolbox</code> ist im Startpaket bereits angelegt.</li>
+<li>Öffnet zum Prüfen <code>scripts/gruenzugang_pruefen.py</code> im Python-Editor. Setzt <code>ERGEBNISORDNER = "daten/toolbox"</code> und <code>ANSATZ = "REF_TEST"</code>. Führt das Prüfskript aus. Erwartet werden erneut <strong>1.913 verglichene IDs und null Abweichungen</strong>.</li>
+<li>Rechnet im Werkzeug anschließend <strong>WHO05</strong> mit <strong>5.000 m² und 300 m</strong> nach <code>daten/toolbox/WHO05.gpkg</code>. Stellt im Prüfskript <code>ANSATZ = "WHO05"</code> ein. Lasst <code>ERGEBNISORDNER = "daten/toolbox"</code> stehen. Führt den Test aus. Er vergleicht WHO05 aus der Werkzeugkiste mit <code>daten/WHO05.gpkg</code> aus eurem Editor-Lauf. Erwartet werden <strong>null abweichende Zellen</strong>. Ergänzt den Prüfvermerk um diese Meldung.</li>
+</ol>
+</section>
+<section id="arbeitsprodukt" class="level2">
+<h2 class="anchored" data-anchor-id="arbeitsprodukt">6 · Ergebnis erklären und Arbeitsprodukt sichern</h2>
 <p>Wählt im Vergleichslayer eine orange Zelle aus. Orange bedeutet, dass die Zelle erst bei WHO05 als versorgt gilt. Prüft, welcher Park den Wechsel erklärt. Gebt die Parkfläche und die Entfernung des Zellmittelpunkts an. Für den Einstieg könnt ihr euch im Umfeld des Parks <strong>Am Bismarckturm</strong> umsehen.</p>
-<p><strong>Abgabe:</strong> Euer Skript, ein kurzer Prüfvermerk mit Zahl der geprüften Zellen und Abweichungen sowie ein Kartenausschnitt mit der ausgewählten Zell-ID. Gebt die beiden Einwohnerquoten und ihre Differenz in Prozentpunkten an. Erklärt, welche Aussage über die Luftliniennähe zu kartierten Parks ihr damit treffen könnt.</p>
+<p>Haltet im Arbeitsprodukt das verwendete Editor-Skript, das kommentierte Toolbox-Werkzeug, einen kurzen Prüfvermerk mit Zahl der geprüften Zellen und Abweichungen sowie einen Kartenausschnitt mit der ausgewählten Zell-ID fest. Ergänzt beide Einwohnerquoten, ihre Differenz in Prozentpunkten und eine Aussage zur Luftliniennähe zu kartierten Parks. Für eine mögliche Abgabe verwendet ihr dieses Arbeitsprodukt.</p>
 
 
 </section>
@@ -1033,6 +1090,9 @@ Mein QGIS-Filterbefehl und die fünf vorbereiteten Aufrufe folgen hier.</code></
       </a>
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../../../content/gruenzugang/resume.html" class="pagination-link" aria-label="Résumé und Ausblick">
+        <span class="nav-page-text">Résumé und Ausblick</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->

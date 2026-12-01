@@ -1,51 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://gisma-courses.github.io/gc-geoinfo2.0/content/gruenzugang/arbeitsblatt/03-befehlsblatt.html</loc>
-    <lastmod>2026-12-01T11:44:31.470Z</lastmod>
+    <loc>https://gisma-courses.github.io/gc-geoinfo2.0/content/gruenzugang/resume.html</loc>
+    <lastmod>2026-12-01T12:20:44.395Z</lastmod>
   </url>
   <url>
-    <loc>https://gisma-courses.github.io/gc-geoinfo2.0/content/gruenzugang/slides/03-vergleich.html</loc>
-    <lastmod>2026-12-01T11:43:24.865Z</lastmod>
-  </url>
-  <url>
-    <loc>https://gisma-courses.github.io/gc-geoinfo2.0/content/gruenzugang/index.html</loc>
-    <lastmod>2026-12-01T11:40:35.554Z</lastmod>
-  </url>
-  <url>
-    <loc>https://gisma-courses.github.io/gc-geoinfo2.0/content/perfekter-gipfel/arbeitsblatt/arbeitsauftrag.html</loc>
-    <lastmod>2026-12-01T10:48:27.917Z</lastmod>
-  </url>
-  <url>
-    <loc>https://gisma-courses.github.io/gc-geoinfo2.0/content/perfekter-gipfel/slides/02-analyse.html</loc>
-    <lastmod>2026-11-10T11:50:11.769Z</lastmod>
-  </url>
-  <url>
-    <loc>https://gisma-courses.github.io/gc-geoinfo2.0/content/perfekter-gipfel/index.html</loc>
-    <lastmod>2026-12-01T10:47:46.885Z</lastmod>
-  </url>
-  <url>
-    <loc>https://gisma-courses.github.io/gc-geoinfo2.0/index.html</loc>
-    <lastmod>2026-12-01T10:49:07.295Z</lastmod>
-  </url>
-  <url>
-    <loc>https://gisma-courses.github.io/gc-geoinfo2.0/content/perfekter-gipfel/slides/01-konzept.html</loc>
-    <lastmod>2026-12-01T10:50:42.956Z</lastmod>
-  </url>
-  <url>
-    <loc>https://gisma-courses.github.io/gc-geoinfo2.0/content/perfekter-gipfel/slides/03-technische-umsetzung.html</loc>
-    <lastmod>2026-11-10T12:40:06.405Z</lastmod>
-  </url>
-  <url>
-    <loc>https://gisma-courses.github.io/gc-geoinfo2.0/content/perfekter-gipfel/resume.html</loc>
-    <lastmod>2026-11-10T16:49:14.805Z</lastmod>
+    <loc>https://gisma-courses.github.io/gc-geoinfo2.0/content/gruenzugang/arbeitsblatt/arbeitsauftrag.html</loc>
+    <lastmod>2026-12-01T12:22:30.720Z</lastmod>
   </url>
   <url>
     <loc>https://gisma-courses.github.io/gc-geoinfo2.0/content/gruenzugang/slides/01-quellen-abstraktion.html</loc>
     <lastmod>2026-12-01T10:48:28.067Z</lastmod>
   </url>
   <url>
-    <loc>https://gisma-courses.github.io/gc-geoinfo2.0/content/gruenzugang/arbeitsblatt/arbeitsauftrag.html</loc>
-    <lastmod>2026-12-01T11:44:31.521Z</lastmod>
+    <loc>https://gisma-courses.github.io/gc-geoinfo2.0/content/perfekter-gipfel/resume.html</loc>
+    <lastmod>2026-12-01T12:20:44.607Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gisma-courses.github.io/gc-geoinfo2.0/content/perfekter-gipfel/slides/03-technische-umsetzung.html</loc>
+    <lastmod>2026-12-01T12:02:33.997Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gisma-courses.github.io/gc-geoinfo2.0/content/perfekter-gipfel/slides/01-konzept.html</loc>
+    <lastmod>2026-12-01T10:50:42.956Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gisma-courses.github.io/gc-geoinfo2.0/index.html</loc>
+    <lastmod>2026-12-01T12:02:33.508Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gisma-courses.github.io/gc-geoinfo2.0/content/perfekter-gipfel/index.html</loc>
+    <lastmod>2026-12-01T12:02:33.893Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gisma-courses.github.io/gc-geoinfo2.0/content/perfekter-gipfel/slides/02-analyse.html</loc>
+    <lastmod>2026-11-10T11:50:11.769Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gisma-courses.github.io/gc-geoinfo2.0/content/perfekter-gipfel/arbeitsblatt/arbeitsauftrag.html</loc>
+    <lastmod>2026-12-01T12:02:33.947Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gisma-courses.github.io/gc-geoinfo2.0/content/gruenzugang/index.html</loc>
+    <lastmod>2026-12-01T12:20:44.491Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gisma-courses.github.io/gc-geoinfo2.0/content/gruenzugang/slides/03-vergleich.html</loc>
+    <lastmod>2026-12-01T12:22:30.797Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gisma-courses.github.io/gc-geoinfo2.0/content/gruenzugang/arbeitsblatt/03-befehlsblatt.html</loc>
+    <lastmod>2026-12-01T12:22:30.673Z</lastmod>
   </url>
 </urlset>

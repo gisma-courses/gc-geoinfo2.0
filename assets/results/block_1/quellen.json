@@ -1,0 +1,14 @@
+{
+  "projekt": "assets/data/Perfekter_Gipfel_QGIS.zip",
+  "hoehenmodell": "dgm_10m",
+  "gipfel": "Gipfelkandidaten A–F (DEM-Maxima)",
+  "datennachweis": "Land Tirol, bereitgestellt über perfectPeak, Chris Reudenbach",
+  "datenlizenz": "CC BY 3.0 AT laut perfectPeak",
+  "verarbeitung": "scripts/perfect_peak_metrics.py",
+  "qgis": "3.34.4",
+  "epsg": 31254,
+  "fangradius_zellen": 3,
+  "mindesthoehenunterschied_m": 0,
+  "raster_nachbarschaft": 8,
+  "zeilen": 6
+}
