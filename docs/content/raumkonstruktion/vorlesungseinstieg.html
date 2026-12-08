@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Räume konstruieren – Grundlagenkurs GI-S (QGIS)</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../content/raumkonstruktion/index.html" rel="prev">
+<link href="../../images/logo.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-597958c53c93a607afca12fd375c57ed.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-7ac2f9da8c2617a4fdd15004b4601015.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-597958c53c93a607afca12fd375c57ed.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-7ee1517e378b1eed86ed86c3e4f26a5e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-539e905237efd59d0d717aa5e73aad62.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-7ee1517e378b1eed86ed86c3e4f26a5e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "Keine Treffer",
+    "search-matching-documents-text": "Treffer",
+    "search-copy-link-title": "Link in die Suche kopieren",
+    "search-hide-matches-text": "Zusätzliche Treffer verbergen",
+    "search-more-match-text": "weitere Treffer in diesem Dokument",
+    "search-more-matches-text": "weitere Treffer in diesem Dokument",
+    "search-clear-button-title": "Zurücksetzen",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Abbrechen",
+    "search-submit-button-title": "Abschicken",
+    "search-label": "Suchen"
+  }
+}</script>
+<style>
+  .footer-wrapper {
+    position: relative;
+  }
+  .footer-banner {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 75px;
+    text-align: center;
+    line-height: 75px; /* Vertically centers text within the height */
+    color: #0000A5;
+    font-size: 14px; /* Smaller font size */
+    z-index: 1000;
+    overflow: hidden;
+    background: url('../images/banner3.png') repeat-x; 
+    opacity: 0.5;  /* Makes the image 50% fainter */
+    
+  }
+    
+  
+  .footer-banner a {
+    color: #0000A5; /* Dark red with 80% opacity */
+    text-decoration: none;
+    padding: 0 10px;
+  }
+
+</style>
+
+
+<link rel="stylesheet" href="../../css/styles.css">
+<meta property="og:title" content="Räume konstruieren – Grundlagenkurs GI-S (QGIS)">
+<meta property="og:description" content="Vorlesungseinstieg zur Entstehung subjektiver Räume">
+<meta property="og:image" content="https://gisma-courses.github.io/gc-geoinfo2.0/assets/images/raumkonstruktion/zapopan-abb5.png">
+<meta property="og:site_name" content="Grundlagenkurs GI-S (QGIS)">
+<meta property="og:image:alt" content="Vier Karten links zeigen Workshopangaben für Tag und Nacht, App-Meldungen und GPS-Sensordaten. Die Karte rechts führt die Daten zusammen. Violett zeigt als gefährlich bezeichnete und häufig begangene Wege. Eine Textlegende folgt im nächsten Abschnitt.">
+<meta property="og:image:height" content="541">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="Räume konstruieren – Grundlagenkurs GI-S (QGIS)">
+<meta name="twitter:description" content="Vorlesungseinstieg zur Entstehung subjektiver Räume">
+<meta name="twitter:image" content="https://gisma-courses.github.io/gc-geoinfo2.0/assets/images/raumkonstruktion/zapopan-abb5.png">
+<meta name="twitter:creator" content="@gisma">
+<meta name="twitter:image:alt" content="Vier Karten links zeigen Workshopangaben für Tag und Nacht, App-Meldungen und GPS-Sensordaten. Die Karte rechts führt die Daten zusammen. Violett zeigt als gefährlich bezeichnete und häufig begangene Wege. Eine Textlegende folgt im nächsten Abschnitt.">
+<meta name="twitter:image-height" content="541">
+<meta name="twitter:image-width" content="1200">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../images/logo.png" alt="" class="navbar-logo light-content">
+    <img src="../../images/logo.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Grundlagenkurs GI-S (QGIS)</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Dunkelmodus umschalten"><i class="bi"></i></a>
+</div>
+          <div id="quarto-search" class="" title="Suchen"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title">Räume konstruieren</h1>
+        </a>     
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title d-none d-lg-block">Räume konstruieren</h1>
+            <p class="subtitle lead">Vorlesungseinstieg zur Entstehung subjektiver Räume</p>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Geoinformatik Basiskurs</span></a>
+  </div>
+</li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Der perfekte Gipfel</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../content/perfekter-gipfel/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Überblick</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../content/perfekter-gipfel/slides/01-konzept.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Teil 1 – Konzept</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../content/perfekter-gipfel/slides/02-analyse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Teil 2 – Modellkritik</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../content/perfekter-gipfel/slides/03-technische-umsetzung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Teil 3 – QGIS-Workflow</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../content/perfekter-gipfel/arbeitsblatt/arbeitsauftrag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Umsetzung</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../content/perfekter-gipfel/resume.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Resume und Ausblick</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Grünzugang</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../content/gruenzugang/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Überblick</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../content/gruenzugang/slides/01-quellen-abstraktion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Teil 1 – Lesarten und Abstraktion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../content/gruenzugang/arbeitsblatt/arbeitsauftrag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Umsetzung</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../content/gruenzugang/slides/03-vergleich.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Teil 3 – Vom Klick zum Skript</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../content/gruenzugang/arbeitsblatt/03-befehlsblatt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Befehlsblatt und Startpaket</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../content/gruenzugang/resume.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Résumé und Ausblick</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Raumkonstruktion</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../content/raumkonstruktion/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Überblick</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../content/raumkonstruktion/vorlesungseinstieg.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Vorlesungseinstieg</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Inhalt</h2>
+   
+  <ul class="collapse">
+  <li><a href="#die-abbildung-lesen" id="toc-die-abbildung-lesen" class="nav-link active" data-scroll-target="#die-abbildung-lesen">Zapopan · Gefürchtet und trotzdem durchquert</a></li>
+  <li><a href="#was-lässt-sich-daraus-über-raumkonstruktion-lernen" id="toc-was-lässt-sich-daraus-über-raumkonstruktion-lernen" class="nav-link" data-scroll-target="#was-lässt-sich-daraus-über-raumkonstruktion-lernen">Was lässt sich daraus über Raumkonstruktion lernen?</a></li>
+  <li><a href="#vom-erlebten-ort-zum-gesellschaftlich-hervorgebrachten-raum" id="toc-vom-erlebten-ort-zum-gesellschaftlich-hervorgebrachten-raum" class="nav-link" data-scroll-target="#vom-erlebten-ort-zum-gesellschaftlich-hervorgebrachten-raum">Vom erlebten Ort zum gesellschaftlich hervorgebrachten Raum</a></li>
+  <li><a href="#zwei-modellierungsrichtungen" id="toc-zwei-modellierungsrichtungen" class="nav-link" data-scroll-target="#zwei-modellierungsrichtungen">Zwei Modellierungsrichtungen</a></li>
+  <li><a href="#von-der-musterähnlichkeit-zur-evidenz" id="toc-von-der-musterähnlichkeit-zur-evidenz" class="nav-link" data-scroll-target="#von-der-musterähnlichkeit-zur-evidenz">Von der Musterähnlichkeit zur Evidenz</a></li>
+  </ul>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/gisma-courses/gc-geoinfo2.0/edit/main/content/raumkonstruktion/vorlesungseinstieg.qmd" class="toc-action"><i class="bi bi-github"></i>Seite editieren</a></li><li><a href="https://github.com/gisma-courses/gc-geoinfo2.0/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block page-columns page-full" id="quarto-document-content">
+
+
+
+
+
+
+<p><a href="../../content/raumkonstruktion/index.html">← Überblick zum Themenblock</a></p>
+<p><strong>Wie entsteht aus dem, was Menschen tun und wie sie Orte deuten, eine räumliche Ordnung?</strong> Ein Straßennetz zeigt, welche Verbindungen vorhanden sind. Welche davon Menschen zu einer bestimmten Zeit als gangbar, zumutbar oder unverzichtbar behandeln, hängt von ihren Aufgaben, Erfahrungen und Handlungsmöglichkeiten ab. Wiederholen sich solche Entscheidungen, können daraus räumliche Muster entstehen. Die Vorlesung fragt, wie wir diese Prozesse aus beobachtbaren Spuren rekonstruieren und mit Modellen untersuchen können. <a href="https://www.erdkunde.uni-bonn.de/article/view/2288">Werlen 1993</a> · <a href="https://gwb.schule.at/pluginfile.php/18412/mod_resource/content/1/Wardenga_R%C3%A4ume%20der%20Geographie.pdf#page=1">Wardenga 2002, Abschnitt I</a></p>
+<section id="die-abbildung-lesen" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="die-abbildung-lesen">Zapopan · Gefürchtet und trotzdem durchquert</h2>
+<p>Die Untersuchung in <strong>Lomas del Centinela</strong> in Zapopan, Mexiko, vergleicht, wo Frauen Unsicherheit berichten und welche Wege sie im Alltag nutzen. Für den Einstieg sind die <strong>violetten Abschnitte rechts</strong> besonders aufschlussreich. Dort treffen berichtete Unsicherheit und häufige Nutzung zusammen. <a href="https://www.nature.com/articles/s42949-026-00358-5#Fig5">Izquierdo, Nawyn &amp; Larson 2026, Abb. 5</a></p>
+<div id="fig-zapopan" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Vier Karten links zeigen Workshopangaben für Tag und Nacht, App-Meldungen und GPS-Sensordaten. Die Karte rechts führt die Daten zusammen. Violett zeigt als gefährlich bezeichnete und häufig begangene Wege. Eine Textlegende folgt im nächsten Abschnitt.">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-zapopan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="../../assets/images/raumkonstruktion/zapopan-abb5.png" class="img-fluid figure-img column-page" style="width:100.0%" alt="Vier Karten links zeigen Workshopangaben für Tag und Nacht, App-Meldungen und GPS-Sensordaten. Die Karte rechts führt die Daten zusammen. Violett zeigt als gefährlich bezeichnete und häufig begangene Wege. Eine Textlegende folgt im nächsten Abschnitt.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-zapopan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;1: Lomas del Centinela, Zapopan. Originalabbildung 5 aus Izquierdo, Nawyn &amp; Larson (2026), unverändert. <a href="https://www.nature.com/articles/s42949-026-00358-5#Fig5">Abbildung in der Originalpublikation</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>
+</figcaption>
+</figure>
+</div>
+<section id="links-was-wurde-erfasst" class="level3">
+<h3 class="anchored" data-anchor-id="links-was-wurde-erfasst">Links · Was wurde erfasst?</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Kartenfeld</th>
+<th style="text-align: left;">Was wurde erfasst?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>a · Nacht, oben links</strong></td>
+<td style="text-align: left;">Im abendlichen Workshop erinnerten sich Teilnehmerinnen an Bereiche, die sie nach Einbruch der Dunkelheit als gefährlich erleben und meiden.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>b · Tag, oben rechts</strong></td>
+<td style="text-align: left;">Ein Workshop erfasste Einschätzungen für den Tag. Im Vergleich mit <strong>a</strong> erscheinen manche Wegabschnitte tagsüber als sicherer und nachts als gefährlich. Bei anderen bleibt die Einschätzung ähnlich. Die Studie diskutiert Beleuchtung und wechselnde Aktivitäten als Bedingungen dafür.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>c · App-Meldungen, unten links</strong></td>
+<td style="text-align: left;">Über <strong>PooledPaths</strong> erfassten Bewohner:innen per Tastendruck georeferenzierte Hinweise auf ausgefallene Beleuchtung, Instandhaltungsmängel und erlebte Angstmomente.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>d · GPS-Sensoren, unten rechts</strong></td>
+<td style="text-align: left;">Sieben Frauen trugen auf ihren Alltagswegen GPS-Geräte mit Alarmtaste. Bei einem Tastendruck wurden Zeitpunkt, Ort und Lichtverhältnisse aufgezeichnet. So konnten sie einen Angstmoment während des Wegs markieren.</td>
+</tr>
+</tbody>
+</table>
+<p>Die Workshops erfassen, woran sich Teilnehmerinnen beim gemeinsamen Rückblick erinnern. App und Sensoren ergänzen das durch räumlich und zeitlich verortete Beobachtungen unterwegs. <em>Low–High</em> bezeichnet in jeder kleinen Karte die Intensität der jeweils erfassten Angaben oder Spuren. In <strong>e</strong> stehen die Farben für Kombinationen von Befunden. <a href="https://www.nature.com/articles/s42949-026-00358-5#Fig5">Izquierdo et al.&nbsp;2026, Legende und Erläuterung zu Abb. 5</a></p>
+</section>
+<section id="rechts-legende-der-kombinierten-karte-e" class="level3">
+<h3 class="anchored" data-anchor-id="rechts-legende-der-kombinierten-karte-e">Rechts · Legende der kombinierten Karte e</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Farbe</th>
+<th style="text-align: left;">So ist ein markierter Abschnitt zu lesen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Violett</strong></td>
+<td style="text-align: left;">Im Workshop als gefährlich bezeichnet und in den GPS-Aufzeichnungen häufig begangen.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Blau</strong></td>
+<td style="text-align: left;">Der Abschnitt wurde begangen. Per App oder Alarmtaste wurden dort Angstmomente festgehalten. In den gemeinsamen Gesprächen stand der Abschnitt weniger im Vordergrund.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Orange</strong></td>
+<td style="text-align: left;">Im Workshop als gefährlich benannt und in der GPS-Stichprobe kaum begangen. Die Autor:innen interpretieren solche Abschnitte als gemieden und sehen darin eine Einschränkung der Mobilität. Die Tragfähigkeit dieser Deutung hängt unter anderem davon ab, ob der Abschnitt für die erfassten Wege eine plausible Alternative war.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Grau</strong></td>
+<td style="text-align: left;">Im Workshop unerwähnt und in den GPS-Aufzeichnungen ohne registrierte Bewegung. Welche Bedeutung der Abschnitt für andere Personen oder zu anderen Zeiten hat, bleibt offen.</td>
+</tr>
+</tbody>
+</table>
+<p>Quelle für die vier Kategorien ist die Legende der kombinierten Karte. <a href="https://www.nature.com/articles/s42949-026-00358-5#Fig5">Izquierdo et al.&nbsp;2026, Abb. 5e</a></p>
+</section>
+</section>
+<section id="was-lässt-sich-daraus-über-raumkonstruktion-lernen" class="level2">
+<h2 class="anchored" data-anchor-id="was-lässt-sich-daraus-über-raumkonstruktion-lernen">Was lässt sich daraus über Raumkonstruktion lernen?</h2>
+<ul>
+<li><strong>Die Bedeutung eines Orts ist zeitlich und situativ.</strong> Im Vergleich von <strong>a</strong> und <strong>b</strong> bleibt die räumliche Lage derselben Straßen gleich. Bedeutung und Nutzbarkeit können sich ändern, wenn es dunkel wird oder andere Aktivitäten stattfinden. Eine Untersuchung subjektiver Räume muss deshalb angeben, <em>für wen</em>, <em>wann</em> und <em>in welcher Situation</em> eine Aussage gilt. <a href="https://www.nature.com/articles/s42949-026-00358-5#Fig5">Izquierdo et al.&nbsp;2026, Abb. 5a–b</a> · <a href="https://gwb.schule.at/pluginfile.php/18412/mod_resource/content/1/Wardenga_R%C3%A4ume%20der%20Geographie.pdf#page=1">Wardenga 2002, Abschnitt I</a></li>
+<li><strong>Handlungsmöglichkeiten prägen die räumlichen Folgen einer Bewertung.</strong> Violette und orangefarbene Abschnitte wurden als gefährlich benannt. Ihre Nutzung unterscheidet sich. Am südlichsten violett markierten Punkt liegt laut Studie die einzige Bushaltestelle des Quartiers. Wer auf den Bus angewiesen ist, kann Unsicherheit erleben und die Verbindung trotzdem regelmäßig nutzen. Für unser Modell ergibt sich daraus eine eigene Entscheidung darüber, welche Ziele erreicht werden müssen, welche Alternativen verfügbar sind und wie Personen diese bewerten. <a href="https://www.nature.com/articles/s42949-026-00358-5#Fig5">Izquierdo et al.&nbsp;2026, Abb. 5e und Ergebnisse</a> · <a href="https://www.erdkunde.uni-bonn.de/article/view/2288">Werlen 1993</a></li>
+<li><strong>Erhebung und Auswertung prägen das Kartenbild.</strong> In den blauen Abschnitten treten situative Angaben hervor, die in der gemeinsamen Erinnerung weniger Gewicht hatten. Grau markiert, wo die kombinierten Daten keine Nennung und keine Bewegung ausweisen. Ein räumliches Muster hängt deshalb auch davon ab, wer wann erfasst wird und wie die einzelnen Beobachtungen zu Straßenabschnitten und Kategorien zusammengeführt werden. <a href="https://doi.org/10.1038/s42949-026-00358-5">Izquierdo et al.&nbsp;2026, Vergleich der Erhebungsmethoden</a> · <a href="https://doi.org/10.1080/00045608.2015.1117937">Kwan 2016</a></li>
+</ul>
+<p>Das Erkenntnisproblem reicht über Unsicherheit und Meidung hinaus. Wiederholte Aufenthalte können Hinweise auf <strong>Aneignungsräume</strong> geben. Für ihre Interpretation macht es einen Unterschied, ob Menschen freiwillig bleiben, dort arbeiten oder auf einen Anschluss warten. Bei <strong>Begegnungsräumen</strong> zeigt gemeinsame Anwesenheit zunächst, wo Begegnungen möglich sind. Für Aussagen über soziale Beziehungen wären weitere Beobachtungen nötig. <a href="https://www.spektrum.de/lexikon/geographie/alltaegliche-regionalisierungen/265">Werlen 2001</a> · <a href="https://doi.org/10.1080/00045608.2015.1117937">Kwan 2016</a></p>
+<blockquote class="blockquote">
+<p><strong>Was lässt sich aus beobachteten Handlungen über subjektive Räume erschließen? Welche Prozesse können das räumliche Muster hervorgebracht haben?</strong></p>
+</blockquote>
+</section>
+<section id="vom-erlebten-ort-zum-gesellschaftlich-hervorgebrachten-raum" class="level2">
+<h2 class="anchored" data-anchor-id="vom-erlebten-ort-zum-gesellschaftlich-hervorgebrachten-raum">Vom erlebten Ort zum gesellschaftlich hervorgebrachten Raum</h2>
+<p>Wardenga unterscheidet zwischen Räumen als Systemen von Lagebeziehungen, als Kategorien der Wahrnehmung und in ihrer sozialen, technischen und gesellschaftlichen Konstruiertheit. Am Beispiel Zapopan lassen sich diese Perspektiven auf denselben Weg beziehen. Seine Lage im Netz erklärt, welche Ziele er verbindet. Die Wahrnehmungsperspektive fragt, wie Personen ihn in einer konkreten Situation erleben. Die Perspektive der Konstruktion richtet den Blick darauf, wie sich die Bedeutung des Weges durch wiederholte Praktiken, Erzählungen und Entscheidungen über das Verkehrsangebot stabilisiert. <a href="https://gwb.schule.at/pluginfile.php/18412/mod_resource/content/1/Wardenga_R%C3%A4ume%20der%20Geographie.pdf#page=1">Wardenga 2002, Abschnitt I</a> · <a href="https://doi.org/10.1038/s42949-026-00358-5">Izquierdo et al.&nbsp;2026, Ergebnisse</a></p>
+<p>Werlens Geographie alltäglicher Regionalisierungen setzt bei den Praktiken an, mit denen Menschen ihre Beziehungen zu Orten organisieren. Einen Weg zu meiden, ihn nur in Begleitung zu benutzen oder den Zeitpunkt der Fahrt zu verschieben sind unterschiedliche Handlungen. Sie können dieselbe Sorge zum Ausdruck bringen und sehr unterschiedliche räumliche Spuren hinterlassen. Neuere Arbeiten zu <em>safety work</em> untersuchen, welchen Aufwand Menschen betreiben, um öffentliche Räume unter solchen Bedingungen nutzen zu können. <a href="https://www.erdkunde.uni-bonn.de/article/view/2288">Werlen 1993, S. 241–255</a> · <a href="https://www.spektrum.de/lexikon/geographie/alltaegliche-regionalisierungen/265">Werlen 2001</a> · <a href="https://doi.org/10.1080/0966369X.2026.2668336">Cape-Davenhill 2026</a></p>
+</section>
+<section id="zwei-modellierungsrichtungen" class="level2">
+<h2 class="anchored" data-anchor-id="zwei-modellierungsrichtungen">Zwei Modellierungsrichtungen</h2>
+<section id="rekonstruktion-mit-gis" class="level3">
+<h3 class="anchored" data-anchor-id="rekonstruktion-mit-gis">Rekonstruktion mit GIS</h3>
+<p>Wir beginnen bei den verfügbaren Spuren und arbeiten zur fraglichen räumlichen Struktur zurück. GPS-Daten, situative Meldungen und Workshopkarten entstehen unter unterschiedlichen Erhebungsbedingungen. Bereits die Zuordnung von GPS-Punkten zu Straßenabschnitten, die Wahl des Zeitfensters und der Umgang mit fehlenden Beobachtungen beeinflussen, welche Ordnung die Karte zeigt. Wer Abschnitte als wenig genutzt einordnet, braucht einen nachvollziehbaren Vergleichsmaßstab. Eine mögliche Referenz bilden die für dieselben Ziele verfügbaren Routen im Wegenetz. <a href="https://doi.org/10.1038/s42949-026-00358-5">Izquierdo et al.&nbsp;2026, Methoden und Abb. 5</a> · <a href="https://doi.org/10.1080/00045608.2015.1117937">Kwan 2016</a></p>
+</section>
+<section id="generative-modellierung-in-netlogo" class="level3">
+<h3 class="anchored" data-anchor-id="generative-modellierung-in-netlogo">Generative Modellierung in NetLogo</h3>
+<p>Wir gehen von konkurrierenden Annahmen über individuelle Bewertungen und Entscheidungen aus. Ein Agent kann einen Abschnitt nach einer eigenen Erfahrung anders bewerten, eine Einschätzung von anderen übernehmen oder auf die Anwesenheit weiterer Menschen reagieren. Im dritten Fall verändert eine Entscheidung zugleich die Situation für die nächsten Personen. Für den Vergleich halten wir Wegenetz und Wegeziele konstant und dokumentieren, welche Bewertungsregel sich zwischen den Läufen ändert. Das räumliche Muster entsteht aus den simulierten Handlungen über die Zeit. <a href="https://assets.press.princeton.edu/chapters/s8277.pdf">Epstein, Einleitung</a> · <a href="https://doi.org/10.18564/jasss.4259">Grimm et al.&nbsp;2020</a></p>
+</section>
+</section>
+<section id="von-der-musterähnlichkeit-zur-evidenz" class="level2">
+<h2 class="anchored" data-anchor-id="von-der-musterähnlichkeit-zur-evidenz">Von der Musterähnlichkeit zur Evidenz</h2>
+<p>Wenn zwei Mechanismen ähnliche Karten erzeugen, vergleichen wir ihre weiteren Vorhersagen. Bei sozialer Informationsweitergabe wäre beispielsweise von Interesse, ob sich Bewertungen auch bei Menschen verändern, die den Abschnitt selbst kaum kennen. Bei der Rückkopplung über Frequentierung wäre entscheidend, ob sich die Reihenfolge von sinkender Anwesenheit, veränderten Bewertungen und späterer Routenwahl im zeitlichen Verlauf beobachten lässt. Solche Beobachtungen lassen sich unabhängig von der Karte erheben, an der wir die Simulation ausrichten. <a href="https://assets.press.princeton.edu/chapters/s8277.pdf">Epstein, Einleitung</a> · <a href="https://doi.org/10.1038/s42949-026-00358-5">Izquierdo et al.&nbsp;2026, Vergleich der Erhebungsmethoden</a></p>
+<p>Die <a href="../../content/raumkonstruktion/index.html#ablauf">Blockübersicht</a> führt von der raumtheoretischen Einordnung über die Rekonstruktion zur begleiteten Modellierung. In der Auswertung kehren wir zur Abbildung zurück und formulieren, <strong>welche Erklärung die Daten stützen und welche weitere Beobachtung zwischen konkurrierenden Mechanismen unterscheiden könnte</strong>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<div class="footer-banner">
+
+    <a href="https://gisma-courses.github.io/gc/" target="_blank">GISMA (2026)</a> |
+    <a href="https://www.uni-marburg.de/de/impressum" target="_blank">Impressum der Universität Marburg</a>
+
+</div>
+
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("^(?:http:|https:)\/\/www\.quarto\.org\/custom");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../content/raumkonstruktion/index.html" class="pagination-link" aria-label="Überblick">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Überblick</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/gisma-courses/gc-geoinfo2.0/edit/main/content/raumkonstruktion/vorlesungseinstieg.qmd" class="toc-action"><i class="bi bi-github"></i>Seite editieren</a></li><li><a href="https://github.com/gisma-courses/gc-geoinfo2.0/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div></div></div></footer></body></html>

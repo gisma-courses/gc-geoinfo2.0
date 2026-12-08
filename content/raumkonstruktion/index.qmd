@@ -1,0 +1,49 @@
+---
+title: "Themenblock 3 · Raumkonstruktion"
+subtitle: "Die Entstehung subjektiver Räume"
+title-block-banner: true
+lang: de
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+
+[← Kursübersicht](../../index.qmd) · [Vorlesungseinstieg](vorlesungseinstieg.qmd)
+
+## Worum es geht
+
+**Wie entstehen aus individuellen Wahrnehmungen, Entscheidungen und sozialen Interaktionen kollektive räumliche Muster?** Wir untersuchen das am Beispiel alltäglicher Mobilität und erlebter Unsicherheit. Der Ausgangspunkt sind wiederkehrende Praktiken wie Wege wählen, andere Menschen beobachten, Erfahrungen weitergeben oder Orte zu bestimmten Zeiten meiden. Bei Werlen lässt sich daran verfolgen, wie Menschen ihre alltäglichen Geographien hervorbringen. Wardengas Raumkonzepte helfen, Lagebeziehungen, individuelle Wahrnehmung und gesellschaftliche Hervorbringung am selben Fall auseinanderzuhalten. [Werlen 1993, S. 241–255][werlen-1993] · [Werlen 2001][werlen-2001] · [Wardenga 2002, Abschnitt I][wardenga]
+
+Im [Vorlesungseinstieg](vorlesungseinstieg.qmd) betrachten wir ein Quartier in Zapopan, Mexiko. Einige häufig begangene Straßenabschnitte wurden von Teilnehmerinnen zugleich als gefährlich eingestuft. Der Befund führt zur Unterscheidung zwischen **verfügbaren Handlungsalternativen** und **subjektiver Bewertung**. Eine Person kann einen Weg als bedrohlich erleben und auf ihn angewiesen sein. [Izquierdo, Nawyn & Larson 2026, Abb. 5e][zapopan-abb5]
+
+## Ablauf
+
+| Sitzung | Leitproblem | Gegenstand |
+|:--|:--|:--|
+| **1 · Wie werden Räume konstituiert?** | Wie wird aus situierten Erfahrungen und wiederholten Handlungen eine räumliche Ordnung? | Vorlesung zu Raumkonzepten, alltäglichen Regionalisierungen und ungleich verteilten Handlungsmöglichkeiten. Der Fall Zapopan verbindet die Begriffe mit einem empirischen Befund. [Wardenga][wardenga] · [Werlen][werlen-2001] · [Cape-Davenhill 2026 zur *safety work*][cape-davenhill] |
+| **2 · Was lässt sich aus Spuren rekonstruieren?** | Welche Aussage tragen GPS-Spuren, Berichte und Beobachtungen jeweils? | GIS-gestützte Rekonstruktion anhand von Wegenutzung. Beobachtete Wege mit einem Referenzmodell für dieselben Start-Ziel-Beziehungen und verfügbaren Routen vergleichen. Den Einfluss von Segmentierung, Zeitfenster und Stichprobe prüfen. [Izquierdo et al., Methoden und Ergebnisse][zapopan] · [Kwan 2016][kwan] |
+| **3 · Welche Prozesse können das Muster erzeugen?** | Unter welchen Bedingungen entstehen aus eigener Erfahrung, Informationsweitergabe oder Rückkopplung über Frequentierung ähnliche Vermeidungsmuster? | Begleitete Modellierung in NetLogo. Bewertungs- und Handlungsregeln als konkurrierende Hypothesen formulieren. Bei gleichem Netz und vergleichbarer Nachfrage prüfen, wie sich räumliche Muster entwickeln. [Epstein, Einleitung][epstein] · [Grimm et al. 2020][grimm] |
+| **4 · Welche Evidenz unterscheidet die Erklärungen?** | Wie weit trägt die Übereinstimmung von beobachteter und simulierter Karte? | Entstehungsverläufe vergleichen und begründen, welche unabhängigen Beobachtungen für oder gegen einen Mechanismus sprechen würden. [Izquierdo et al., Diskussion der Methoden][zapopan] · [Grimm et al., Modellevaluation][grimm] |
+
+Der Block umfasst **drei Kerntermine**. Die Evidenzprüfung gehört zur Auswertung der begleiteten Modellierung und kann bei vier Terminen als eigene Sitzung stattfinden.
+
+## Rekonstruktion und Simulation
+
+Im GIS gehen wir von dokumentierten Handlungen aus. Wir untersuchen räumliche Muster und fragen, wie weit die verwendeten Indikatoren eine Interpretation als subjektiver Raum tragen. In der Simulation gehen wir von expliziten Annahmen über Handlungen aus. Wir prüfen, welche Muster daraus entstehen können. Für den Vergleich beider Ansätze brauchen wir Beobachtungen, die über die Übereinstimmung der Karten hinausgehen. [Kwan 2016][kwan] · [Epstein, Einleitung][epstein]
+
+In der **begleiteten Modellierung** wählen und begründen wir die Handlungsregeln. NetLogo dient dazu, ihre Folgen unter vergleichbaren Bedingungen zu untersuchen. Ausgangspunkt sind individuelle Bewertungen und ein Wegenetz. Ein kollektives Muster ergibt sich erst aus den Handlungen über mehrere Zeitschritte. Wer die Modellierung räumlich erweitern möchte, kann simulierte und beobachtete Wegnutzungen im GIS auf dieselben Abschnitte beziehen.
+
+## Arbeitsprodukt
+
+Zum Arbeitsprodukt gehören eine Karte oder ein Screenshot mit einem begründeten Variantenvergleich, eine kurze Modellbeschreibung nach ODD und ein Auswertungsvermerk. Der Vermerk hält fest, welche Daten, Regeln und Aggregationen die Darstellung bestimmen, welche Befunde sich über mehrere Läufe wiederholen und welche zusätzliche Beobachtung zwischen zwei plausiblen Erklärungen unterscheiden würde. [Grimm et al. 2020, ODD-Protokoll][grimm]
+
+[wardenga]: https://gwb.schule.at/pluginfile.php/18412/mod_resource/content/1/Wardenga_R%C3%A4ume%20der%20Geographie.pdf#page=1
+[werlen-1993]: https://www.erdkunde.uni-bonn.de/article/view/2288
+[werlen-2001]: https://www.spektrum.de/lexikon/geographie/alltaegliche-regionalisierungen/265
+[zapopan]: https://doi.org/10.1038/s42949-026-00358-5
+[zapopan-abb5]: https://www.nature.com/articles/s42949-026-00358-5#Fig5
+[cape-davenhill]: https://doi.org/10.1080/0966369X.2026.2668336
+[kwan]: https://doi.org/10.1080/00045608.2015.1117937
+[epstein]: https://assets.press.princeton.edu/chapters/s8277.pdf
+[grimm]: https://doi.org/10.18564/jasss.4259

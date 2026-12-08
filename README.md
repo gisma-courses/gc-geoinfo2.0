@@ -17,7 +17,7 @@ Im Fallbeispiel **„Der perfekte Gipfel“** leitet ihr aus einem digitalen Gel
 
 Bei **„Grünzugang“** übertragt ihr diese Modellkritik auf eine stadtgeographische Frage. Für Marburg untersucht ihr, wie sich eine niedrigere Mindestfläche für Parks auf den Anteil der Bevölkerung innerhalb von 300 Metern Luftlinie zum nächsten berücksichtigten Park auswirkt. Ihr verbindet die Entscheidung für jede Zensuszelle mit einer bevölkerungsgewichteten Quote und besprecht, welche Daten nötig wären, um Fußwege, Parkeingänge und Barrieren in das Modell einzubeziehen. [Résumé zum Grünzugang](content/gruenzugang/resume.qmd)
 
-Im geplanten Block **„Raumkonstruktion“** geht es darum, wie Sichtbarkeit, Erreichbarkeit und Wahrnehmung unterschiedliche räumliche Beschreibungen desselben Gebiets hervorbringen.
+Der Block [**„Raumkonstruktion“**](content/raumkonstruktion/index.qmd) widmet sich der Entstehung subjektiver Räume. Die Vorlesung beginnt mit einem empirischen Fall zu Mobilität und Unsicherheit. Darauf folgen GIS-gestützte Rekonstruktion und begleitete agentenbasierte Modellierung.
 
 ## Vom QGIS-Projekt zur nachvollziehbaren Analyse
 

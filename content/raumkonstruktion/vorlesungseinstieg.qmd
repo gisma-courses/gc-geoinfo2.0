@@ -1,0 +1,84 @@
+---
+title: "Räume konstruieren"
+subtitle: "Vorlesungseinstieg zur Entstehung subjektiver Räume"
+title-block-banner: true
+lang: de
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+
+[← Überblick zum Themenblock](index.qmd)
+
+**Wie entsteht aus dem, was Menschen tun und wie sie Orte deuten, eine räumliche Ordnung?** Ein Straßennetz zeigt, welche Verbindungen vorhanden sind. Welche davon Menschen zu einer bestimmten Zeit als gangbar, zumutbar oder unverzichtbar behandeln, hängt von ihren Aufgaben, Erfahrungen und Handlungsmöglichkeiten ab. Wiederholen sich solche Entscheidungen, können daraus räumliche Muster entstehen. Die Vorlesung fragt, wie wir diese Prozesse aus beobachtbaren Spuren rekonstruieren und mit Modellen untersuchen können. [Werlen 1993][werlen-1993] · [Wardenga 2002, Abschnitt I][wardenga]
+
+## Zapopan · Gefürchtet und trotzdem durchquert {#die-abbildung-lesen}
+
+Die Untersuchung in **Lomas del Centinela** in Zapopan, Mexiko, vergleicht, wo Frauen Unsicherheit berichten und welche Wege sie im Alltag nutzen. Für den Einstieg sind die **violetten Abschnitte rechts** besonders aufschlussreich. Dort treffen berichtete Unsicherheit und häufige Nutzung zusammen. [Izquierdo, Nawyn & Larson 2026, Abb. 5][zapopan-abb5]
+
+![Lomas del Centinela, Zapopan. Originalabbildung 5 aus Izquierdo, Nawyn & Larson (2026), unverändert. [Abbildung in der Originalpublikation][zapopan-abb5] · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)](../../assets/images/raumkonstruktion/zapopan-abb5.png){#fig-zapopan .column-page width="100%" fig-alt="Vier Karten links zeigen Workshopangaben für Tag und Nacht, App-Meldungen und GPS-Sensordaten. Die Karte rechts führt die Daten zusammen. Violett zeigt als gefährlich bezeichnete und häufig begangene Wege. Eine Textlegende folgt im nächsten Abschnitt."}
+
+### Links · Was wurde erfasst?
+
+| Kartenfeld | Was wurde erfasst? |
+|:--|:--|
+| **a · Nacht, oben links** | Im abendlichen Workshop erinnerten sich Teilnehmerinnen an Bereiche, die sie nach Einbruch der Dunkelheit als gefährlich erleben und meiden. |
+| **b · Tag, oben rechts** | Ein Workshop erfasste Einschätzungen für den Tag. Im Vergleich mit **a** erscheinen manche Wegabschnitte tagsüber als sicherer und nachts als gefährlich. Bei anderen bleibt die Einschätzung ähnlich. Die Studie diskutiert Beleuchtung und wechselnde Aktivitäten als Bedingungen dafür. |
+| **c · App-Meldungen, unten links** | Über **PooledPaths** erfassten Bewohner:innen per Tastendruck georeferenzierte Hinweise auf ausgefallene Beleuchtung, Instandhaltungsmängel und erlebte Angstmomente. |
+| **d · GPS-Sensoren, unten rechts** | Sieben Frauen trugen auf ihren Alltagswegen GPS-Geräte mit Alarmtaste. Bei einem Tastendruck wurden Zeitpunkt, Ort und Lichtverhältnisse aufgezeichnet. So konnten sie einen Angstmoment während des Wegs markieren. |
+
+Die Workshops erfassen, woran sich Teilnehmerinnen beim gemeinsamen Rückblick erinnern. App und Sensoren ergänzen das durch räumlich und zeitlich verortete Beobachtungen unterwegs. *Low–High* bezeichnet in jeder kleinen Karte die Intensität der jeweils erfassten Angaben oder Spuren. In **e** stehen die Farben für Kombinationen von Befunden. [Izquierdo et al. 2026, Legende und Erläuterung zu Abb. 5][zapopan-abb5]
+
+### Rechts · Legende der kombinierten Karte e
+
+| Farbe | So ist ein markierter Abschnitt zu lesen |
+|:--|:--|
+| **Violett** | Im Workshop als gefährlich bezeichnet und in den GPS-Aufzeichnungen häufig begangen. |
+| **Blau** | Der Abschnitt wurde begangen. Per App oder Alarmtaste wurden dort Angstmomente festgehalten. In den gemeinsamen Gesprächen stand der Abschnitt weniger im Vordergrund. |
+| **Orange** | Im Workshop als gefährlich benannt und in der GPS-Stichprobe kaum begangen. Die Autor:innen interpretieren solche Abschnitte als gemieden und sehen darin eine Einschränkung der Mobilität. Die Tragfähigkeit dieser Deutung hängt unter anderem davon ab, ob der Abschnitt für die erfassten Wege eine plausible Alternative war. |
+| **Grau** | Im Workshop unerwähnt und in den GPS-Aufzeichnungen ohne registrierte Bewegung. Welche Bedeutung der Abschnitt für andere Personen oder zu anderen Zeiten hat, bleibt offen. |
+
+Quelle für die vier Kategorien ist die Legende der kombinierten Karte. [Izquierdo et al. 2026, Abb. 5e][zapopan-abb5]
+
+## Was lässt sich daraus über Raumkonstruktion lernen?
+
+- **Die Bedeutung eines Orts ist zeitlich und situativ.** Im Vergleich von **a** und **b** bleibt die räumliche Lage derselben Straßen gleich. Bedeutung und Nutzbarkeit können sich ändern, wenn es dunkel wird oder andere Aktivitäten stattfinden. Eine Untersuchung subjektiver Räume muss deshalb angeben, *für wen*, *wann* und *in welcher Situation* eine Aussage gilt. [Izquierdo et al. 2026, Abb. 5a–b][zapopan-abb5] · [Wardenga 2002, Abschnitt I][wardenga]
+- **Handlungsmöglichkeiten prägen die räumlichen Folgen einer Bewertung.** Violette und orangefarbene Abschnitte wurden als gefährlich benannt. Ihre Nutzung unterscheidet sich. Am südlichsten violett markierten Punkt liegt laut Studie die einzige Bushaltestelle des Quartiers. Wer auf den Bus angewiesen ist, kann Unsicherheit erleben und die Verbindung trotzdem regelmäßig nutzen. Für unser Modell ergibt sich daraus eine eigene Entscheidung darüber, welche Ziele erreicht werden müssen, welche Alternativen verfügbar sind und wie Personen diese bewerten. [Izquierdo et al. 2026, Abb. 5e und Ergebnisse][zapopan-abb5] · [Werlen 1993][werlen-1993]
+- **Erhebung und Auswertung prägen das Kartenbild.** In den blauen Abschnitten treten situative Angaben hervor, die in der gemeinsamen Erinnerung weniger Gewicht hatten. Grau markiert, wo die kombinierten Daten keine Nennung und keine Bewegung ausweisen. Ein räumliches Muster hängt deshalb auch davon ab, wer wann erfasst wird und wie die einzelnen Beobachtungen zu Straßenabschnitten und Kategorien zusammengeführt werden. [Izquierdo et al. 2026, Vergleich der Erhebungsmethoden][zapopan] · [Kwan 2016][kwan]
+
+Das Erkenntnisproblem reicht über Unsicherheit und Meidung hinaus. Wiederholte Aufenthalte können Hinweise auf **Aneignungsräume** geben. Für ihre Interpretation macht es einen Unterschied, ob Menschen freiwillig bleiben, dort arbeiten oder auf einen Anschluss warten. Bei **Begegnungsräumen** zeigt gemeinsame Anwesenheit zunächst, wo Begegnungen möglich sind. Für Aussagen über soziale Beziehungen wären weitere Beobachtungen nötig. [Werlen 2001][werlen-2001] · [Kwan 2016][kwan]
+
+> **Was lässt sich aus beobachteten Handlungen über subjektive Räume erschließen? Welche Prozesse können das räumliche Muster hervorgebracht haben?**
+
+## Vom erlebten Ort zum gesellschaftlich hervorgebrachten Raum
+
+Wardenga unterscheidet zwischen Räumen als Systemen von Lagebeziehungen, als Kategorien der Wahrnehmung und in ihrer sozialen, technischen und gesellschaftlichen Konstruiertheit. Am Beispiel Zapopan lassen sich diese Perspektiven auf denselben Weg beziehen. Seine Lage im Netz erklärt, welche Ziele er verbindet. Die Wahrnehmungsperspektive fragt, wie Personen ihn in einer konkreten Situation erleben. Die Perspektive der Konstruktion richtet den Blick darauf, wie sich die Bedeutung des Weges durch wiederholte Praktiken, Erzählungen und Entscheidungen über das Verkehrsangebot stabilisiert. [Wardenga 2002, Abschnitt I][wardenga] · [Izquierdo et al. 2026, Ergebnisse][zapopan]
+
+Werlens Geographie alltäglicher Regionalisierungen setzt bei den Praktiken an, mit denen Menschen ihre Beziehungen zu Orten organisieren. Einen Weg zu meiden, ihn nur in Begleitung zu benutzen oder den Zeitpunkt der Fahrt zu verschieben sind unterschiedliche Handlungen. Sie können dieselbe Sorge zum Ausdruck bringen und sehr unterschiedliche räumliche Spuren hinterlassen. Neuere Arbeiten zu *safety work* untersuchen, welchen Aufwand Menschen betreiben, um öffentliche Räume unter solchen Bedingungen nutzen zu können. [Werlen 1993, S. 241–255][werlen-1993] · [Werlen 2001][werlen-2001] · [Cape-Davenhill 2026][cape-davenhill]
+
+## Zwei Modellierungsrichtungen
+
+### Rekonstruktion mit GIS
+
+Wir beginnen bei den verfügbaren Spuren und arbeiten zur fraglichen räumlichen Struktur zurück. GPS-Daten, situative Meldungen und Workshopkarten entstehen unter unterschiedlichen Erhebungsbedingungen. Bereits die Zuordnung von GPS-Punkten zu Straßenabschnitten, die Wahl des Zeitfensters und der Umgang mit fehlenden Beobachtungen beeinflussen, welche Ordnung die Karte zeigt. Wer Abschnitte als wenig genutzt einordnet, braucht einen nachvollziehbaren Vergleichsmaßstab. Eine mögliche Referenz bilden die für dieselben Ziele verfügbaren Routen im Wegenetz. [Izquierdo et al. 2026, Methoden und Abb. 5][zapopan] · [Kwan 2016][kwan]
+
+### Generative Modellierung in NetLogo
+
+Wir gehen von konkurrierenden Annahmen über individuelle Bewertungen und Entscheidungen aus. Ein Agent kann einen Abschnitt nach einer eigenen Erfahrung anders bewerten, eine Einschätzung von anderen übernehmen oder auf die Anwesenheit weiterer Menschen reagieren. Im dritten Fall verändert eine Entscheidung zugleich die Situation für die nächsten Personen. Für den Vergleich halten wir Wegenetz und Wegeziele konstant und dokumentieren, welche Bewertungsregel sich zwischen den Läufen ändert. Das räumliche Muster entsteht aus den simulierten Handlungen über die Zeit. [Epstein, Einleitung][epstein] · [Grimm et al. 2020][grimm]
+
+## Von der Musterähnlichkeit zur Evidenz
+
+Wenn zwei Mechanismen ähnliche Karten erzeugen, vergleichen wir ihre weiteren Vorhersagen. Bei sozialer Informationsweitergabe wäre beispielsweise von Interesse, ob sich Bewertungen auch bei Menschen verändern, die den Abschnitt selbst kaum kennen. Bei der Rückkopplung über Frequentierung wäre entscheidend, ob sich die Reihenfolge von sinkender Anwesenheit, veränderten Bewertungen und späterer Routenwahl im zeitlichen Verlauf beobachten lässt. Solche Beobachtungen lassen sich unabhängig von der Karte erheben, an der wir die Simulation ausrichten. [Epstein, Einleitung][epstein] · [Izquierdo et al. 2026, Vergleich der Erhebungsmethoden][zapopan]
+
+Die [Blockübersicht](index.qmd#ablauf) führt von der raumtheoretischen Einordnung über die Rekonstruktion zur begleiteten Modellierung. In der Auswertung kehren wir zur Abbildung zurück und formulieren, **welche Erklärung die Daten stützen und welche weitere Beobachtung zwischen konkurrierenden Mechanismen unterscheiden könnte**.
+
+[zapopan]: https://doi.org/10.1038/s42949-026-00358-5
+[zapopan-abb5]: https://www.nature.com/articles/s42949-026-00358-5#Fig5
+[wardenga]: https://gwb.schule.at/pluginfile.php/18412/mod_resource/content/1/Wardenga_R%C3%A4ume%20der%20Geographie.pdf#page=1
+[werlen-1993]: https://www.erdkunde.uni-bonn.de/article/view/2288
+[werlen-2001]: https://www.spektrum.de/lexikon/geographie/alltaegliche-regionalisierungen/265
+[cape-davenhill]: https://doi.org/10.1080/0966369X.2026.2668336
+[kwan]: https://doi.org/10.1080/00045608.2015.1117937
+[epstein]: https://assets.press.princeton.edu/chapters/s8277.pdf
+[grimm]: https://doi.org/10.18564/jasss.4259
