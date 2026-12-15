@@ -67,6 +67,10 @@ to go
     ;; Vergessen wirkt nur auf privates Wissen; null bleibt null.
     set wissen map [w -> w * (1 - vergessen)] wissen
     set botschaft-wert botschaft-wert * (1 - vergessen)
+    if gemeinsame-spuren? and member? ([ort] of patch-here) bekannte-orte [
+      let urteil item ([ort] of patch-here) wissen
+      ask patch-here [set ruf begrenzen (0.90 * ruf + 0.10 * urteil)]
+    ]
     bewegen
     let aktuell [ort] of patch-here
     ;; Ein ereignisloser Besuch relativiert eine bekannte Bewertung.
@@ -78,8 +82,6 @@ to go
     if gemeinsame-spuren? [
       let beobachtet [ruf] of patch-here
       if abs beobachtet > 0.001 [ merken aktuell beobachtet 0.08 ]
-      let urteil item aktuell wissen
-      ask patch-here [set ruf begrenzen (0.90 * ruf + 0.10 * urteil)]
     ]
     let ernte min (list 0.6 [ressourcen] of patch-here)
     if knappheit? [ask patch-here [set ressourcen ressourcen - ernte]]
@@ -133,6 +135,16 @@ to merken [stelle wert rate]
   if botschaft-ort = stelle [set botschaft-wert item stelle wissen]
 end
 
+to merken-umfeld [stelle wert rate]
+  let zentrum patch (min-pxcor + stelle mod world-width) (min-pycor + floor (stelle / world-width))
+  let umfeld [patches in-radius bewertungsradius] of zentrum
+  foreach sort umfeld [p ->
+    let d [distance zentrum] of p
+    let gewicht ifelse-value (bewertungsradius = 0) [1] [exp (0 - (d ^ 2) / (2 * bewertungsradius ^ 2))]
+    merken ([ort] of p) (wert * gewicht) rate
+  ]
+end
+
 to austauschen
   if lernrate <= 0 [stop]
   let nachbarn other turtles in-radius 3
@@ -142,7 +154,7 @@ to austauschen
   let stelle [botschaft-ort] of partner
   let wert [botschaft-wert] of partner
   if stelle >= 0 and abs wert > 0.01 [
-    merken stelle wert lernrate
+    merken-umfeld stelle wert lernrate
     ;; Empfangene Nachrichten koennen bei spaeteren Kontakten weiterwandern.
     set botschaft-ort stelle
     set botschaft-wert item stelle wissen
@@ -167,7 +179,7 @@ to erlebnis
   set ereignis-tick ticks
   ask person [
     ;; Nur die eigene Bewertung des aktuellen Ortes aendert sich sofort.
-    merken ereignis-ort impuls 1
+    merken-umfeld ereignis-ort impuls 1
     set botschaft-ort ereignis-ort
     set botschaft-wert impuls
   ]
@@ -175,6 +187,7 @@ to erlebnis
   set ansicht "Persoenliche Bewertung"
   notieren (word "Erlebnis Person " fokus " Ort " ereignis-ort " Wert " impuls)
   zeichnen
+  update-plots
 end
 
 to andere-person
@@ -183,13 +196,38 @@ to andere-person
 end
 
 to warnung
+  set eigene-erfahrung? true
   set impuls -1
-  notieren "Szenario Warnung: naechstes Erlebnis -1"
+  erlebnis
 end
 
 to empfehlung
+  set eigene-erfahrung? true
   set impuls 1
-  notieren "Szenario Empfehlung: naechstes Erlebnis +1"
+  erlebnis
+end
+
+to demo [wert weitergabe]
+  set landschaft "Gleich verteilt"
+  set startwert 42
+  set personen 100
+  set maximale-sicht 4
+  set bewertungsradius 3
+  set bewertungsgewicht 3
+  set erkundung 8
+  set nachwuchs 0.12
+  set lernrate 0.35
+  set vergessen 0.003
+  set praesenz 0.15
+  stufe (ifelse-value weitergabe [4] [3])
+  setup
+  repeat 40 [go]
+  set fokus [who] of min-one-of turtles [distancexy 0 0]
+  set impuls wert
+  erlebnis
+  repeat 80 [go]
+  set ansicht "Persoenliche Bewertung"
+  zeichnen
 end
 
 to stufe [nummer]
@@ -248,7 +286,7 @@ to zeichnen
   let person turtle fokus
   ask patches [
     if ansicht = "Ressourcen" [set pcolor scale-color green ressourcen 0 4.5]
-    if ansicht = "Nutzung" [set pcolor scale-color violet nutzung 0 15]
+    if ansicht = "Nutzung" [set pcolor scale-color violet (ln (1 + nutzung)) 0 5]
     if ansicht = "Geteilte Bewertung" [set pcolor bewertungsfarbe ruf]
     if ansicht = "Persoenliche Bewertung" [
       set pcolor ifelse-value (person = nobody) [gray + 3] [bewertungsfarbe (item ort [wissen] of person)]

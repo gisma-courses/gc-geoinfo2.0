@@ -547,10 +547,11 @@ ul.task-list li input[type="checkbox"] {
 <p>Die Regeln sind <strong>generisch</strong>. Ein negatives Erlebnis kann als Warnung, ein positives als Empfehlung interpretiert werden. Beide verändern dieselbe Bewertungsvariable. So lassen sich mit derselben Welt ein gemiedener Ort und ein positiv besetzter Treffpunkt untersuchen.</p>
 <section id="so-beginnt-ihr" class="level3 page-columns page-full">
 <h3 class="anchored" data-anchor-id="so-beginnt-ihr">So beginnt ihr</h3>
+<p><strong>Für den sichtbaren Vergleich:</strong> Die Tasten <strong>Vergleich A</strong>, <strong>B</strong> und <strong>C</strong> starten vollständige Versuche mit identischem Anfang. A zeigt eine einzelne Warnung, B ergänzt nur die Weitergabe, C verwendet stattdessen eine Empfehlung. Alle drei verwenden eine gleichmäßige Ressourcenlandschaft, damit die vorgegebenen Hügel den Vergleich nicht überlagern.</p>
 <ol type="1">
 <li>Wählt <strong>1 Suche</strong>, klickt <strong>Neu starten</strong> und beobachtet mit <strong>40 Schritte</strong> den Ausgangslauf. Alle Bewertungen beginnen bei null.</li>
 <li>Wählt die nächste Stufe. Die laufende Welt bleibt erhalten. Für einen Vergleich vom gleichen Anfang klickt ihr nach der Stufenwahl erneut <strong>Neu starten</strong>.</li>
-<li>Ab <strong>3 Erfahrung</strong> könnt ihr <strong>Erlebnis setzen</strong> wählen. Nur die gelb markierte Person bewertet ihren aktuellen Ort sofort anders. <strong>Warnung</strong> und <strong>Empfehlung</strong> ändern das Vorzeichen des nächsten Erlebnisses.</li>
+<li>Ab <strong>3 Erfahrung</strong> könnt ihr <strong>Erlebnis setzen</strong> wählen. Nur die gelb markierte Person bewertet ihren aktuellen Ort sofort anders. <strong>Warnung</strong> und <strong>Empfehlung</strong> schalten eigene Erfahrung ein und setzen direkt ein Erlebnis bei der ausgewählten gelben Person. Das Bewertungsumfeld überträgt ihr Urteil abgeschwächt auf benachbarte Zellen.</li>
 <li>Wechselt unter <strong>Ansicht</strong> zwischen Ressourcen, Nutzung, persönlicher und geteilter Bewertung. Mit <strong>Ansicht anwenden</strong> wird der Wechsel auch im pausierten Modell sichtbar.</li>
 </ol>
 <div class="column-page">
@@ -565,6 +566,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="modell-legende">
 <span><i class="farbe farbe-negativ"></i>Negative Bewertung</span><span><i class="farbe farbe-positiv"></i>Positive Bewertung</span><span><i class="farbe farbe-neutral"></i>Nahezu neutral</span><span><i class="farbe farbe-person"></i>Ausgewählte Person</span>
 </div>
+<p>Die Grafik <strong>Ressourcen und Versorgung</strong> zeigt ab dem Start die verfügbare Ressourcenmenge pro Person und den mittleren Vorrat. Die übrigen Grafiken beziehen sich auf den letzten Erlebnisort. Bis zum ersten Erlebnis zeigt der Status <strong>Noch kein Erlebnis</strong>.</p>
 <p>Alle Modelle laufen direkt im Browser. <strong>Personenfarben:</strong> Rot und Blau zeigen negative beziehungsweise positive Urteile über den letzten Erlebnisort; Gelb markiert die ausgewählte Person. Rote oder blaue Verbindungslinien zeigen tatsächliche Weitergaben im letzten Schritt. Die untere Grafik zeigt, wie viele Personen den Ort negativ, nahezu neutral oder positiv bewerten.</p>
 <p>Auf schmalen Bildschirmen könnt ihr innerhalb der Modellfläche seitlich scrollen. <strong>Groß öffnen</strong> zeigt jedes Modell als eigene Seite. Im NetLogo-Tab <strong>Model Info / Info</strong> stehen Beschreibung, Ablauf und Literatur. Die ursprünglichen Beschreibungen der beiden Bibliotheksmodelle bleiben dort ebenfalls erhalten.</p>
 <p><a href="modelle/raumwelt.html" download="raumwelt.html">Raumwelt als HTML</a> · <a href="modelle/raumwelt.nlogox">NetLogo-Datei</a> · <a href="modelle/raumwelt.nls">Quellcode</a> · <a href="../../content/raumkonstruktion/modellbeschreibung.html">Vollständige Modellbeschreibung</a></p>
@@ -654,8 +656,8 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Impuls</td>
-<td style="text-align: left;"><strong>Warnung</strong>, dann <strong>Erlebnis setzen</strong></td>
-<td style="text-align: left;"><strong>Warnung</strong>, dann <strong>Erlebnis setzen</strong></td>
+<td style="text-align: left;"><strong>Warnung</strong> einmal drücken</td>
+<td style="text-align: left;"><strong>Warnung</strong> einmal drücken</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Beobachtung</td>
