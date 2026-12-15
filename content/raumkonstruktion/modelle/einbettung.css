@@ -11,4 +11,7 @@
 .modell-legende span { display: inline-flex; gap: 0.4rem; align-items: center; }
 .farbe { width: 0.9rem; height: 0.9rem; display: inline-block; border: 1px solid #677; border-radius: 2px; }
 .farbe-negativ { background: #d73232; }.farbe-positiv { background: #4261d1; }.farbe-neutral { background: #ccc; }.farbe-person { background: #f4df36; border-radius: 50%; }
+#quarto-document-content { min-width: 0; }
+#quarto-document-content table { display: block; max-width: 100%; overflow-x: auto; }
+.modell-rahmen { min-width: 0; max-width: 100%; }
 @media (max-width: 600px) { .modell-kopf { align-items: flex-start; font-size: 0.82rem; padding: 0.7rem; } .modell-rahmen { border-radius: 0.3rem; } .lernweg { font-size: 0.9rem; } }

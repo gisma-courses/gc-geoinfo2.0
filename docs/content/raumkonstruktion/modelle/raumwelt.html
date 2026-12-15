@@ -8754,7 +8754,7 @@ end
     <monitor x="430" y="698" width="168" height="56" display="Geteilt am Erlebnisort" fontSize="12" precision="2"><![CDATA[geteilter-ruf]]></monitor>
     <monitor x="610" y="698" width="168" height="56" display="Nutzung am Erlebnisort" fontSize="12" precision="2"><![CDATA[aktuelle-nutzung]]></monitor>
     <monitor x="790" y="698" width="225" height="56" display="Bilanz / Grenzen stimmen?" fontSize="12" precision="0"><![CDATA[bilanz-ok?]]></monitor>
-    <monitor x="790" y="648" width="225" height="56" display="Erlebnis-Status" fontSize="12" precision="0"><![CDATA[ifelse-value (ereignis-ort < 0) ["Noch kein Erlebnis"] [word "Ort " ereignis-ort " / Schritt " ereignis-tick]]]></monitor>
+    <monitor x="790" y="648" width="225" height="56" display="Erlebnis-Status" fontSize="12" precision="0"><![CDATA[ifelse-value (ereignis-ort < 0) ["Noch kein Erlebnis"] [(word "Ort " ereignis-ort " / Schritt " ereignis-tick)]]]></monitor>
     <plot x="640" y="768" width="375" height="210" display="Bewertung des letzten Erlebnisorts" xAxis="Schritte" yAxis="Wert" xMin="0" xMax="100" yMin="-1" yMax="1" autoPlotX="true" autoPlotY="true" legend="true">
       <setup />
       <update />
@@ -8911,12 +8911,37 @@ Raumwelt, GISMA Geoinformatik-Basiskurs, 2026. Eigene Implementierung und didakt
   <turtleShapes>
     <shape name="default" rotatable="false" editableColorIndex="0">
       <circle x="30" y="30" diameter="240" color="-7500403" filled="true" marked="true" />
+      <circle x="30" y="30" diameter="240" color="-16777216" filled="false" marked="false" />
     </shape>
     <shape name="person" rotatable="false" editableColorIndex="0">
       <circle x="30" y="30" diameter="240" color="-7500403" filled="true" marked="true" />
+      <circle x="30" y="30" diameter="240" color="-16777216" filled="false" marked="false" />
     </shape>
   </turtleShapes>
-  <linkShapes />
+  <linkShapes>
+    <shape name="default" curviness="0.0">
+      <lines>
+        <line x="-0.2" visible="false">
+          <dash value="0.0" />
+          <dash value="1.0" />
+        </line>
+        <line x="0" visible="true">
+          <dash value="1.0" />
+          <dash value="0.0" />
+        </line>
+        <line x="0.2" visible="false">
+          <dash value="0.0" />
+          <dash value="1.0" />
+        </line>
+      </lines>
+      <indicator>
+        <shape name="link direction" rotatable="true" editableColorIndex="0">
+          <line startX="150" startY="150" endX="90" endY="180" marked="true" color="-7500403" />
+          <line startX="150" startY="150" endX="210" endY="180" marked="true" color="-7500403" />
+        </shape>
+      </indicator>
+    </shape>
+  </linkShapes>
   <previewCommands><![CDATA[setup repeat 40 [go]]]></previewCommands>
 </model></script>
 

@@ -73,7 +73,7 @@ Die Regeln sind **generisch**. Ein negatives Erlebnis kann als Warnung, ein posi
 ::: {.column-page}
 <div class="modell-rahmen modell-hauptmodell">
 <div class="modell-kopf"><span>NetLogo · Raumwelt: Regeln einzeln zuschalten</span><a href="modelle/raumwelt.html" target="_blank" rel="noopener">Groß öffnen ↗</a></div>
-<iframe class="modell-frame" src="modelle/raumwelt.html" title="Sugarscape-inspirierte Raumwelt mit schaltbaren Regeln und sozialem Lernen" height="1440" loading="lazy"></iframe>
+<iframe class="modell-frame" src="modelle/raumwelt.html" title="Sugarscape-inspirierte Raumwelt mit schaltbaren Regeln und sozialem Lernen" height="1620" loading="lazy"></iframe>
 </div>
 :::
 
