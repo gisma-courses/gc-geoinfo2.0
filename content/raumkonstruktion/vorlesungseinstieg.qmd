@@ -63,9 +63,11 @@ Die Regeln sind **generisch**. Ein negatives Erlebnis kann als Warnung, ein posi
 
 ### So beginnt ihr
 
+**Für den sichtbaren Vergleich:** Die Tasten **Vergleich A**, **B** und **C** starten vollständige Versuche mit identischem Anfang. A zeigt eine einzelne Warnung, B ergänzt nur die Weitergabe, C verwendet stattdessen eine Empfehlung. Alle drei verwenden eine gleichmäßige Ressourcenlandschaft, damit die vorgegebenen Hügel den Vergleich nicht überlagern.
+
 1. Wählt **1 Suche**, klickt **Neu starten** und beobachtet mit **40 Schritte** den Ausgangslauf. Alle Bewertungen beginnen bei null.
 2. Wählt die nächste Stufe. Die laufende Welt bleibt erhalten. Für einen Vergleich vom gleichen Anfang klickt ihr nach der Stufenwahl erneut **Neu starten**.
-3. Ab **3 Erfahrung** könnt ihr **Erlebnis setzen** wählen. Nur die gelb markierte Person bewertet ihren aktuellen Ort sofort anders. **Warnung** und **Empfehlung** ändern das Vorzeichen des nächsten Erlebnisses.
+3. Ab **3 Erfahrung** könnt ihr **Erlebnis setzen** wählen. Nur die gelb markierte Person bewertet ihren aktuellen Ort sofort anders. **Warnung** und **Empfehlung** schalten eigene Erfahrung ein und setzen direkt ein Erlebnis bei der ausgewählten gelben Person. Das Bewertungsumfeld überträgt ihr Urteil abgeschwächt auf benachbarte Zellen.
 4. Wechselt unter **Ansicht** zwischen Ressourcen, Nutzung, persönlicher und geteilter Bewertung. Mit **Ansicht anwenden** wird der Wechsel auch im pausierten Modell sichtbar.
 
 ::: {.column-page}
@@ -76,6 +78,8 @@ Die Regeln sind **generisch**. Ein negatives Erlebnis kann als Warnung, ein posi
 :::
 
 <div class="modell-legende"><span><i class="farbe farbe-negativ"></i>Negative Bewertung</span><span><i class="farbe farbe-positiv"></i>Positive Bewertung</span><span><i class="farbe farbe-neutral"></i>Nahezu neutral</span><span><i class="farbe farbe-person"></i>Ausgewählte Person</span></div>
+
+Die Grafik **Ressourcen und Versorgung** zeigt ab dem Start die verfügbare Ressourcenmenge pro Person und den mittleren Vorrat. Die übrigen Grafiken beziehen sich auf den letzten Erlebnisort. Bis zum ersten Erlebnis zeigt der Status **Noch kein Erlebnis**.
 
 Alle Modelle laufen direkt im Browser. **Personenfarben:** Rot und Blau zeigen negative beziehungsweise positive Urteile über den letzten Erlebnisort; Gelb markiert die ausgewählte Person. Rote oder blaue Verbindungslinien zeigen tatsächliche Weitergaben im letzten Schritt. Die untere Grafik zeigt, wie viele Personen den Ort negativ, nahezu neutral oder positiv bewerten.
 
@@ -110,7 +114,7 @@ Bandura liefert den Hintergrund zur Unterscheidung eigener Erfahrung und soziale
 |:--|:--|:--|
 | Anfang | Stufe 3, Startwert 42, Neu starten | Stufe 4, Startwert 42, Neu starten |
 | Vor dem Erlebnis | Einmal **40 Schritte** | Einmal **40 Schritte** |
-| Impuls | **Warnung**, dann **Erlebnis setzen** | **Warnung**, dann **Erlebnis setzen** |
+| Impuls | **Warnung** einmal drücken | **Warnung** einmal drücken |
 | Beobachtung | Viermal **40 Schritte**, also bis Schritt 200 | Viermal **40 Schritte**, also bis Schritt 200 |
 | Festhalten | Informierte, Bewertungen, Nutzungskarte | Dieselben Größen und eine Erklärung der Unterschiede |
 

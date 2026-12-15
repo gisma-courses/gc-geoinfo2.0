@@ -14,6 +14,8 @@ def build():
     widgets = ET.SubElement(model, "widgets")
 
     def widget(tag, x, y, width, height, text=None, **attrs):
+        if y >= 105:
+            y += 48
         node = ET.SubElement(widgets, tag, {k: str(v) for k, v in dict(x=x, y=y, width=width, height=height, **attrs).items()})
         node.text = text
         return node
@@ -39,6 +41,9 @@ def build():
     stages = ["1 Suche", "2 Ressourcen", "3 Erfahrung", "4 Weitergabe", "5 Gemeinsame Spuren", "6 Nutzungsfeedback"]
     for i, label in enumerate(stages):
         button(10 + i * 147, 57, 141, label, f"stufe {i + 1}")
+    button(10, 102, 290, "Vergleich A: nur eigene Warnung", "demo -1 false")
+    button(310, 102, 340, "Vergleich B: Warnung weitergeben", "demo -1 true")
+    button(660, 102, 355, "Vergleich C: Empfehlung weitergeben", "demo 1 true")
     for i, (var, label) in enumerate([
         ("knappheit?", "Ressourcenverbrauch"), ("eigene-erfahrung?", "Eigene Erfahrung"),
         ("lernen-von-anderen?", "Lernen von anderen"), ("gemeinsame-spuren?", "Geteilte Ortsbewertung"),
@@ -56,6 +61,7 @@ def build():
         (767, "Lernrate von anderen", "lernrate", 0, 1, 0.35, 0.05),
         (823, "Vergessen je Schritt", "vergessen", 0, 0.05, 0.003, 0.001),
         (879, "Praesenzwirkung (- / +)", "praesenz", -0.5, 0.5, 0.15, 0.05),
+        (935, "Bewertungsumfeld (Zellen)", "bewertungsradius", 0, 4, 2, 1),
     ]:
         slider(10, y, label, var, lo, hi, default, step)
     button(10, 626, 108, "Warnung", "warnung")
@@ -77,6 +83,7 @@ def build():
     monitor(430, 650, 168, "Geteilt am Erlebnisort", "geteilter-ruf")
     monitor(610, 650, 168, "Nutzung am Erlebnisort", "aktuelle-nutzung")
     monitor(790, 650, 225, "Bilanz / Grenzen stimmen?", "bilanz-ok?", 0)
+    monitor(790, 600, 225, "Erlebnis-Status", 'ifelse-value (ereignis-ort < 0) ["Noch kein Erlebnis"] [word "Ort " ereignis-ort " / Schritt " ereignis-tick]', 0)
 
     def plot(x, y, width, title, ymin, ymax, pens):
         p = widget("plot", x, y, width, 210, display=title, xAxis="Schritte", yAxis="Wert", xMin=0, xMax=100,
@@ -88,11 +95,14 @@ def build():
             ET.SubElement(pen, "setup")
             ET.SubElement(pen, "update").text = command
 
-    plot(250, 720, 375, "Bewertung des letzten Erlebnisorts", -1, 1,
+    plot(640, 720, 375, "Bewertung des letzten Erlebnisorts", -1, 1,
          [("gelbe Person", -1184463, "plot urteil-fokus"), ("privates Mittel", -13345367, "plot private-bewertung"), ("geteilt", -2674135, "plot geteilter-ruf")])
-    plot(640, 720, 375, "Verbreitung und Nutzung", 0, 100,
+    plot(640, 945, 375, "Verbreitung und Nutzung", 0, 100,
          [("Informierte", -10899396, "plot informierte"), ("Nutzung", -8630108, "plot aktuelle-nutzung")])
-    plot(250, 945, 765, "Urteile aller Personen zum letzten Erlebnisort", 0, 100,
+    plot(250, 720, 375, "Ressourcen und Versorgung", 0, 20,
+         [("Ressource / Person", -10899396, "plot sum [ressourcen] of patches / count turtles"),
+          ("Vorrat / Person", -8630108, "plot mean [vorrat] of turtles")])
+    plot(250, 945, 375, "Urteile aller Personen zum Erlebnisort", 0, 100,
          [("negativ", -2674135, "plot ifelse-value (ereignis-ort < 0) [0] [count turtles with [item ereignis-ort wissen <= -0.1]]"),
           ("nahe null", -7500403, "plot ifelse-value (ereignis-ort < 0) [count turtles] [count turtles with [abs (item ereignis-ort wissen) < 0.1]]"),
           ("positiv", -13345367, "plot ifelse-value (ereignis-ort < 0) [0] [count turtles with [item ereignis-ort wissen >= 0.1]]")])
