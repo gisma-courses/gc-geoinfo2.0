@@ -8754,7 +8754,7 @@ end
     <monitor x="430" y="698" width="168" height="56" display="Geteilt am Erlebnisort" fontSize="12" precision="2"><![CDATA[geteilter-ruf]]></monitor>
     <monitor x="610" y="698" width="168" height="56" display="Nutzung am Erlebnisort" fontSize="12" precision="2"><![CDATA[aktuelle-nutzung]]></monitor>
     <monitor x="790" y="698" width="225" height="56" display="Bilanz / Grenzen stimmen?" fontSize="12" precision="0"><![CDATA[bilanz-ok?]]></monitor>
-    <monitor x="790" y="648" width="225" height="56" display="Erlebnis-Status" fontSize="12" precision="0"><![CDATA[ifelse-value (ereignis-ort < 0) ["Noch kein Erlebnis"] [word "Ort " ereignis-ort " / Schritt " ereignis-tick]]]></monitor>
+    <monitor x="790" y="648" width="225" height="56" display="Erlebnis-Status" fontSize="12" precision="0"><![CDATA[ifelse-value (ereignis-ort < 0) ["Noch kein Erlebnis"] [(word "Ort " ereignis-ort " / Schritt " ereignis-tick)]]]></monitor>
     <plot x="640" y="768" width="375" height="210" display="Bewertung des letzten Erlebnisorts" xAxis="Schritte" yAxis="Wert" xMin="0" xMax="100" yMin="-1" yMax="1" autoPlotX="true" autoPlotY="true" legend="true">
       <setup />
       <update />

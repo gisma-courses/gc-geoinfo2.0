@@ -83,7 +83,7 @@ def build():
     monitor(430, 650, 168, "Geteilt am Erlebnisort", "geteilter-ruf")
     monitor(610, 650, 168, "Nutzung am Erlebnisort", "aktuelle-nutzung")
     monitor(790, 650, 225, "Bilanz / Grenzen stimmen?", "bilanz-ok?", 0)
-    monitor(790, 600, 225, "Erlebnis-Status", 'ifelse-value (ereignis-ort < 0) ["Noch kein Erlebnis"] [word "Ort " ereignis-ort " / Schritt " ereignis-tick]', 0)
+    monitor(790, 600, 225, "Erlebnis-Status", 'ifelse-value (ereignis-ort < 0) ["Noch kein Erlebnis"] [(word "Ort " ereignis-ort " / Schritt " ereignis-tick)]', 0)
 
     def plot(x, y, width, title, ymin, ymax, pens):
         p = widget("plot", x, y, width, 210, display=title, xAxis="Schritte", yAxis="Wert", xMin=0, xMax=100,

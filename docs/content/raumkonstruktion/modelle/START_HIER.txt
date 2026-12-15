@@ -1,0 +1,46 @@
+RAUMKONSTRUKTION: OFFLINE MIT NETLOGO
+
+Direkt im Browser oeffnen:
+  hill-climbing.html
+  segregation.html
+  raumwelt.html
+
+Die HTML-Dateien enthalten NetLogo Web, die Oberflaeche und den Modellcode.
+Es sind weder Installation noch Internetzugang oder externe Daten notwendig.
+
+Zum Bearbeiten in NetLogo 7 die entsprechende .nlogox-Datei oeffnen.
+Eine .nlogox-Datei enthaelt Code UND Oberflaeche mit Reglern und Schaltern.
+raumwelt.nls ist nur der Quellcode, kein eigenstaendig zu oeffnendes Modell.
+Beim Einfuegen allein in ein leeres Modell fehlen die Oberflaechenvariablen
+wie startwert, landschaft und personen. Stattdessen raumwelt.nlogox oeffnen.
+
+RAUMWELT: SCHNELLER VERGLEICH
+
+Vergleich A: Eine negative Erfahrung, nur eigenes Wissen.
+Vergleich B: Gleicher Anfang und gleiches Erlebnis, zusaetzlich Weitergabe.
+Vergleich C: Wie B, aber mit einer positiven Empfehlung.
+Die Tasten starten jeweils einen vollstaendigen Versuch neu und laufen
+bis Schritt 120. Die genaue Parametrisierung steht im Info-Tab.
+
+Die gelbe Person ist die ausgewaehlte Perspektive. Warnung / Empfehlung
+setzen sofort ein Erlebnis bei dieser Person. Andere Person wechselt die
+Perspektive. Die private Bewertung veraendert sich beim Erlebnis nur fuer
+diese eine Person. Andere koennen spaeter ueber Kontakte oder oeffentliche
+Spuren lernen. Der Regler Bewertungsumfeld bestimmt die raeumliche
+Generalisierung des Urteils; er definiert keine objektive Gefahrenzone.
+
+Rot / Blau: negative / positive Urteile zum letzten Erlebnisort.
+Weiss: Betrag des Urteils kleiner als 0,10. Gelb: ausgewaehlte Person.
+Rote / blaue Linien: tatsaechliche Weitergabe im letzten Schritt.
+Die Kartenansicht wechselt zwischen Ressourcen, Nutzung, persoenlicher
+und geteilter Bewertung. Nutzungsfarben sind logarithmisch skaliert.
+
+Ressourcen und Versorgung werden ab dem ersten Schritt geplottet.
+Die anderen Diagramme beziehen sich auf das letzte Erlebnis. Solange
+noch keines gesetzt wurde, bleiben diese Kurven bei null.
+
+Vollstaendige Beschreibung und Literatur: Model Info / Info.
+Die Raumwelt-Beschreibung liegt zusaetzlich in raumwelt-info.md.
+Schelling und Hill Climbing enthalten die Originalbeschreibung sowie
+ergaenzte deutsche Lesehilfen. Eigene Regeln und ihre Grenzen sind
+ausdruecklich von den literarischen Vorbildern unterschieden.
