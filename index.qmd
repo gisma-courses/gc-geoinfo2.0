@@ -30,7 +30,7 @@ Ausgehend von einer zunächst einfachen Frage entwickeln wir ein Modell, verglei
 |:--|:--|:--|
 | **1 · Gipfel / Seven Summits** | Was zählt als eigenständiger Gipfel? | Digitale Geländemodelle, Auflösung und Maßstab; lokale Maxima, Scharten und Prominenz; Vergleich unterschiedlicher Gipfeldefinitionen. |
 | **2 · Grünzugang / 15-Minuten-Stadt** | Bedeutet räumliche Nähe auch Zugang? | [REF und WHO05](content/gruenzugang/index.qmd) gemeinsam in QGIS vergleichen. Die BBSR-Rechnung und die Lektüre zu Fußwegen sind freiwillig. |
-| **3 · Raumkonstruktion** | Wie entstehen aus individueller Wahrnehmung, Handeln und Interaktion kollektive räumliche Muster? | [Die Entstehung subjektiver Räume](content/raumkonstruktion/index.qmd) am Beispiel alltäglicher Mobilität und Unsicherheit erschließen, rekonstruieren und modellieren. |
+| **3 · Raumkonstruktion** | Wie entsteht aus lokalen Regeln und sozialem Lernen eine gemeinsame räumliche Ordnung? | [Hill Climbing, Schelling und eine lernende Raumwelt](content/raumkonstruktion/vorlesungseinstieg.qmd) im Browser untersuchen. Regeln für Ressourcen, Erfahrung, Weitergabe und geteilte Bewertungen einzeln zuschalten. |
 
 ## Ablauf und Arbeitsweise
 

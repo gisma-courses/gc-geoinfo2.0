@@ -42,4 +42,4 @@ Wenn ihr etwa die Erreichbarkeit von Schulen oder Haltestellen untersuchen wollt
 3. **Eine Variante begründen.** Haltet fest, welche Annahme ihr ändert, und formuliert vor der Rechnung eine Erwartung.
 4. **Das Ergebnis für eine Einheit und für das Gebiet erklären.** Zeigt am Einzelfall, wodurch sich die Entscheidung ändert, und beschreibt, was daraus für Karte und Quote folgt.
 
-Für den nächsten Themenblock ist besonders die Distanzregel wichtig. Beim Wechsel von Luftlinie zu Fußwegen werden Netz, Zugänge und Barrieren zu Bestandteilen des Modells. Damit könnt ihr eine andere Form von Erreichbarkeit untersuchen und den Einfluss dieser Entscheidung sichtbar machen.
+Im nächsten Themenblock wechseln wir zu den Entstehungsregeln räumlicher Muster. In den [eingebetteten NetLogo-Modellen](../raumkonstruktion/vorlesungseinstieg.qmd) untersuchen wir, wie lokale Suche, individuelle Entscheidungen und soziales Lernen eine räumliche Ordnung hervorbringen. Den kontrollierten Variantenvergleich nehmen wir mit: Eine Regel verändern, die Ausgangslage festhalten und die Folgen erklären.

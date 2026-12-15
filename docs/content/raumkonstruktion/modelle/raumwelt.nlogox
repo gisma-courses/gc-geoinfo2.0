@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="utf-8"?>
+<model version="NetLogo 7.0.0" snapToGrid="true">
+  <code><![CDATA[;; Raumwelt: generisches Lehrmodell nach Ideen von Sugarscape.
+;; Eigene Erweiterung, keine Replikation von Epstein & Axtell.
+;; Beschreibung und Quellen: raumwelt-info.md / NetLogo-Tab Info.
+globals [
+  fokus ereignis-ort ereignis-person ereignis-wert ereignis-tick
+  impulse kontakte eigene-besuche protokoll ressourcen-entnommen plan-personen
+]
+patches-own [ ort kapazitaet ressourcen ruf nutzung besuche ]
+turtles-own [ wissen sicht bedarf vorrat botschaft-ort botschaft-wert ]
+
+to startup
+  setup
+end
+
+to setup
+  clear-all
+  random-seed startwert
+  set plan-personen personen
+  set ereignis-ort -1
+  set ereignis-person -1
+  set ereignis-wert 0
+  set ereignis-tick -1
+  set protokoll []
+  ask patches [
+    set ort (pxcor - min-pxcor) + world-width * (pycor - min-pycor)
+    let berg-a exp (0 - ((pxcor + 8) ^ 2 + (pycor - 6) ^ 2) / 42)
+    let berg-b exp (0 - ((pxcor - 8) ^ 2 + (pycor + 6) ^ 2) / 42)
+    set kapazitaet ifelse-value (landschaft = "Gleich verteilt") [2] [0.4 + 3.6 * max (list berg-a berg-b)]
+    set ressourcen kapazitaet
+    set ruf 0
+    set nutzung 0
+    set besuche 0
+  ]
+  ask n-of personen patches [
+    sprout 1 [
+      set shape "person"
+      set color white
+      set size 0.75
+      set wissen n-values (world-width * world-height) [0]
+      set sicht 1 + random maximale-sicht
+      set bedarf 0.15 + random-float 0.15
+      set vorrat 5 + random-float 5
+      set botschaft-ort -1
+      set botschaft-wert 0
+    ]
+  ]
+  set fokus 0
+  reset-ticks
+  notieren "Setup"
+  zeichnen
+end
+
+to go
+  if not any? turtles [stop]
+  ;; Patchprozesse zuerst, dann Agenten in zufaelliger Reihenfolge.
+  ask patches [
+    ifelse knappheit? [
+      set ressourcen min (list kapazitaet (ressourcen + nachwuchs))
+    ] [ set ressourcen kapazitaet ]
+    set nutzung nutzung * 0.97
+    if gemeinsame-spuren? [set ruf ruf * (1 - vergessen)]
+  ]
+  ask turtles [
+    ;; Vergessen wirkt nur auf privates Wissen; null bleibt null.
+    set wissen map [w -> w * (1 - vergessen)] wissen
+    set botschaft-wert botschaft-wert * (1 - vergessen)
+    bewegen
+    let aktuell [ort] of patch-here
+    ;; Ein ereignisloser Besuch relativiert eine bekannte Bewertung.
+    if eigene-erfahrung? and abs (item aktuell wissen) > 0.001 [
+      merken aktuell 0 0.04
+      set eigene-besuche eigene-besuche + 1
+    ]
+    if lernen-von-anderen? [ austauschen ]
+    if gemeinsame-spuren? [
+      let beobachtet [ruf] of patch-here
+      if abs beobachtet > 0.001 [ merken aktuell beobachtet 0.08 ]
+      let urteil item aktuell wissen
+      ask patch-here [set ruf begrenzen (0.90 * ruf + 0.10 * urteil)]
+    ]
+    let ernte min (list 0.6 [ressourcen] of patch-here)
+    if knappheit? [ask patch-here [set ressourcen ressourcen - ernte]]
+    set vorrat max (list 0 (vorrat + ernte - bedarf))
+    set ressourcen-entnommen ressourcen-entnommen + ernte
+    ask patch-here [
+      set nutzung nutzung + 1
+      set besuche besuche + 1
+    ]
+  ]
+  tick
+  zeichnen
+end
+
+to bewegen
+  ;; Wie in Sugarscape: horizontale/vertikale Sicht, keine Diagonalen.
+  let offsets []
+  foreach (range 1 (sicht + 1)) [d ->
+    set offsets sentence offsets (list (list d 0) (list (0 - d) 0) (list 0 d) (list 0 (0 - d)))
+  ]
+  let frei (patches at-points offsets) with [not any? turtles-here]
+  let kandidaten (patch-set patch-here frei)
+  ifelse random-float 100 < erkundung [
+    move-to one-of kandidaten
+  ] [
+    let agent self
+    let beste kandidaten with-max [ [nutzen myself] of agent ]
+    ;; Bei gleichem Nutzen kuerzester Sprung; weitere Gleichstaende zufaellig.
+    move-to min-one-of beste [distance agent]
+  ]
+end
+
+to-report nutzen [ziel]
+  let grund [ressourcen] of ziel / 4
+  let privat item ([ort] of ziel) wissen
+  let oeffentlich ifelse-value gemeinsame-spuren? [[ruf] of ziel] [0]
+  let spur ifelse-value nutzungsfeedback? [praesenz * ln (1 + [nutzung] of ziel)] [0]
+  report grund + bewertungsgewicht * (privat + oeffentlich) + spur
+end
+
+to merken [stelle wert rate]
+  let alt item stelle wissen
+  set wissen replace-item stelle wissen (begrenzen ((1 - rate) * alt + rate * wert))
+end
+
+to austauschen
+  let partner one-of other turtles in-radius 3
+  if partner = nobody [stop]
+  let stelle [botschaft-ort] of partner
+  let wert [botschaft-wert] of partner
+  if stelle >= 0 and abs wert > 0.01 [
+    merken stelle wert lernrate
+    ;; Empfangene Nachrichten koennen bei spaeteren Kontakten weiterwandern.
+    set botschaft-ort stelle
+    set botschaft-wert item stelle wissen
+    set kontakte kontakte + 1
+  ]
+end
+
+to erlebnis
+  if not eigene-erfahrung? [
+    user-message "Schaltet zuerst Eigene Erfahrung ein. Ein Erlebnis veraendert die Bewertung genau einer Person."
+    stop
+  ]
+  let person turtle fokus
+  if person = nobody [stop]
+  set ereignis-person fokus
+  set ereignis-ort [ort] of [patch-here] of person
+  set ereignis-wert impuls
+  set ereignis-tick ticks
+  ask person [
+    ;; Nur die eigene Bewertung des aktuellen Ortes aendert sich sofort.
+    merken ereignis-ort impuls 1
+    set botschaft-ort ereignis-ort
+    set botschaft-wert impuls
+  ]
+  set impulse impulse + 1
+  notieren (word "Erlebnis Person " fokus " Ort " ereignis-ort " Wert " impuls)
+  zeichnen
+end
+
+to andere-person
+  if any? turtles [set fokus [who] of one-of turtles]
+  zeichnen
+end
+
+to warnung
+  set impuls -1
+  notieren "Szenario Warnung: naechstes Erlebnis -1"
+end
+
+to empfehlung
+  set impuls 1
+  notieren "Szenario Empfehlung: naechstes Erlebnis +1"
+end
+
+to stufe [nummer]
+  set knappheit? nummer >= 2
+  set eigene-erfahrung? nummer >= 3
+  set lernen-von-anderen? nummer >= 4
+  set gemeinsame-spuren? nummer >= 5
+  set nutzungsfeedback? nummer >= 6
+  notieren (word "Stufe " nummer " (Welt und Erinnerungen bleiben erhalten)")
+  zeichnen
+end
+
+to notieren [text]
+  set protokoll lput (list ticks text knappheit? eigene-erfahrung? lernen-von-anderen? gemeinsame-spuren? nutzungsfeedback?) protokoll
+end
+
+to-report begrenzen [wert]
+  report max (list -1 min (list 1 wert))
+end
+
+to-report ereignis-patch
+  if ereignis-ort < 0 [report nobody]
+  report patch (min-pxcor + ereignis-ort mod world-width) (min-pycor + floor (ereignis-ort / world-width))
+end
+
+to-report informierte
+  if ereignis-ort < 0 [report 0]
+  report count turtles with [abs (item ereignis-ort wissen) >= 0.1]
+end
+
+to-report private-bewertung
+  if ereignis-ort < 0 [report 0]
+  report mean [item ereignis-ort wissen] of turtles
+end
+
+to-report geteilter-ruf
+  if ereignis-ort < 0 [report 0]
+  report [ruf] of ereignis-patch
+end
+
+to-report aktuelle-nutzung
+  if ereignis-ort < 0 [report 0]
+  report [nutzung] of ereignis-patch
+end
+
+to zeichnen
+  let person turtle fokus
+  ask patches [
+    if ansicht = "Ressourcen" [set pcolor scale-color green ressourcen 0 4.5]
+    if ansicht = "Nutzung" [set pcolor scale-color violet nutzung 0 15]
+    if ansicht = "Geteilte Bewertung" [set pcolor bewertungsfarbe ruf]
+    if ansicht = "Persoenliche Bewertung" [
+      set pcolor ifelse-value (person = nobody) [gray + 3] [bewertungsfarbe (item ort [wissen] of person)]
+    ]
+    set plabel ""
+  ]
+  if ereignis-ort >= 0 [ask ereignis-patch [set plabel "!" set plabel-color white]]
+  ask turtles [
+    set color ifelse-value (who = fokus) [yellow] [white]
+    set size ifelse-value (who = fokus) [1.35] [0.65]
+  ]
+end
+
+to-report bewertungsfarbe [wert]
+  if abs wert < 0.02 [report gray + 3]
+  if wert < 0 [report scale-color red (abs wert) 0 1.2]
+  report scale-color blue wert 0 1.2
+end
+
+to-report bilanz-ok?
+  report count turtles = plan-personen and
+    all? patches [count turtles-here <= 1 and ressourcen >= -0.000001 and ressourcen <= kapazitaet + 0.000001 and abs ruf <= 1.000001] and
+    all? turtles [vorrat >= 0 and length wissen = world-width * world-height and min wissen >= -1.000001 and max wissen <= 1.000001]
+end
+]]></code>
+  <widgets>
+    <view x="250" y="105" width="527" height="527" patchSize="17" minPxcor="-15" maxPxcor="15" minPycor="-15" maxPycor="15" wrappingAllowedX="false" wrappingAllowedY="false" frameRate="12" fontSize="12" showTickCounter="true" tickCounterLabel="Schritte" updateMode="1" />
+    <button x="10" y="10" width="120" height="36" display="Neu starten" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[setup]]></button>
+    <button x="140" y="10" width="145" height="36" display="Start / Stopp" kind="Observer" forever="true" disableUntilTicks="false"><![CDATA[go]]></button>
+    <button x="295" y="10" width="115" height="36" display="Ein Schritt" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[go]]></button>
+    <button x="420" y="10" width="130" height="36" display="40 Schritte" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[repeat 40 [go]]]></button>
+    <button x="560" y="10" width="150" height="36" display="Erlebnis setzen" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[erlebnis]]></button>
+    <button x="720" y="10" width="160" height="36" display="Andere Person" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[andere-person]]></button>
+    <button x="10" y="57" width="141" height="36" display="1 Suche" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[stufe 1]]></button>
+    <button x="157" y="57" width="141" height="36" display="2 Ressourcen" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[stufe 2]]></button>
+    <button x="304" y="57" width="141" height="36" display="3 Erfahrung" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[stufe 3]]></button>
+    <button x="451" y="57" width="141" height="36" display="4 Weitergabe" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[stufe 4]]></button>
+    <button x="598" y="57" width="141" height="36" display="5 Gemeinsame Spuren" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[stufe 5]]></button>
+    <button x="745" y="57" width="141" height="36" display="6 Nutzungsfeedback" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[stufe 6]]></button>
+    <switch x="10" y="112" width="225" height="37" variable="knappheit?" display="Ressourcenverbrauch" on="false" />
+    <switch x="10" y="157" width="225" height="37" variable="eigene-erfahrung?" display="Eigene Erfahrung" on="false" />
+    <switch x="10" y="202" width="225" height="37" variable="lernen-von-anderen?" display="Lernen von anderen" on="false" />
+    <switch x="10" y="247" width="225" height="37" variable="gemeinsame-spuren?" display="Geteilte Ortsbewertung" on="false" />
+    <switch x="10" y="292" width="225" height="37" variable="nutzungsfeedback?" display="Nutzung wirkt zurueck" on="false" />
+    <slider x="10" y="345" width="225" height="48" variable="personen" display="Personen (ab Neustart)" min="20" max="200" default="100" step="10" direction="Horizontal" />
+    <slider x="10" y="401" width="225" height="48" variable="maximale-sicht" display="Max. Sicht (ab Neustart)" min="1" max="6" default="4" step="1" direction="Horizontal" />
+    <slider x="10" y="457" width="225" height="48" variable="startwert" display="Startwert (ab Neustart)" min="1" max="999" default="42" step="1" direction="Horizontal" />
+    <slider x="10" y="513" width="225" height="48" variable="erkundung" display="Erkundung (%)" min="0" max="30" default="5" step="1" direction="Horizontal" />
+    <slider x="10" y="569" width="225" height="48" variable="nachwuchs" display="Ressourcen-Nachwuchs" min="0" max="0.6" default="0.12" step="0.02" direction="Horizontal" />
+    <slider x="10" y="655" width="225" height="48" variable="impuls" display="Erlebnis (- / +)" min="-1" max="1" default="-1" step="0.1" direction="Horizontal" />
+    <slider x="10" y="711" width="225" height="48" variable="bewertungsgewicht" display="Gewicht der Bewertung" min="0" max="4" default="2" step="0.1" direction="Horizontal" />
+    <slider x="10" y="767" width="225" height="48" variable="lernrate" display="Lernrate von anderen" min="0" max="1" default="0.35" step="0.05" direction="Horizontal" />
+    <slider x="10" y="823" width="225" height="48" variable="vergessen" display="Vergessen je Schritt" min="0" max="0.05" default="0.003" step="0.001" direction="Horizontal" />
+    <slider x="10" y="879" width="225" height="48" variable="praesenz" display="Praesenzwirkung (- / +)" min="-0.5" max="0.5" default="0.15" step="0.05" direction="Horizontal" />
+    <button x="10" y="626" width="108" height="36" display="Warnung" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[warnung]]></button>
+    <button x="126" y="626" width="109" height="36" display="Empfehlung" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[empfehlung]]></button>
+    <chooser x="790" y="110" width="225" height="50" variable="ansicht" display="Ansicht" current="0">
+      <choice type="string" value="Ressourcen" />
+      <choice type="string" value="Nutzung" />
+      <choice type="string" value="Persoenliche Bewertung" />
+      <choice type="string" value="Geteilte Bewertung" />
+    </chooser>
+    <button x="790" y="170" width="225" height="36" display="Ansicht anwenden" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[zeichnen]]></button>
+    <chooser x="790" y="215" width="225" height="50" variable="landschaft" display="Landschaft (ab Neustart)" current="0">
+      <choice type="string" value="Zwei Zentren" />
+      <choice type="string" value="Gleich verteilt" />
+    </chooser>
+    <monitor x="790" y="279" width="225" height="56" display="Ausgewaehlte Person" fontSize="12" precision="0"><![CDATA[fokus]]></monitor>
+    <monitor x="790" y="343" width="225" height="56" display="Informierte am Erlebnisort" fontSize="12" precision="0"><![CDATA[informierte]]></monitor>
+    <monitor x="790" y="407" width="225" height="56" display="Gesetzte Erlebnisse" fontSize="12" precision="0"><![CDATA[impulse]]></monitor>
+    <monitor x="790" y="471" width="225" height="56" display="Nachrichten uebernommen" fontSize="12" precision="0"><![CDATA[kontakte]]></monitor>
+    <monitor x="790" y="535" width="225" height="56" display="Mittlerer Vorrat" fontSize="12" precision="2"><![CDATA[mean [vorrat] of turtles]]></monitor>
+    <monitor x="250" y="650" width="168" height="56" display="Privat am Erlebnisort" fontSize="12" precision="2"><![CDATA[private-bewertung]]></monitor>
+    <monitor x="430" y="650" width="168" height="56" display="Geteilt am Erlebnisort" fontSize="12" precision="2"><![CDATA[geteilter-ruf]]></monitor>
+    <monitor x="610" y="650" width="168" height="56" display="Nutzung am Erlebnisort" fontSize="12" precision="2"><![CDATA[aktuelle-nutzung]]></monitor>
+    <monitor x="790" y="650" width="225" height="56" display="Bilanz / Grenzen stimmen?" fontSize="12" precision="0"><![CDATA[bilanz-ok?]]></monitor>
+    <plot x="250" y="720" width="375" height="210" display="Bewertung des letzten Erlebnisorts" xAxis="Schritte" yAxis="Wert" xMin="0" xMax="100" yMin="-1" yMax="1" autoPlotX="true" autoPlotY="true" legend="true">
+      <setup />
+      <update />
+      <pen display="privat" interval="1.0" mode="0" color="-13345367" legend="true">
+        <setup />
+        <update><![CDATA[plot private-bewertung]]></update>
+      </pen>
+      <pen display="geteilt" interval="1.0" mode="0" color="-2674135" legend="true">
+        <setup />
+        <update><![CDATA[plot geteilter-ruf]]></update>
+      </pen>
+    </plot>
+    <plot x="640" y="720" width="375" height="210" display="Verbreitung und Nutzung" xAxis="Schritte" yAxis="Wert" xMin="0" xMax="100" yMin="0" yMax="100" autoPlotX="true" autoPlotY="true" legend="true">
+      <setup />
+      <update />
+      <pen display="Informierte" interval="1.0" mode="0" color="-10899396" legend="true">
+        <setup />
+        <update><![CDATA[plot informierte]]></update>
+      </pen>
+      <pen display="Nutzung" interval="1.0" mode="0" color="-8630108" legend="true">
+        <setup />
+        <update><![CDATA[plot aktuelle-nutzung]]></update>
+      </pen>
+    </plot>
+  </widgets>
+  <info><![CDATA[## WAS UNTERSUCHEN WIR?
+
+Wie entstehen aus lokaler Suche, begrenztem Wissen, sozialem Lernen und gemeinsam hinterlassenen Bewertungen raeumliche Muster? Die Raumwelt ist ein eigenes, von Sugarscape inspiriertes Lehrmodell. Sie wird direkt in NetLogo Web ausgefuehrt. Alle Orte beginnen mit neutralen Bewertungen. Ein positives oder negatives Erlebnis betrifft zuerst genau eine Person an deren aktuellem Ort. Eine uebergeordnete Instanz legt weder einen Hotspot noch einen Angstraum fest.
+
+Ressourcenlandschaft, Entscheidungsregel und Kontaktmoeglichkeiten sind vom Modell gesetzte Bedingungen. Die resultierende Verteilung von Personen, Wissen und Nutzung ist das zu untersuchende Ergebnis. Ein gemiedener Ort allein ist kein Nachweis fuer Angst.
+
+## BEDIENUNG UND LERNWEG
+
+1. Waehlt **1 Suche**, dann **Neu starten** und **Start / Stopp**. Betrachtet das Muster ohne Bewertungen.
+2. Schaltet **2 Ressourcen** hinzu: Ressourcen werden bei Nutzung verbraucht und wachsen begrenzt nach.
+3. Waehlt **3 Erfahrung**, pausiert und drueckt **Erlebnis setzen**. Das Vorzeichen bestimmt der Regler **Erlebnis (- / +)**. **Warnung** und **Empfehlung** setzen nur dieses Vorzeichen. Betrachtet die persoenliche Bewertung der gelb markierten Person.
+4. Mit **4 Weitergabe** lernen Personen in lokalen Kontakten voneinander. Beobachtet, ob auch Personen ohne eigenes Erlebnis denselben Ort bewerten.
+5. **5 Gemeinsame Spuren** aktiviert oeffentliche Ortsbewertungen. Besuchende hinterlassen ihre Bewertung; spaetere Besuchende nehmen sie wahr.
+6. **6 Nutzungsfeedback** nimmt bisherige Nutzung in die Ortswahl auf. Positive **Praesenzwirkung** zieht weitere Besuche an, negative wirkt als Ueberfuellung bzw. Ausweichen. Die Skala ist eine Modellsetzung.
+
+Die sechs Schaltflaechen waehlen aufeinander aufbauende Regeln; alle fuenf Schalter sind auch einzeln bedienbar. Eine Stufenwahl setzt die laufende Welt und Erinnerungen **nicht** zurueck. **Neu starten** erzeugt mit dem gewaehlten Startwert dieselbe Ausgangswelt und loescht Erinnerungen, Erlebnisse, Kurven und Nutzung. Fuer einen kontrollierten Vergleich setzt ihr vor jedem Lauf die gewuenschten Regeln und startet neu. Beendet den vorherigen Lauf mit Start / Stopp.
+
+Die Anfangsparameter **Personen**, **Max. Sicht**, **Landschaft** und **Startwert** werden mit Neu starten wirksam. Die uebrigen Parameter und Schalter koennen waehrend eines Laufs geaendert werden. Ueber **Ansicht anwenden** aktualisiert ihr die Kartendarstellung auch bei pausiertem Modell. **Andere Person** waehlt zufaellig eine andere Beobachtungsperspektive; das veraendert keine Erinnerung und keine Ortsbewertung.
+
+## MODELLBESCHREIBUNG NACH ODD
+
+### 1. Zweck und Muster
+
+Zweck ist der Vergleich generativer Mechanismen. Beobachtet werden Nutzungskonzentrationen, Verbreitung einer Ortsbewertung, Unterschiede zwischen privater und geteilter Bewertung sowie deren zeitlicher Wandel. Die Anwendung als Angstraum oder positiver Hotspot entsteht durch die Interpretation des Vorzeichens. Es gibt keine kalibrierte Messung von Sicherheit, Attraktivitaet oder Angst. Ein Tick hat keine vorgegebene Entsprechung in Minuten.
+
+### 2. Entitaeten, Zustaende und Skalen
+
+Die Welt besteht aus 31 x 31 Zellen mit offenen Raendern. Eine Zelle kann hoechstens eine Person enthalten. Jede Zelle besitzt eine Kapazitaet, einen aktuellen Ressourcenvorrat, eine geteilte Bewertung zwischen -1 und +1, eine abklingende Nutzungsintensitaet und eine kumulierte Besuchsanzahl.
+
+Personen besitzen fuer jede Zelle eine private Bewertung zwischen -1 und +1, eine individuelle Sichtweite, einen Bedarf, einen Ressourcenvorrat und eine zuletzt erhaltene bzw. selbst erzeugte Nachricht ueber einen Ort. Die Sichtweite wird gleichverteilt zwischen 1 und dem eingestellten Maximum gezogen; der Bedarf gleichverteilt zwischen 0,15 und 0,30. Der Anfangsvorrat liegt gleichverteilt zwischen 5 und 10. Das Personenmaximum bleibt weit unter der Zahl verfuegbarer Zellen.
+
+Die Ansicht **Persoenliche Bewertung** zeigt das Wissen der gelb markierten Person. **Geteilte Bewertung** zeigt die oeffentliche Spur. Rot bedeutet negative, Blau positive und Grau nahezu neutrale Bewertung. **Ressourcen** zeigt aktuelle Ressourcen in Gruen, **Nutzung** abklingende Besuche in Violett. Das Ausrufezeichen markiert den Ort des letzten gesetzten Erlebnisses. Unterschiedliche Ansichten sind unterschiedliche Variablen derselben Welt.
+
+### 3. Prozessuebersicht und Reihenfolge
+
+Je Tick wachsen zunaechst Ressourcen nach; Nutzungsspuren klingen um 3 Prozent ab. Bei aktivierten gemeinsamen Spuren klingt auch die oeffentliche Bewertung mit dem eingestellten Vergessensanteil ab. Danach handeln alle Personen einmal in zufaelliger Reihenfolge:
+
+1. Private Bewertungen und der Wert ihrer letzten Nachricht klingen mit dem Vergessensanteil ab.
+2. Die Person waehlt einen freien Ort innerhalb ihrer horizontalen und vertikalen Sichtweite oder bleibt stehen. Bei Gleichstand wird der kuerzeste Sprung gewaehlt, bei erneutem Gleichstand zufaellig. Mit der eingestellten Erkundungswahrscheinlichkeit wird ein zufaelliger Kandidat gewaehlt.
+3. Bei eigener Erfahrung schwaecht ein ereignisloser Besuch die private Bewertung des besuchten Orts um 4 Prozent ab.
+4. Bei sozialem Lernen wird eine zufaellig ausgewaehlte andere Person innerhalb von drei Zellen befragt. Existiert eine Nachricht mit Betrag ueber 0,01, wird die Bewertung dieses Orts mit der Lernrate aktualisiert. Auch empfangene Nachrichten koennen weitergegeben werden. Es gibt keine Fernuebertragung und keine globale Wissensliste.
+5. Bei gemeinsamen Spuren lernt die Person mit Rate 0,08 aus der Bewertung ihrer aktuellen Zelle. Danach passt sie deren oeffentliche Bewertung mit Rate 0,10 an ihre eigene Bewertung an.
+6. Die Person erntet bis zu 0,6 Ressourceneinheiten, bezahlt ihren individuellen Bedarf und hinterlaesst einen Besuch.
+
+Der Vorrat einer Person faellt hoechstens auf null. Es gibt in dieser Lehrfassung weder Tod, Geburt, Vererbung noch Handel. Damit bleibt die Personengruppe fuer den Regelvergleich konstant. Die Reihenfolge ist asynchron: Spaeter handelnde Personen treffen auf bereits veraenderte freie Plaetze, Ressourcen und Nachrichten.
+
+### 4. Entwurfskonzepte
+
+**Emergenz:** Raeumliche Konzentrationen und verbreitete Bewertungen werden nicht als Zielmuster vorgegeben. **Anpassung:** Private Bewertungen aendern sich durch eigene Erlebnisse, ereignislose Besuche und Nachrichten. **Interaktion:** Personen konkurrieren um freie Plaetze und gegebenenfalls Ressourcen, geben Nachrichten weiter und beeinflussen gemeinsame Spuren. **Begrenzte Information:** Ressourcen werden nur in der eigenen kreuzfoermigen Sicht betrachtet; soziale Kontakte sind lokal. **Zufall:** Anfangspositionen, Sichtweite, Bedarf, Handlungsreihenfolge, Kontakte und Erkundung werden zufaellig bestimmt. **Beobachtung:** Karten und Zeitreihen zeigen getrennte Modellvariablen.
+
+Die soziale Lernregel ist eine vereinfachte **Weitergabe und Angleichung von Ortsbewertungen**. Sie modelliert weder die ganze Theorie Banduras noch eine Replikation von Axelrods Kulturmodell. Unterschiedliche Erfolgsstrategien oder wechselnde Persoenlichkeitstypen werden hier nicht imitiert. Die Verhaltensaenderung folgt aus veraendertem Wissen in derselben Entscheidungsheuristik.
+
+### 5. Initialisierung
+
+Der Startwert initialisiert den Zufallsgenerator. Bei **Zwei Zentren** bilden zwei analytisch erzeugte Ressourcenberge mit Zentren (-8, 6) und (8, -6), Grundwert 0,4 und Maximum 4 die materielle Umwelt. Bei **Gleich verteilt** hat jede Zelle Kapazitaet 2. Die Anfangsverteilung der Ressourcen ist vorgegeben; die anschliessende Personenverteilung wird nicht zugeteilt. Personen werden zufaellig auf unterschiedliche Zellen gesetzt. Alle privaten und oeffentlichen Bewertungen sowie Nutzungsspuren sind null. Es werden keine externen Dateien oder empirischen Daten eingelesen.
+
+### 6. Eingaben
+
+Eingaben sind die sichtbaren Parameter, die fuenf Regelschalter und ausdruecklich gesetzte Erlebnisse. **Erlebnis setzen** veraendert die private Bewertung genau einer Person am aktuellen Ort mit Rate 1 auf den eingestellten Wert. Es veraendert weder Ressourcen noch oeffentlichen Ruf und erklaert den Ort nicht dauerhaft zur Gefahr. Mehrere Erlebnisse koennen gesetzt werden; die Person behaelt fuer die Weitergabe nur ihre neueste Nachricht. Die Kartenmarkierung und ereignisbezogenen Monitore beziehen sich auf das **letzte** Erlebnis.
+
+### 7. Teilmodelle und Gleichungen
+
+**Ortswahl:** Nutzen = aktuelle Ressourcen / 4 + Bewertungsgewicht x (private Bewertung + aktive oeffentliche Bewertung) + aktives Nutzungsfeedback. Nutzungsfeedback = Praesenzwirkung x ln(1 + Nutzungsintensitaet). Ohne aktiven Schalter ist der entsprechende Term null. Die Gewichtung ist eine transparente Setzung des Lehrmodells.
+
+**Bewertungslernen:** neuer Wert = (1 - Lernrate) x alter Wert + Lernrate x Nachricht. Alle Bewertungen werden auf [-1, +1] begrenzt. Werte werden beim Vergessen mit (1 - Vergessensanteil) multipliziert. Ein ereignisloser Besuch ist die eigene Beobachtung 0 mit Rate 0,04. Er bedeutet im Modell eine allmaehliche Relativierung, keinen empirischen Nachweis von Sicherheit.
+
+**Ressourcen:** Mit Knappheit wachsen je Tick hoechstens die eingestellten Einheiten bis zur Zellkapazitaet nach. Die Ernte reduziert die Ressource. Ohne Knappheit wird die Zelle je Tick voll aufgefuellt und die Ernte nicht abgezogen. Die Ernte erhoeht den privaten Vorrat, der Bedarf senkt ihn. Null wird als untere Grenze gesetzt.
+
+**Messgroessen:** Informierte = Personen mit Betrag ihrer privaten Bewertung am letzten Erlebnisort >= 0,10. Private Bewertung = Mittelwert aller privaten Bewertungen dieses Orts; geteilte Bewertung = dessen oeffentlicher Ruf. Nutzung = um 3 Prozent je Tick abklingende Besuche dieses Orts. Ein Wert 0 in der Rufansicht kann fehlende Spuren, Vergessen oder ausgeglichene Bewertungen bedeuten. Die Zahl der Informierten sagt nichts ueber Richtigkeit oder unabhaengige Bestaetigung aus.
+
+## MODELLVERSUCHE
+
+- **Ohne Weitergabe:** Gleicher Startwert, Regeln bis Erfahrung, 40 Schritte, ein Erlebnis, weitere 160 Schritte. Wer bewertet den Ort?
+- **Mit Weitergabe:** Gleicher Anfang, gleiches Vorzeichen und derselbe Erlebniszeitpunkt. Nur Weitergabe zusaetzlich aktivieren. Wie viele Personen bewerten den Ort ohne eigenes Erlebnis? Achtung: Rueckkopplungen koennen spaeter die Kontaktmoeglichkeiten veraendern.
+- **Gemeinsame Raumkonstruktion:** Geteilte Bewertung und Nutzungsfeedback einzeln hinzunehmen. Beide veraendern unterschiedliche Mechanismen. Wie unterscheiden sich die private Perspektive, der oeffentliche Ruf und die Nutzungsverteilung?
+- **Wandel:** Nach verbreiteter Warnung ein positives Erlebnis setzen oder Weitergabe abschalten. Vorhandenes Wissen bleibt zunaechst erhalten. Beobachtet, ob und wie schnell sich die Ordnung veraendert.
+- **Raum und Ausgangslage:** Zwei Zentren mit gleich verteilten Ressourcen vergleichen und mehrere Startwerte verwenden. Eine attraktive Ausgangslandschaft kann selbst schon Konzentration erzeugen.
+
+## LITERATUR UND ZUORDNUNG
+
+- **Epstein, J. M. & Axtell, R. (1996): Growing Artificial Societies.** Grundlage fuer lokale Ressourcensuche, heterogene Agenten und generative Sozialwissenschaft. Uebernommen werden Ideen der Suche und Ressourcennutzung; die Raumwelt ist keine Sugarscape-Replikation. https://www.brookings.edu/books/growing-artificial-societies/
+- **Li, J. & Wilensky, U. (2009): Sugarscape 1 Immediate Growback.** Vergleich der Sicht- und Suchregel. Die Unterschiede dieser Lehrfassung sind oben angegeben. https://ccl.northwestern.edu/netlogo/models/Sugarscape1ImmediateGrowback
+- **Schelling, T. C. (1971): Dynamic Models of Segregation. Journal of Mathematical Sociology 1(2), 143-186.** Mikroentscheidungen und unbeabsichtigte raeumliche Makromuster. https://doi.org/10.1080/0022250X.1971.9989794
+- **Bandura, A. (1977): Social Learning Theory.** Hintergrund fuer die Unterscheidung eigener Erfahrung und Lernen von anderen. Die Nachrichtenregel ist eine eigene formale Vereinfachung. https://search.worldcat.org/title/social-learning-theory/oclc/2635133
+- **Axelrod, R. (1997): The Dissemination of Culture: A Model with Local Convergence and Global Polarization. Journal of Conflict Resolution 41(2), 203-226.** Vergleich fuer lokale soziale Beeinflussung und kollektive Muster; keine Uebernahme seiner spezifischen Merkmals- und Aehnlichkeitsregel. https://doi.org/10.1177/0022002797041002001
+- **Werlen, B. (1993): Gibt es eine Geographie ohne Raum? Erdkunde 47(4), 241-255.** Geographische Einordnung von Handeln, Bedeutung und Raum. Die Quelle begruendet keine numerische Lernrate. https://doi.org/10.3112/erdkunde.1993.04.01
+- **Grimm, V. et al. (2020): The ODD Protocol for Describing Agent-Based and Other Simulation Models.** Struktur der reproduzierbaren Modellbeschreibung. https://doi.org/10.18564/jasss.4259
+
+## AUTORSCHAFT UND LIZENZ
+
+Raumwelt, GISMA Geoinformatik-Basiskurs, 2026. Eigene Implementierung und didaktische Erweiterung. Quellcode und eigene Modellbeschreibung: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Die NetLogo-Web-Laufzeit behaelt ihre eigenen Lizenzhinweise. Die getrennt eingebetteten Bibliotheksmodelle besitzen eigene Urheber- und Lizenzangaben.
+]]></info>
+  <turtleShapes>
+    <shape name="default" rotatable="false" editableColorIndex="0">
+      <circle x="30" y="30" diameter="240" color="-7500403" filled="true" marked="true" />
+    </shape>
+    <shape name="person" rotatable="false" editableColorIndex="0">
+      <circle x="30" y="30" diameter="240" color="-7500403" filled="true" marked="true" />
+    </shape>
+  </turtleShapes>
+  <linkShapes />
+  <previewCommands><![CDATA[setup repeat 40 [go]]]></previewCommands>
+</model>

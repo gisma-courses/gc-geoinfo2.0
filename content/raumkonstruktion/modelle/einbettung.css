@@ -1,0 +1,14 @@
+.modell-rahmen { margin: 1.5rem 0 0.8rem; border: 1px solid #d5dfdf; border-radius: 0.7rem; overflow: hidden; background: #fff; box-shadow: 0 0.25rem 1rem #193b3820; }
+.modell-kopf { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 1rem; background: #eff6f4; color: #183e38; font-size: 0.92rem; font-weight: 600; }
+.modell-kopf a { color: #235d53; white-space: nowrap; }
+.modell-hauptmodell { border-color: #709e91; }
+.modell-hauptmodell .modell-kopf { background: #184e43; color: white; }
+.modell-hauptmodell .modell-kopf a { color: #e4fff5; }
+.modell-frame { display: block; width: 100%; border: 0; background: white; }
+.lernweg { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 1.4rem 0; }
+.lernweg span:not([aria-hidden]) { border: 1px solid #c8dcd3; padding: 0.5rem 0.8rem; border-radius: 0.4rem; background: #f0f7f3; color: #224e40; }
+.modell-legende { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; font-size: 0.9rem; margin: 0.8rem 0; }
+.modell-legende span { display: inline-flex; gap: 0.4rem; align-items: center; }
+.farbe { width: 0.9rem; height: 0.9rem; display: inline-block; border: 1px solid #677; border-radius: 2px; }
+.farbe-negativ { background: #d73232; }.farbe-positiv { background: #4261d1; }.farbe-neutral { background: #ccc; }.farbe-person { background: #f4df36; border-radius: 50%; }
+@media (max-width: 600px) { .modell-kopf { align-items: flex-start; font-size: 0.82rem; padding: 0.7rem; } .modell-rahmen { border-radius: 0.3rem; } .lernweg { font-size: 0.9rem; } }

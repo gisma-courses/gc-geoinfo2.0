@@ -17,7 +17,7 @@ Im Fallbeispiel **„Der perfekte Gipfel“** leitet ihr aus einem digitalen Gel
 
 Bei **„Grünzugang“** übertragt ihr diese Modellkritik auf eine stadtgeographische Frage. Für Marburg untersucht ihr, wie sich eine niedrigere Mindestfläche für Parks auf den Anteil der Bevölkerung innerhalb von 300 Metern Luftlinie zum nächsten berücksichtigten Park auswirkt. Ihr verbindet die Entscheidung für jede Zensuszelle mit einer bevölkerungsgewichteten Quote und besprecht, welche Daten nötig wären, um Fußwege, Parkeingänge und Barrieren in das Modell einzubeziehen. [Résumé zum Grünzugang](content/gruenzugang/resume.qmd)
 
-Der Block [**„Raumkonstruktion“**](content/raumkonstruktion/index.qmd) widmet sich der Entstehung subjektiver Räume. Die Vorlesung beginnt mit einem empirischen Fall zu Mobilität und Unsicherheit. Darauf folgen GIS-gestützte Rekonstruktion und begleitete agentenbasierte Modellierung.
+Der Block [**„Raumkonstruktion“**](content/raumkonstruktion/index.qmd) untersucht, wie aus lokalen Regeln und sozialem Lernen räumliche Ordnung entsteht. Hill Climbing, Schellings Segregationsmodell und eine eigene, von Sugarscape inspirierte Raumwelt laufen als eingebettete NetLogo-Modelle im Browser. In der Raumwelt lassen sich Ressourcenverbrauch, eigene Erfahrung, soziale Weitergabe, geteilte Ortsbewertungen und Nutzungsfeedback einzeln zuschalten. Die Modellbeschreibungen im Info-Tab dokumentieren Regeln, Grenzen und Literatur.
 
 ## Vom QGIS-Projekt zur nachvollziehbaren Analyse
 

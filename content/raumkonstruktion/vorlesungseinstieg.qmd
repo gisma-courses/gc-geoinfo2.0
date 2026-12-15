@@ -1,84 +1,157 @@
 ---
-title: "Räume konstruieren"
-subtitle: "Vorlesungseinstieg zur Entstehung subjektiver Räume"
+title: "Aus Regeln werden Räume"
+subtitle: "Von Hill Climbing und Schelling zu einer lernenden Raumwelt"
 title-block-banner: true
 lang: de
 format:
   html:
     toc: true
     toc-depth: 2
+    css: modelle/einbettung.css
+    include-after-body: modelle/einbettung.js.html
 ---
 
-[← Überblick zum Themenblock](index.qmd)
+[← Blockübersicht](index.qmd) · [Modellbeschreibung](modellbeschreibung.qmd) · [Modellpaket herunterladen](../../assets/data/Raumkonstruktion_NetLogo.zip)
 
-**Wie entsteht aus dem, was Menschen tun und wie sie Orte deuten, eine räumliche Ordnung?** Ein Straßennetz zeigt, welche Verbindungen vorhanden sind. Welche davon Menschen zu einer bestimmten Zeit als gangbar, zumutbar oder unverzichtbar behandeln, hängt von ihren Aufgaben, Erfahrungen und Handlungsmöglichkeiten ab. Wiederholen sich solche Entscheidungen, können daraus räumliche Muster entstehen. Die Vorlesung fragt, wie wir diese Prozesse aus beobachtbaren Spuren rekonstruieren und mit Modellen untersuchen können. [Werlen 1993][werlen-1993] · [Wardenga 2002, Abschnitt I][wardenga]
+**Wer ordnet den Raum, wenn niemand die Gesamtordnung plant?** Wir greifen zwei bekannte Beispiele auf und erweitern ihre Ideen: Menschen suchen lokal nach einem besseren Ort, reagieren auf Nachbarschaften, lernen voneinander und verändern durch ihr Handeln die Bedeutung von Orten. Aus diesen Wechselwirkungen können Konzentrationen, geteilte Bewertungen und gemiedene Bereiche entstehen.
 
-## Zapopan · Gefürchtet und trotzdem durchquert {#die-abbildung-lesen}
+::: {.callout-note title="Unser Modellexperiment"}
+Wir legen lokale Regeln und eine Ausgangswelt fest. **Wie sich Menschen, Nutzung und Bewertungen danach räumlich verteilen, ist das Ergebnis.** Es gibt keine zentrale Instanz, die einen Hotspot oder einen Angstraum zuteilt. Die Ressourcenlandschaft und die Handlungsmöglichkeiten gehören zu den gesetzten Bedingungen. [Epstein, Kapitel 1][epstein]
+:::
 
-Die Untersuchung in **Lomas del Centinela** in Zapopan, Mexiko, vergleicht, wo Frauen Unsicherheit berichten und welche Wege sie im Alltag nutzen. Für den Einstieg sind die **violetten Abschnitte rechts** besonders aufschlussreich. Dort treffen berichtete Unsicherheit und häufige Nutzung zusammen. [Izquierdo, Nawyn & Larson 2026, Abb. 5][zapopan-abb5]
+## 1 · Hill Climbing wieder aufgreifen {#hill-climbing}
 
-![Lomas del Centinela, Zapopan. Originalabbildung 5 aus Izquierdo, Nawyn & Larson (2026), unverändert. [Abbildung in der Originalpublikation][zapopan-abb5] · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)](../../assets/images/raumkonstruktion/zapopan-abb5.png){#fig-zapopan .column-page width="100%" fig-alt="Vier Karten links zeigen Workshopangaben für Tag und Nacht, App-Meldungen und GPS-Sensordaten. Die Karte rechts führt die Daten zusammen. Violett zeigt als gefährlich bezeichnete und häufig begangene Wege. Eine Textlegende folgt im nächsten Abschnitt."}
+**Die Heuristik:** Schaue in deine unmittelbare Nachbarschaft und gehe zu einem höheren Wert. Im Originalmodell prüfen die Agenten acht Nachbarzellen. Sie können sich an lokalen Maxima sammeln, ohne das höchste Maximum der ganzen Welt zu kennen. Mehrere Agenten dürfen dieselbe Zelle erreichen. Die Landschaft bleibt während des Laufs gleich. [Wilensky, *Hill Climbing Example*][hill]
 
-### Links · Was wurde erfasst?
+**Probiert es aus:** Klickt auf **setup**, dann auf **go**. Welche Ordnung entsteht schon durch diese kurze Regel? Welche Information müsste eine Person zusätzlich haben, um ein besseres Maximum zu finden?
 
-| Kartenfeld | Was wurde erfasst? |
+::: {.column-page}
+<div class="modell-rahmen">
+<div class="modell-kopf"><span>NetLogo · Hill Climbing Example</span><a href="modelle/hill-climbing.html" target="_blank" rel="noopener">Groß öffnen ↗</a></div>
+<iframe class="modell-frame" src="modelle/hill-climbing.html" title="Interaktives Hill Climbing mit deutscher Modellbeschreibung" height="790" loading="lazy"></iframe>
+</div>
+:::
+
+[NetLogo-Datei](modelle/hill-climbing.nlogox) · [Original und Modellbeschreibung][hill]
+
+Die Hügel sind hier schon vorhanden. Ein Instagram-Hotspot stellt die nächste Frage: **Was geschieht, wenn Besuche und Empfehlungen die Attraktivität eines Orts erst verändern?** In der Raumwelt lässt sich diese Rückkopplung zuschalten.
+
+## 2 · Schelling wieder aufgreifen {#segregation}
+
+**Die Regel:** Eine Person bleibt, wenn der Anteil des eigenen Typs in ihrer Nachbarschaft ausreicht. Sonst zieht sie auf einen freien Platz. Ihre Entscheidung verändert zugleich die Nachbarschaft anderer Personen. So können räumliche Trennungen entstehen, die niemand als Gesamtmuster geplant hat. [Schelling 1971][schelling] · [Wilensky, *Segregation*][segregation]
+
+**Probiert es aus:** Setzt **%-similar-wanted** auf **30**, klickt **setup** und dann **go**. Vergleicht den gewünschten Anteil mit dem erreichten **% similar**. Wiederholt den Versuch. Der Zielort eines Umzugs wird in dieser Umsetzung zufällig gesucht; er garantiert noch keine Zufriedenheit. Die Welt hat umlaufende Ränder.
+
+::: {.column-page}
+<div class="modell-rahmen">
+<div class="modell-kopf"><span>NetLogo · Segregation</span><a href="modelle/segregation.html" target="_blank" rel="noopener">Groß öffnen ↗</a></div>
+<iframe class="modell-frame" src="modelle/segregation.html" title="Interaktives Schelling-Modell mit deutscher Modellbeschreibung" height="850" loading="lazy"></iframe>
+</div>
+:::
+
+[NetLogo-Datei](modelle/segregation.nlogox) · [Original und Modellbeschreibung][segregation]
+
+Die Typen und die gewünschte Ähnlichkeit bleiben hier fest. Personen übernehmen keine Bewertungen voneinander. Für unseren Ausbau fragen wir, wie auch die Orientierungen, auf denen Entscheidungen beruhen, im Handeln entstehen und sich verändern können.
+
+## 3 · Eine lernende Raumwelt {#raumwelt}
+
+Sugarscape verbindet lokale Suche mit räumlich verteilten Ressourcen, unterschiedlichen Sichtweiten und individuellen Bedürfnissen. Dadurch beeinflussen Menschen die Möglichkeiten der anderen, auch ohne gemeinsamen Plan. Die folgende **Raumwelt** greift diese Ideen auf und ergänzt veränderliche Ortsbewertungen und soziale Weitergabe. Sie ist eine eigene Lehrentwicklung. [Epstein & Axtell 1996][sugarscape-buch] · [Li & Wilensky, *Sugarscape 1*][sugarscape]
+
+<div class="lernweg" aria-label="Rückkopplung im Modell"><span>Lokal entscheiden</span><span aria-hidden="true">→</span><span>Orte nutzen und bewerten</span><span aria-hidden="true">→</span><span>Voneinander lernen</span><span aria-hidden="true">→</span><span>Anders entscheiden</span></div>
+
+Die Regeln sind **generisch**. Ein negatives Erlebnis kann als Warnung, ein positives als Empfehlung interpretiert werden. Beide verändern dieselbe Bewertungsvariable. So lassen sich mit derselben Welt ein gemiedener Ort und ein positiv besetzter Treffpunkt untersuchen.
+
+### So beginnt ihr
+
+1. Wählt **1 Suche**, klickt **Neu starten** und beobachtet mit **40 Schritte** den Ausgangslauf. Alle Bewertungen beginnen bei null.
+2. Wählt die nächste Stufe. Die laufende Welt bleibt erhalten. Für einen Vergleich vom gleichen Anfang klickt ihr nach der Stufenwahl erneut **Neu starten**.
+3. Ab **3 Erfahrung** könnt ihr **Erlebnis setzen** wählen. Nur die gelb markierte Person bewertet ihren aktuellen Ort sofort anders. **Warnung** und **Empfehlung** ändern das Vorzeichen des nächsten Erlebnisses.
+4. Wechselt unter **Ansicht** zwischen Ressourcen, Nutzung, persönlicher und geteilter Bewertung. Mit **Ansicht anwenden** wird der Wechsel auch im pausierten Modell sichtbar.
+
+::: {.column-page}
+<div class="modell-rahmen modell-hauptmodell">
+<div class="modell-kopf"><span>NetLogo · Raumwelt: Regeln einzeln zuschalten</span><a href="modelle/raumwelt.html" target="_blank" rel="noopener">Groß öffnen ↗</a></div>
+<iframe class="modell-frame" src="modelle/raumwelt.html" title="Sugarscape-inspirierte Raumwelt mit schaltbaren Regeln und sozialem Lernen" height="1220" loading="lazy"></iframe>
+</div>
+:::
+
+<div class="modell-legende"><span><i class="farbe farbe-negativ"></i>Negative Bewertung</span><span><i class="farbe farbe-positiv"></i>Positive Bewertung</span><span><i class="farbe farbe-neutral"></i>Nahezu neutral</span><span><i class="farbe farbe-person"></i>Ausgewählte Person</span></div>
+
+Alle Modelle laufen direkt im Browser. Auf schmalen Bildschirmen könnt ihr innerhalb der Modellfläche seitlich scrollen. **Groß öffnen** zeigt jedes Modell als eigene Seite. Im NetLogo-Tab **Model Info / Info** stehen Beschreibung, Ablauf und Literatur. Die ursprünglichen Beschreibungen der beiden Bibliotheksmodelle bleiben dort ebenfalls erhalten.
+
+[Raumwelt als HTML](modelle/raumwelt.html){download="raumwelt.html"} · [NetLogo-Datei](modelle/raumwelt.nlogox) · [Quellcode](modelle/raumwelt.nls) · [Vollständige Modellbeschreibung](modellbeschreibung.qmd)
+
+### Welche Regel kommt hinzu?
+
+| Stufe | Neu hinzugefügte Regel | Beobachtungsfrage |
+|:--|:--|:--|
+| **1 · Suche** | Einen möglichst ressourcenreichen freien Ort innerhalb der Sichtweite wählen; gelegentlich zufällig erkunden. | Welche Konzentrationen entstehen durch die Ausgangslandschaft? |
+| **2 · Ressourcen** | Ernte verbraucht Ressourcen; sie wachsen begrenzt nach. | Wie verändern Knappheit und Konkurrenz die Nutzung? |
+| **3 · Erfahrung** | Ein Erlebnis verändert die private Bewertung einer Person. Ereignislose Besuche relativieren bekannte Bewertungen. | Wie verändert sich das Verhalten nach einer eigenen Erfahrung? |
+| **4 · Weitergabe** | In lokalen Kontakten Ortsbewertungen übernehmen und weitergeben. | Wie weit reicht eine Bewertung über die Person mit dem ursprünglichen Erlebnis hinaus? |
+| **5 · Gemeinsame Spuren** | Die öffentliche Ortsbewertung beim Besuch lesen und verändern. | Wie unterscheiden sich persönliche Perspektive, geteilter Ruf und Nutzung? |
+| **6 · Nutzungsfeedback** | Bisherige Nutzung wirkt auf spätere Ortsentscheidungen zurück. | Wann verstärkt positive Präsenzwirkung eine Konzentration? Wann begünstigt negative Präsenzwirkung Ausweichen? |
+
+Die fünf Regelschalter sind unabhängig bedienbar. Die Stufentasten wählen eine aufeinander aufbauende Kombination. **Ausschalten beendet einen Lern- oder Rückkopplungsprozess; bereits gespeicherte private Bewertungen bleiben bis zum Vergessen oder Neustart erhalten.**
+
+### Was bedeutet Lernen von anderen?
+
+Eine Person fragt eine zufällig ausgewählte andere Person innerhalb von drei Zellen nach deren letzter Ortsnachricht. Sie nähert ihre eigene Bewertung mit der eingestellten Lernrate an. Auch eine übernommene Nachricht kann weiterwandern. Dadurch kann sie einen Ort bewerten, an dem sie selbst kein entsprechendes Erlebnis hatte.
+
+Bandura liefert den Hintergrund zur Unterscheidung eigener Erfahrung und sozialen Lernens; Axelrod untersucht an einem anderen Modell lokale soziale Beeinflussung und kollektive Muster. Unsere konkrete Nachrichtenregel ist eine eigene Modellsetzung. Eine Imitation erfolgreicher Suchstrategien ist hier nicht enthalten. [Bandura 1977][bandura] · [Axelrod 1997][axelrod]
+
+## 4 · Ein kontrollierter Vergleich {#versuch}
+
+**Erwartung vor dem Lauf:** Wie viele Personen werden einen Ort nach einem einzigen negativen Erlebnis bewerten, wenn Weitergabe ausgeschaltet beziehungsweise eingeschaltet ist?
+
+| Schritt | Lauf A · eigene Erfahrung | Lauf B · zusätzlich Weitergabe |
+|:--|:--|:--|
+| Anfang | Stufe 3, Startwert 42, Neu starten | Stufe 4, Startwert 42, Neu starten |
+| Vor dem Erlebnis | Einmal **40 Schritte** | Einmal **40 Schritte** |
+| Impuls | **Warnung**, dann **Erlebnis setzen** | **Warnung**, dann **Erlebnis setzen** |
+| Beobachtung | Viermal **40 Schritte**, also bis Schritt 200 | Viermal **40 Schritte**, also bis Schritt 200 |
+| Festhalten | Informierte, Bewertungen, Nutzungskarte | Dieselben Größen und eine Erklärung der Unterschiede |
+
+Vor dem ersten Erlebnis enthalten beide Läufe keine Ortsnachricht. Nach der Zuschaltung können sich Zufallsfolgen und Kontaktgelegenheiten auseinanderentwickeln. Ein gleicher Startwert garantiert deshalb keine identischen späteren Wege. Wiederholt den Vergleich mit mehreren Startwerten. **Informierte** zählt Personen mit einer Bewertung des letzten Erlebnisorts von mindestens 0,10 im Betrag; die Zahl sagt nichts über die Richtigkeit der Nachricht aus.
+
+Erweitert den Versuch jeweils um **eine** Regel:
+
+- **Gemeinsame Raumkonstruktion:** Geteilte Ortsbewertung zuschalten und persönliche Perspektiven mit öffentlichen Spuren vergleichen.
+- **Rückkopplung:** Nutzungsfeedback mit positiver und negativer Präsenzwirkung vergleichen. Die übrigen Regeln bleiben gleich.
+- **Wandel:** Ein positives Erlebnis setzen oder Weitergabe beenden. Wie lange bleibt die bisherige Ordnung bestehen?
+- **Ausgangslage:** Den Versuch mit der Landschaft **Gleich verteilt** wiederholen. Welche Muster hängen schon von den Ressourcenbergen ab?
+
+## 5 · Was wird als Raum konstruiert? {#einordnung}
+
+Ein Ort besitzt anfangs Ressourcen und eine Lage, aber noch keinen schlechten Ruf. Durch Erleben und Weitererzählen können mehrere Menschen ihm eine Bedeutung zuschreiben. Diese Bedeutung verändert ihre Wahl. Veränderte Nutzung wirkt wiederum auf spätere Entscheidungen zurück. Werlens handlungszentrierte Perspektive hilft, nach diesen Praktiken und ihren räumlichen Folgen zu fragen. Das Modell bildet davon nur ausgewählte Mechanismen ab. [Werlen 1993][werlen]
+
+**Die Regeln und Ausgangsbedingungen werden von uns gesetzt.** Das Muster entsteht durch ihre wiederholte lokale Anwendung. Agenten lernen hier Ortsbewertungen; die grundlegende Entscheidungsheuristik selbst wird während des Laufs nicht neu erfunden.
+
+Ein ähnliches Kartenbild kann durch Ressourcenverteilung, eine Warnung, Weitergabe oder Nutzungsrückkopplung entstehen. Ein erfolgreicher Lauf zeigt, dass die Regeln ein Muster erzeugen können. Welche Prozesse in einer wirklichen Situation wirken, braucht weitere Begründung. [Epstein, Kapitel 1][epstein]
+
+### Arbeitsprodukt
+
+Sichert zwei Screenshots beim selben Auswertungsschritt. Notiert Startwert, Landschaft, Anfangsparameter, Regelschalter sowie Vorzeichen und Zeitpunkt der Erlebnisse. Erklärt **eine lokale Regel, eine dadurch veränderte Wechselwirkung und das entstandene räumliche Muster**. Ergänzt eine Grenze der Interpretation. Die [Modellbeschreibung nach ODD](modellbeschreibung.qmd) hilft, Implementierung und Interpretation auseinanderzuhalten. [Grimm et al. 2020][odd]
+
+## Literatur mit Leseauftrag
+
+| Quelle | Wofür lesen? |
 |:--|:--|
-| **a · Nacht, oben links** | Im abendlichen Workshop erinnerten sich Teilnehmerinnen an Bereiche, die sie nach Einbruch der Dunkelheit als gefährlich erleben und meiden. |
-| **b · Tag, oben rechts** | Ein Workshop erfasste Einschätzungen für den Tag. Im Vergleich mit **a** erscheinen manche Wegabschnitte tagsüber als sicherer und nachts als gefährlich. Bei anderen bleibt die Einschätzung ähnlich. Die Studie diskutiert Beleuchtung und wechselnde Aktivitäten als Bedingungen dafür. |
-| **c · App-Meldungen, unten links** | Über **PooledPaths** erfassten Bewohner:innen per Tastendruck georeferenzierte Hinweise auf ausgefallene Beleuchtung, Instandhaltungsmängel und erlebte Angstmomente. |
-| **d · GPS-Sensoren, unten rechts** | Sieben Frauen trugen auf ihren Alltagswegen GPS-Geräte mit Alarmtaste. Bei einem Tastendruck wurden Zeitpunkt, Ort und Lichtverhältnisse aufgezeichnet. So konnten sie einen Angstmoment während des Wegs markieren. |
+| [Wilensky · Hill Climbing Example][hill] | Nachbarschaftsregel und vorgegebene Landschaft prüfen. |
+| [Schelling 1971][schelling] und [Wilenskys Umsetzung][segregation] | Individuelle Schwelle, Umzugsregel und kollektives Ergebnis unterscheiden. |
+| [Epstein & Axtell 1996][sugarscape-buch] und [Sugarscape 1][sugarscape] | Ressourcen, Sichtweite und Bedarf als lokale Bedingungen verstehen. |
+| [Bandura 1977][bandura] | Eigene Erfahrung und Lernen über andere unterscheiden. |
+| [Axelrod 1997][axelrod] | Lokale Beeinflussung und kollektive Muster nachvollziehen. |
+| [Werlen 1993][werlen] | Nach Handlungen und Bedeutungen hinter räumlichen Ordnungen fragen. |
+| [Grimm et al. 2020 · ODD][odd] | Regeln, Reihenfolge und Anfangsbedingungen nachvollziehbar beschreiben. |
 
-Die Workshops erfassen, woran sich Teilnehmerinnen beim gemeinsamen Rückblick erinnern. App und Sensoren ergänzen das durch räumlich und zeitlich verortete Beobachtungen unterwegs. *Low–High* bezeichnet in jeder kleinen Karte die Intensität der jeweils erfassten Angaben oder Spuren. In **e** stehen die Farben für Kombinationen von Befunden. [Izquierdo et al. 2026, Legende und Erläuterung zu Abb. 5][zapopan-abb5]
-
-### Rechts · Legende der kombinierten Karte e
-
-| Farbe | So ist ein markierter Abschnitt zu lesen |
-|:--|:--|
-| **Violett** | Im Workshop als gefährlich bezeichnet und in den GPS-Aufzeichnungen häufig begangen. |
-| **Blau** | Der Abschnitt wurde begangen. Per App oder Alarmtaste wurden dort Angstmomente festgehalten. In den gemeinsamen Gesprächen stand der Abschnitt weniger im Vordergrund. |
-| **Orange** | Im Workshop als gefährlich benannt und in der GPS-Stichprobe kaum begangen. Die Autor:innen interpretieren solche Abschnitte als gemieden und sehen darin eine Einschränkung der Mobilität. Die Tragfähigkeit dieser Deutung hängt unter anderem davon ab, ob der Abschnitt für die erfassten Wege eine plausible Alternative war. |
-| **Grau** | Im Workshop unerwähnt und in den GPS-Aufzeichnungen ohne registrierte Bewegung. Welche Bedeutung der Abschnitt für andere Personen oder zu anderen Zeiten hat, bleibt offen. |
-
-Quelle für die vier Kategorien ist die Legende der kombinierten Karte. [Izquierdo et al. 2026, Abb. 5e][zapopan-abb5]
-
-## Was lässt sich daraus über Raumkonstruktion lernen?
-
-- **Die Bedeutung eines Orts ist zeitlich und situativ.** Im Vergleich von **a** und **b** bleibt die räumliche Lage derselben Straßen gleich. Bedeutung und Nutzbarkeit können sich ändern, wenn es dunkel wird oder andere Aktivitäten stattfinden. Eine Untersuchung subjektiver Räume muss deshalb angeben, *für wen*, *wann* und *in welcher Situation* eine Aussage gilt. [Izquierdo et al. 2026, Abb. 5a–b][zapopan-abb5] · [Wardenga 2002, Abschnitt I][wardenga]
-- **Handlungsmöglichkeiten prägen die räumlichen Folgen einer Bewertung.** Violette und orangefarbene Abschnitte wurden als gefährlich benannt. Ihre Nutzung unterscheidet sich. Am südlichsten violett markierten Punkt liegt laut Studie die einzige Bushaltestelle des Quartiers. Wer auf den Bus angewiesen ist, kann Unsicherheit erleben und die Verbindung trotzdem regelmäßig nutzen. Für unser Modell ergibt sich daraus eine eigene Entscheidung darüber, welche Ziele erreicht werden müssen, welche Alternativen verfügbar sind und wie Personen diese bewerten. [Izquierdo et al. 2026, Abb. 5e und Ergebnisse][zapopan-abb5] · [Werlen 1993][werlen-1993]
-- **Erhebung und Auswertung prägen das Kartenbild.** In den blauen Abschnitten treten situative Angaben hervor, die in der gemeinsamen Erinnerung weniger Gewicht hatten. Grau markiert, wo die kombinierten Daten keine Nennung und keine Bewegung ausweisen. Ein räumliches Muster hängt deshalb auch davon ab, wer wann erfasst wird und wie die einzelnen Beobachtungen zu Straßenabschnitten und Kategorien zusammengeführt werden. [Izquierdo et al. 2026, Vergleich der Erhebungsmethoden][zapopan] · [Kwan 2016][kwan]
-
-Das Erkenntnisproblem reicht über Unsicherheit und Meidung hinaus. Wiederholte Aufenthalte können Hinweise auf **Aneignungsräume** geben. Für ihre Interpretation macht es einen Unterschied, ob Menschen freiwillig bleiben, dort arbeiten oder auf einen Anschluss warten. Bei **Begegnungsräumen** zeigt gemeinsame Anwesenheit zunächst, wo Begegnungen möglich sind. Für Aussagen über soziale Beziehungen wären weitere Beobachtungen nötig. [Werlen 2001][werlen-2001] · [Kwan 2016][kwan]
-
-> **Was lässt sich aus beobachteten Handlungen über subjektive Räume erschließen? Welche Prozesse können das räumliche Muster hervorgebracht haben?**
-
-## Vom erlebten Ort zum gesellschaftlich hervorgebrachten Raum
-
-Wardenga unterscheidet zwischen Räumen als Systemen von Lagebeziehungen, als Kategorien der Wahrnehmung und in ihrer sozialen, technischen und gesellschaftlichen Konstruiertheit. Am Beispiel Zapopan lassen sich diese Perspektiven auf denselben Weg beziehen. Seine Lage im Netz erklärt, welche Ziele er verbindet. Die Wahrnehmungsperspektive fragt, wie Personen ihn in einer konkreten Situation erleben. Die Perspektive der Konstruktion richtet den Blick darauf, wie sich die Bedeutung des Weges durch wiederholte Praktiken, Erzählungen und Entscheidungen über das Verkehrsangebot stabilisiert. [Wardenga 2002, Abschnitt I][wardenga] · [Izquierdo et al. 2026, Ergebnisse][zapopan]
-
-Werlens Geographie alltäglicher Regionalisierungen setzt bei den Praktiken an, mit denen Menschen ihre Beziehungen zu Orten organisieren. Einen Weg zu meiden, ihn nur in Begleitung zu benutzen oder den Zeitpunkt der Fahrt zu verschieben sind unterschiedliche Handlungen. Sie können dieselbe Sorge zum Ausdruck bringen und sehr unterschiedliche räumliche Spuren hinterlassen. Neuere Arbeiten zu *safety work* untersuchen, welchen Aufwand Menschen betreiben, um öffentliche Räume unter solchen Bedingungen nutzen zu können. [Werlen 1993, S. 241–255][werlen-1993] · [Werlen 2001][werlen-2001] · [Cape-Davenhill 2026][cape-davenhill]
-
-## Zwei Modellierungsrichtungen
-
-### Rekonstruktion mit GIS
-
-Wir beginnen bei den verfügbaren Spuren und arbeiten zur fraglichen räumlichen Struktur zurück. GPS-Daten, situative Meldungen und Workshopkarten entstehen unter unterschiedlichen Erhebungsbedingungen. Bereits die Zuordnung von GPS-Punkten zu Straßenabschnitten, die Wahl des Zeitfensters und der Umgang mit fehlenden Beobachtungen beeinflussen, welche Ordnung die Karte zeigt. Wer Abschnitte als wenig genutzt einordnet, braucht einen nachvollziehbaren Vergleichsmaßstab. Eine mögliche Referenz bilden die für dieselben Ziele verfügbaren Routen im Wegenetz. [Izquierdo et al. 2026, Methoden und Abb. 5][zapopan] · [Kwan 2016][kwan]
-
-### Generative Modellierung in NetLogo
-
-Wir gehen von konkurrierenden Annahmen über individuelle Bewertungen und Entscheidungen aus. Ein Agent kann einen Abschnitt nach einer eigenen Erfahrung anders bewerten, eine Einschätzung von anderen übernehmen oder auf die Anwesenheit weiterer Menschen reagieren. Im dritten Fall verändert eine Entscheidung zugleich die Situation für die nächsten Personen. Für den Vergleich halten wir Wegenetz und Wegeziele konstant und dokumentieren, welche Bewertungsregel sich zwischen den Läufen ändert. Das räumliche Muster entsteht aus den simulierten Handlungen über die Zeit. [Epstein, Einleitung][epstein] · [Grimm et al. 2020][grimm]
-
-## Von der Musterähnlichkeit zur Evidenz
-
-Wenn zwei Mechanismen ähnliche Karten erzeugen, vergleichen wir ihre weiteren Vorhersagen. Bei sozialer Informationsweitergabe wäre beispielsweise von Interesse, ob sich Bewertungen auch bei Menschen verändern, die den Abschnitt selbst kaum kennen. Bei der Rückkopplung über Frequentierung wäre entscheidend, ob sich die Reihenfolge von sinkender Anwesenheit, veränderten Bewertungen und späterer Routenwahl im zeitlichen Verlauf beobachten lässt. Solche Beobachtungen lassen sich unabhängig von der Karte erheben, an der wir die Simulation ausrichten. [Epstein, Einleitung][epstein] · [Izquierdo et al. 2026, Vergleich der Erhebungsmethoden][zapopan]
-
-Die [Blockübersicht](index.qmd#ablauf) führt von der raumtheoretischen Einordnung über die Rekonstruktion zur begleiteten Modellierung. In der Auswertung kehren wir zur Abbildung zurück und formulieren, **welche Erklärung die Daten stützen und welche weitere Beobachtung zwischen konkurrierenden Mechanismen unterscheiden könnte**.
-
-[zapopan]: https://doi.org/10.1038/s42949-026-00358-5
-[zapopan-abb5]: https://www.nature.com/articles/s42949-026-00358-5#Fig5
-[wardenga]: https://gwb.schule.at/pluginfile.php/18412/mod_resource/content/1/Wardenga_R%C3%A4ume%20der%20Geographie.pdf#page=1
-[werlen-1993]: https://www.erdkunde.uni-bonn.de/article/view/2288
-[werlen-2001]: https://www.spektrum.de/lexikon/geographie/alltaegliche-regionalisierungen/265
-[cape-davenhill]: https://doi.org/10.1080/0966369X.2026.2668336
-[kwan]: https://doi.org/10.1080/00045608.2015.1117937
+[hill]: https://ccl.northwestern.edu/netlogo/models/HillClimbingExample
+[segregation]: https://ccl.northwestern.edu/netlogo/models/Segregation
+[schelling]: https://doi.org/10.1080/0022250X.1971.9989794
+[sugarscape-buch]: https://www.brookings.edu/books/growing-artificial-societies/
+[sugarscape]: https://ccl.northwestern.edu/netlogo/models/Sugarscape1ImmediateGrowback
+[bandura]: https://search.worldcat.org/title/social-learning-theory/oclc/2635133
+[axelrod]: https://doi.org/10.1177/0022002797041002001
+[werlen]: https://doi.org/10.3112/erdkunde.1993.04.01
 [epstein]: https://assets.press.princeton.edu/chapters/s8277.pdf
-[grimm]: https://doi.org/10.18564/jasss.4259
+[odd]: https://doi.org/10.18564/jasss.4259

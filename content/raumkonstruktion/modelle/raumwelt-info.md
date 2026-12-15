@@ -1,0 +1,91 @@
+## WAS UNTERSUCHEN WIR?
+
+Wie entstehen aus lokaler Suche, begrenztem Wissen, sozialem Lernen und gemeinsam hinterlassenen Bewertungen raeumliche Muster? Die Raumwelt ist ein eigenes, von Sugarscape inspiriertes Lehrmodell. Sie wird direkt in NetLogo Web ausgefuehrt. Alle Orte beginnen mit neutralen Bewertungen. Ein positives oder negatives Erlebnis betrifft zuerst genau eine Person an deren aktuellem Ort. Eine uebergeordnete Instanz legt weder einen Hotspot noch einen Angstraum fest.
+
+Ressourcenlandschaft, Entscheidungsregel und Kontaktmoeglichkeiten sind vom Modell gesetzte Bedingungen. Die resultierende Verteilung von Personen, Wissen und Nutzung ist das zu untersuchende Ergebnis. Ein gemiedener Ort allein ist kein Nachweis fuer Angst.
+
+## BEDIENUNG UND LERNWEG
+
+1. Waehlt **1 Suche**, dann **Neu starten** und **Start / Stopp**. Betrachtet das Muster ohne Bewertungen.
+2. Schaltet **2 Ressourcen** hinzu: Ressourcen werden bei Nutzung verbraucht und wachsen begrenzt nach.
+3. Waehlt **3 Erfahrung**, pausiert und drueckt **Erlebnis setzen**. Das Vorzeichen bestimmt der Regler **Erlebnis (- / +)**. **Warnung** und **Empfehlung** setzen nur dieses Vorzeichen. Betrachtet die persoenliche Bewertung der gelb markierten Person.
+4. Mit **4 Weitergabe** lernen Personen in lokalen Kontakten voneinander. Beobachtet, ob auch Personen ohne eigenes Erlebnis denselben Ort bewerten.
+5. **5 Gemeinsame Spuren** aktiviert oeffentliche Ortsbewertungen. Besuchende hinterlassen ihre Bewertung; spaetere Besuchende nehmen sie wahr.
+6. **6 Nutzungsfeedback** nimmt bisherige Nutzung in die Ortswahl auf. Positive **Praesenzwirkung** zieht weitere Besuche an, negative wirkt als Ueberfuellung bzw. Ausweichen. Die Skala ist eine Modellsetzung.
+
+Die sechs Schaltflaechen waehlen aufeinander aufbauende Regeln; alle fuenf Schalter sind auch einzeln bedienbar. Eine Stufenwahl setzt die laufende Welt und Erinnerungen **nicht** zurueck. **Neu starten** erzeugt mit dem gewaehlten Startwert dieselbe Ausgangswelt und loescht Erinnerungen, Erlebnisse, Kurven und Nutzung. Fuer einen kontrollierten Vergleich setzt ihr vor jedem Lauf die gewuenschten Regeln und startet neu. Beendet den vorherigen Lauf mit Start / Stopp.
+
+Die Anfangsparameter **Personen**, **Max. Sicht**, **Landschaft** und **Startwert** werden mit Neu starten wirksam. Die uebrigen Parameter und Schalter koennen waehrend eines Laufs geaendert werden. Ueber **Ansicht anwenden** aktualisiert ihr die Kartendarstellung auch bei pausiertem Modell. **Andere Person** waehlt zufaellig eine andere Beobachtungsperspektive; das veraendert keine Erinnerung und keine Ortsbewertung.
+
+## MODELLBESCHREIBUNG NACH ODD
+
+### 1. Zweck und Muster
+
+Zweck ist der Vergleich generativer Mechanismen. Beobachtet werden Nutzungskonzentrationen, Verbreitung einer Ortsbewertung, Unterschiede zwischen privater und geteilter Bewertung sowie deren zeitlicher Wandel. Die Anwendung als Angstraum oder positiver Hotspot entsteht durch die Interpretation des Vorzeichens. Es gibt keine kalibrierte Messung von Sicherheit, Attraktivitaet oder Angst. Ein Tick hat keine vorgegebene Entsprechung in Minuten.
+
+### 2. Entitaeten, Zustaende und Skalen
+
+Die Welt besteht aus 31 x 31 Zellen mit offenen Raendern. Eine Zelle kann hoechstens eine Person enthalten. Jede Zelle besitzt eine Kapazitaet, einen aktuellen Ressourcenvorrat, eine geteilte Bewertung zwischen -1 und +1, eine abklingende Nutzungsintensitaet und eine kumulierte Besuchsanzahl.
+
+Personen besitzen fuer jede Zelle eine private Bewertung zwischen -1 und +1, eine individuelle Sichtweite, einen Bedarf, einen Ressourcenvorrat und eine zuletzt erhaltene bzw. selbst erzeugte Nachricht ueber einen Ort. Die Sichtweite wird gleichverteilt zwischen 1 und dem eingestellten Maximum gezogen; der Bedarf gleichverteilt zwischen 0,15 und 0,30. Der Anfangsvorrat liegt gleichverteilt zwischen 5 und 10. Das Personenmaximum bleibt weit unter der Zahl verfuegbarer Zellen.
+
+Die Ansicht **Persoenliche Bewertung** zeigt das Wissen der gelb markierten Person. **Geteilte Bewertung** zeigt die oeffentliche Spur. Rot bedeutet negative, Blau positive und Grau nahezu neutrale Bewertung. **Ressourcen** zeigt aktuelle Ressourcen in Gruen, **Nutzung** abklingende Besuche in Violett. Das Ausrufezeichen markiert den Ort des letzten gesetzten Erlebnisses. Unterschiedliche Ansichten sind unterschiedliche Variablen derselben Welt.
+
+### 3. Prozessuebersicht und Reihenfolge
+
+Je Tick wachsen zunaechst Ressourcen nach; Nutzungsspuren klingen um 3 Prozent ab. Bei aktivierten gemeinsamen Spuren klingt auch die oeffentliche Bewertung mit dem eingestellten Vergessensanteil ab. Danach handeln alle Personen einmal in zufaelliger Reihenfolge:
+
+1. Private Bewertungen und der Wert ihrer letzten Nachricht klingen mit dem Vergessensanteil ab.
+2. Die Person waehlt einen freien Ort innerhalb ihrer horizontalen und vertikalen Sichtweite oder bleibt stehen. Bei Gleichstand wird der kuerzeste Sprung gewaehlt, bei erneutem Gleichstand zufaellig. Mit der eingestellten Erkundungswahrscheinlichkeit wird ein zufaelliger Kandidat gewaehlt.
+3. Bei eigener Erfahrung schwaecht ein ereignisloser Besuch die private Bewertung des besuchten Orts um 4 Prozent ab.
+4. Bei sozialem Lernen wird eine zufaellig ausgewaehlte andere Person innerhalb von drei Zellen befragt. Existiert eine Nachricht mit Betrag ueber 0,01, wird die Bewertung dieses Orts mit der Lernrate aktualisiert. Auch empfangene Nachrichten koennen weitergegeben werden. Es gibt keine Fernuebertragung und keine globale Wissensliste.
+5. Bei gemeinsamen Spuren lernt die Person mit Rate 0,08 aus der Bewertung ihrer aktuellen Zelle. Danach passt sie deren oeffentliche Bewertung mit Rate 0,10 an ihre eigene Bewertung an.
+6. Die Person erntet bis zu 0,6 Ressourceneinheiten, bezahlt ihren individuellen Bedarf und hinterlaesst einen Besuch.
+
+Der Vorrat einer Person faellt hoechstens auf null. Es gibt in dieser Lehrfassung weder Tod, Geburt, Vererbung noch Handel. Damit bleibt die Personengruppe fuer den Regelvergleich konstant. Die Reihenfolge ist asynchron: Spaeter handelnde Personen treffen auf bereits veraenderte freie Plaetze, Ressourcen und Nachrichten.
+
+### 4. Entwurfskonzepte
+
+**Emergenz:** Raeumliche Konzentrationen und verbreitete Bewertungen werden nicht als Zielmuster vorgegeben. **Anpassung:** Private Bewertungen aendern sich durch eigene Erlebnisse, ereignislose Besuche und Nachrichten. **Interaktion:** Personen konkurrieren um freie Plaetze und gegebenenfalls Ressourcen, geben Nachrichten weiter und beeinflussen gemeinsame Spuren. **Begrenzte Information:** Ressourcen werden nur in der eigenen kreuzfoermigen Sicht betrachtet; soziale Kontakte sind lokal. **Zufall:** Anfangspositionen, Sichtweite, Bedarf, Handlungsreihenfolge, Kontakte und Erkundung werden zufaellig bestimmt. **Beobachtung:** Karten und Zeitreihen zeigen getrennte Modellvariablen.
+
+Die soziale Lernregel ist eine vereinfachte **Weitergabe und Angleichung von Ortsbewertungen**. Sie modelliert weder die ganze Theorie Banduras noch eine Replikation von Axelrods Kulturmodell. Unterschiedliche Erfolgsstrategien oder wechselnde Persoenlichkeitstypen werden hier nicht imitiert. Die Verhaltensaenderung folgt aus veraendertem Wissen in derselben Entscheidungsheuristik.
+
+### 5. Initialisierung
+
+Der Startwert initialisiert den Zufallsgenerator. Bei **Zwei Zentren** bilden zwei analytisch erzeugte Ressourcenberge mit Zentren (-8, 6) und (8, -6), Grundwert 0,4 und Maximum 4 die materielle Umwelt. Bei **Gleich verteilt** hat jede Zelle Kapazitaet 2. Die Anfangsverteilung der Ressourcen ist vorgegeben; die anschliessende Personenverteilung wird nicht zugeteilt. Personen werden zufaellig auf unterschiedliche Zellen gesetzt. Alle privaten und oeffentlichen Bewertungen sowie Nutzungsspuren sind null. Es werden keine externen Dateien oder empirischen Daten eingelesen.
+
+### 6. Eingaben
+
+Eingaben sind die sichtbaren Parameter, die fuenf Regelschalter und ausdruecklich gesetzte Erlebnisse. **Erlebnis setzen** veraendert die private Bewertung genau einer Person am aktuellen Ort mit Rate 1 auf den eingestellten Wert. Es veraendert weder Ressourcen noch oeffentlichen Ruf und erklaert den Ort nicht dauerhaft zur Gefahr. Mehrere Erlebnisse koennen gesetzt werden; die Person behaelt fuer die Weitergabe nur ihre neueste Nachricht. Die Kartenmarkierung und ereignisbezogenen Monitore beziehen sich auf das **letzte** Erlebnis.
+
+### 7. Teilmodelle und Gleichungen
+
+**Ortswahl:** Nutzen = aktuelle Ressourcen / 4 + Bewertungsgewicht x (private Bewertung + aktive oeffentliche Bewertung) + aktives Nutzungsfeedback. Nutzungsfeedback = Praesenzwirkung x ln(1 + Nutzungsintensitaet). Ohne aktiven Schalter ist der entsprechende Term null. Die Gewichtung ist eine transparente Setzung des Lehrmodells.
+
+**Bewertungslernen:** neuer Wert = (1 - Lernrate) x alter Wert + Lernrate x Nachricht. Alle Bewertungen werden auf [-1, +1] begrenzt. Werte werden beim Vergessen mit (1 - Vergessensanteil) multipliziert. Ein ereignisloser Besuch ist die eigene Beobachtung 0 mit Rate 0,04. Er bedeutet im Modell eine allmaehliche Relativierung, keinen empirischen Nachweis von Sicherheit.
+
+**Ressourcen:** Mit Knappheit wachsen je Tick hoechstens die eingestellten Einheiten bis zur Zellkapazitaet nach. Die Ernte reduziert die Ressource. Ohne Knappheit wird die Zelle je Tick voll aufgefuellt und die Ernte nicht abgezogen. Die Ernte erhoeht den privaten Vorrat, der Bedarf senkt ihn. Null wird als untere Grenze gesetzt.
+
+**Messgroessen:** Informierte = Personen mit Betrag ihrer privaten Bewertung am letzten Erlebnisort >= 0,10. Private Bewertung = Mittelwert aller privaten Bewertungen dieses Orts; geteilte Bewertung = dessen oeffentlicher Ruf. Nutzung = um 3 Prozent je Tick abklingende Besuche dieses Orts. Ein Wert 0 in der Rufansicht kann fehlende Spuren, Vergessen oder ausgeglichene Bewertungen bedeuten. Die Zahl der Informierten sagt nichts ueber Richtigkeit oder unabhaengige Bestaetigung aus.
+
+## MODELLVERSUCHE
+
+- **Ohne Weitergabe:** Gleicher Startwert, Regeln bis Erfahrung, 40 Schritte, ein Erlebnis, weitere 160 Schritte. Wer bewertet den Ort?
+- **Mit Weitergabe:** Gleicher Anfang, gleiches Vorzeichen und derselbe Erlebniszeitpunkt. Nur Weitergabe zusaetzlich aktivieren. Wie viele Personen bewerten den Ort ohne eigenes Erlebnis? Achtung: Rueckkopplungen koennen spaeter die Kontaktmoeglichkeiten veraendern.
+- **Gemeinsame Raumkonstruktion:** Geteilte Bewertung und Nutzungsfeedback einzeln hinzunehmen. Beide veraendern unterschiedliche Mechanismen. Wie unterscheiden sich die private Perspektive, der oeffentliche Ruf und die Nutzungsverteilung?
+- **Wandel:** Nach verbreiteter Warnung ein positives Erlebnis setzen oder Weitergabe abschalten. Vorhandenes Wissen bleibt zunaechst erhalten. Beobachtet, ob und wie schnell sich die Ordnung veraendert.
+- **Raum und Ausgangslage:** Zwei Zentren mit gleich verteilten Ressourcen vergleichen und mehrere Startwerte verwenden. Eine attraktive Ausgangslandschaft kann selbst schon Konzentration erzeugen.
+
+## LITERATUR UND ZUORDNUNG
+
+- **Epstein, J. M. & Axtell, R. (1996): Growing Artificial Societies.** Grundlage fuer lokale Ressourcensuche, heterogene Agenten und generative Sozialwissenschaft. Uebernommen werden Ideen der Suche und Ressourcennutzung; die Raumwelt ist keine Sugarscape-Replikation. https://www.brookings.edu/books/growing-artificial-societies/
+- **Li, J. & Wilensky, U. (2009): Sugarscape 1 Immediate Growback.** Vergleich der Sicht- und Suchregel. Die Unterschiede dieser Lehrfassung sind oben angegeben. https://ccl.northwestern.edu/netlogo/models/Sugarscape1ImmediateGrowback
+- **Schelling, T. C. (1971): Dynamic Models of Segregation. Journal of Mathematical Sociology 1(2), 143-186.** Mikroentscheidungen und unbeabsichtigte raeumliche Makromuster. https://doi.org/10.1080/0022250X.1971.9989794
+- **Bandura, A. (1977): Social Learning Theory.** Hintergrund fuer die Unterscheidung eigener Erfahrung und Lernen von anderen. Die Nachrichtenregel ist eine eigene formale Vereinfachung. https://search.worldcat.org/title/social-learning-theory/oclc/2635133
+- **Axelrod, R. (1997): The Dissemination of Culture: A Model with Local Convergence and Global Polarization. Journal of Conflict Resolution 41(2), 203-226.** Vergleich fuer lokale soziale Beeinflussung und kollektive Muster; keine Uebernahme seiner spezifischen Merkmals- und Aehnlichkeitsregel. https://doi.org/10.1177/0022002797041002001
+- **Werlen, B. (1993): Gibt es eine Geographie ohne Raum? Erdkunde 47(4), 241-255.** Geographische Einordnung von Handeln, Bedeutung und Raum. Die Quelle begruendet keine numerische Lernrate. https://doi.org/10.3112/erdkunde.1993.04.01
+- **Grimm, V. et al. (2020): The ODD Protocol for Describing Agent-Based and Other Simulation Models.** Struktur der reproduzierbaren Modellbeschreibung. https://doi.org/10.18564/jasss.4259
+
+## AUTORSCHAFT UND LIZENZ
+
+Raumwelt, GISMA Geoinformatik-Basiskurs, 2026. Eigene Implementierung und didaktische Erweiterung. Quellcode und eigene Modellbeschreibung: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. Die NetLogo-Web-Laufzeit behaelt ihre eigenen Lizenzhinweise. Die getrennt eingebetteten Bibliotheksmodelle besitzen eigene Urheber- und Lizenzangaben.

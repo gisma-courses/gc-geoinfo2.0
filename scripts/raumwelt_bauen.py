@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Erzeugt das NetLogo-7-Modell aus Code und derselben ODD-Datei wie die Kursseite."""
+from pathlib import Path
+import xml.etree.ElementTree as ET
+from xml.sax.saxutils import escape
+
+ROOT = Path(__file__).resolve().parents[1]
+MODELS = ROOT / "content/raumkonstruktion/modelle"
+
+
+def build():
+    model = ET.Element("model", {"version": "NetLogo 7.0.0", "snapToGrid": "true"})
+    ET.SubElement(model, "code").text = (MODELS / "raumwelt.nls").read_text()
+    widgets = ET.SubElement(model, "widgets")
+
+    def widget(tag, x, y, width, height, text=None, **attrs):
+        node = ET.SubElement(widgets, tag, {k: str(v) for k, v in dict(x=x, y=y, width=width, height=height, **attrs).items()})
+        node.text = text
+        return node
+
+    def button(x, y, width, label, command, forever=False):
+        widget("button", x, y, width, 36, command, display=label, kind="Observer", forever=str(forever).lower(), disableUntilTicks="false")
+
+    def slider(x, y, label, variable, lo, hi, default, step=1):
+        widget("slider", x, y, 225, 48, variable=variable, display=label, min=lo, max=hi, default=default, step=step, direction="Horizontal")
+
+    def monitor(x, y, width, label, expression, precision=2):
+        widget("monitor", x, y, width, 56, expression, display=label, fontSize=12, precision=precision)
+
+    widget("view", 250, 105, 527, 527, patchSize=17, minPxcor=-15, maxPxcor=15, minPycor=-15, maxPycor=15,
+           wrappingAllowedX="false", wrappingAllowedY="false", frameRate=12, fontSize=12,
+           showTickCounter="true", tickCounterLabel="Schritte", updateMode=1)
+    for x, label, command, forever, width in [
+        (10, "Neu starten", "setup", False, 120), (140, "Start / Stopp", "go", True, 145),
+        (295, "Ein Schritt", "go", False, 115), (420, "40 Schritte", "repeat 40 [go]", False, 130),
+        (560, "Erlebnis setzen", "erlebnis", False, 150), (720, "Andere Person", "andere-person", False, 160),
+    ]:
+        button(x, 10, width, label, command, forever)
+    stages = ["1 Suche", "2 Ressourcen", "3 Erfahrung", "4 Weitergabe", "5 Gemeinsame Spuren", "6 Nutzungsfeedback"]
+    for i, label in enumerate(stages):
+        button(10 + i * 147, 57, 141, label, f"stufe {i + 1}")
+    for i, (var, label) in enumerate([
+        ("knappheit?", "Ressourcenverbrauch"), ("eigene-erfahrung?", "Eigene Erfahrung"),
+        ("lernen-von-anderen?", "Lernen von anderen"), ("gemeinsame-spuren?", "Geteilte Ortsbewertung"),
+        ("nutzungsfeedback?", "Nutzung wirkt zurueck"),
+    ]):
+        widget("switch", 10, 112 + i * 45, 225, 37, variable=var, display=label, on="false")
+    for y, label, var, lo, hi, default, step in [
+        (345, "Personen (ab Neustart)", "personen", 20, 200, 100, 10),
+        (401, "Max. Sicht (ab Neustart)", "maximale-sicht", 1, 6, 4, 1),
+        (457, "Startwert (ab Neustart)", "startwert", 1, 999, 42, 1),
+        (513, "Erkundung (%)", "erkundung", 0, 30, 5, 1),
+        (569, "Ressourcen-Nachwuchs", "nachwuchs", 0, 0.6, 0.12, 0.02),
+        (655, "Erlebnis (- / +)", "impuls", -1, 1, -1, 0.1),
+        (711, "Gewicht der Bewertung", "bewertungsgewicht", 0, 4, 2, 0.1),
+        (767, "Lernrate von anderen", "lernrate", 0, 1, 0.35, 0.05),
+        (823, "Vergessen je Schritt", "vergessen", 0, 0.05, 0.003, 0.001),
+        (879, "Praesenzwirkung (- / +)", "praesenz", -0.5, 0.5, 0.15, 0.05),
+    ]:
+        slider(10, y, label, var, lo, hi, default, step)
+    button(10, 626, 108, "Warnung", "warnung")
+    button(126, 626, 109, "Empfehlung", "empfehlung")
+    choice = widget("chooser", 790, 110, 225, 50, variable="ansicht", display="Ansicht", current=0)
+    for value in ["Ressourcen", "Nutzung", "Persoenliche Bewertung", "Geteilte Bewertung"]:
+        ET.SubElement(choice, "choice", {"type": "string", "value": value})
+    button(790, 170, 225, "Ansicht anwenden", "zeichnen")
+    land = widget("chooser", 790, 215, 225, 50, variable="landschaft", display="Landschaft (ab Neustart)", current=0)
+    for value in ["Zwei Zentren", "Gleich verteilt"]:
+        ET.SubElement(land, "choice", {"type": "string", "value": value})
+    for i, (label, expr, prec) in enumerate([
+        ("Ausgewaehlte Person", "fokus", 0), ("Informierte am Erlebnisort", "informierte", 0),
+        ("Gesetzte Erlebnisse", "impulse", 0), ("Nachrichten uebernommen", "kontakte", 0),
+        ("Mittlerer Vorrat", "mean [vorrat] of turtles", 2),
+    ]):
+        monitor(790, 279 + i * 64, 225, label, expr, prec)
+    monitor(250, 650, 168, "Privat am Erlebnisort", "private-bewertung")
+    monitor(430, 650, 168, "Geteilt am Erlebnisort", "geteilter-ruf")
+    monitor(610, 650, 168, "Nutzung am Erlebnisort", "aktuelle-nutzung")
+    monitor(790, 650, 225, "Bilanz / Grenzen stimmen?", "bilanz-ok?", 0)
+
+    def plot(x, y, width, title, ymin, ymax, pens):
+        p = widget("plot", x, y, width, 210, display=title, xAxis="Schritte", yAxis="Wert", xMin=0, xMax=100,
+                   yMin=ymin, yMax=ymax, autoPlotX="true", autoPlotY="true", legend="true")
+        ET.SubElement(p, "setup")
+        ET.SubElement(p, "update")
+        for label, color, command in pens:
+            pen = ET.SubElement(p, "pen", display=label, interval="1.0", mode="0", color=str(color), legend="true")
+            ET.SubElement(pen, "setup")
+            ET.SubElement(pen, "update").text = command
+
+    plot(250, 720, 375, "Bewertung des letzten Erlebnisorts", -1, 1,
+         [("privat", -13345367, "plot private-bewertung"), ("geteilt", -2674135, "plot geteilter-ruf")])
+    plot(640, 720, 375, "Verbreitung und Nutzung", 0, 100,
+         [("Informierte", -10899396, "plot informierte"), ("Nutzung", -8630108, "plot aktuelle-nutzung")])
+    ET.SubElement(model, "info").text = (MODELS / "raumwelt-info.md").read_text()
+    shapes = ET.SubElement(model, "turtleShapes")
+    for name in ["default", "person"]:
+        s = ET.SubElement(shapes, "shape", name=name, rotatable="false", editableColorIndex="0")
+        ET.SubElement(s, "circle", x="30", y="30", diameter="240", color="-7500403", filled="true", marked="true")
+    ET.SubElement(model, "linkShapes")
+    ET.SubElement(model, "previewCommands").text = "setup repeat 40 [go]"
+    ET.indent(model)
+    xml = ET.tostring(model, encoding="unicode")
+    # NetLogo Web reads code-bearing fields as CDATA; XML-escaped operators
+    # otherwise arrive at its compiler as literal entities.
+    for node in model.iter():
+        if node.text and node.text.strip() and node.tag in {"code", "info", "button", "monitor", "update", "previewCommands"}:
+            old = ET.tostring(node, encoding="unicode")
+            new = old.replace(escape(node.text), '<![CDATA[' + node.text + ']]>', 1)
+            xml = xml.replace(old, new, 1)
+    (MODELS / "raumwelt.nlogox").write_text('<?xml version="1.0" encoding="utf-8"?>\n' + xml)
+    print("Erzeugt:", MODELS / "raumwelt.nlogox")
+
+
+if __name__ == "__main__":
+    build()

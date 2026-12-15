@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Räume konstruieren – Grundlagenkurs GI-S (QGIS)</title>
+<title>Aus Regeln werden Räume – Grundlagenkurs GI-S (QGIS)</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -29,6 +29,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
+<link href="../../content/raumkonstruktion/modellbeschreibung.html" rel="next">
 <link href="../../content/raumkonstruktion/index.html" rel="prev">
 <link href="../../images/logo.png" rel="icon" type="image/png">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -103,21 +104,14 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="../../css/styles.css">
-<meta property="og:title" content="Räume konstruieren – Grundlagenkurs GI-S (QGIS)">
-<meta property="og:description" content="Vorlesungseinstieg zur Entstehung subjektiver Räume">
-<meta property="og:image" content="https://gisma-courses.github.io/gc-geoinfo2.0/assets/images/raumkonstruktion/zapopan-abb5.png">
+<link rel="stylesheet" href="modelle/einbettung.css">
+<meta property="og:title" content="Aus Regeln werden Räume – Grundlagenkurs GI-S (QGIS)">
+<meta property="og:description" content="Von Hill Climbing und Schelling zu einer lernenden Raumwelt">
 <meta property="og:site_name" content="Grundlagenkurs GI-S (QGIS)">
-<meta property="og:image:alt" content="Vier Karten links zeigen Workshopangaben für Tag und Nacht, App-Meldungen und GPS-Sensordaten. Die Karte rechts führt die Daten zusammen. Violett zeigt als gefährlich bezeichnete und häufig begangene Wege. Eine Textlegende folgt im nächsten Abschnitt.">
-<meta property="og:image:height" content="541">
-<meta property="og:image:width" content="1200">
-<meta name="twitter:title" content="Räume konstruieren – Grundlagenkurs GI-S (QGIS)">
-<meta name="twitter:description" content="Vorlesungseinstieg zur Entstehung subjektiver Räume">
-<meta name="twitter:image" content="https://gisma-courses.github.io/gc-geoinfo2.0/assets/images/raumkonstruktion/zapopan-abb5.png">
+<meta name="twitter:title" content="Aus Regeln werden Räume – Grundlagenkurs GI-S (QGIS)">
+<meta name="twitter:description" content="Von Hill Climbing und Schelling zu einer lernenden Raumwelt">
 <meta name="twitter:creator" content="@gisma">
-<meta name="twitter:image:alt" content="Vier Karten links zeigen Workshopangaben für Tag und Nacht, App-Meldungen und GPS-Sensordaten. Die Karte rechts führt die Daten zusammen. Violett zeigt als gefährlich bezeichnete und häufig begangene Wege. Eine Textlegende folgt im nächsten Abschnitt.">
-<meta name="twitter:image-height" content="541">
-<meta name="twitter:image-width" content="1200">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -309,7 +303,7 @@ ul.task-list li input[type="checkbox"] {
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-          <h1 class="quarto-secondary-nav-title">Räume konstruieren</h1>
+          <h1 class="quarto-secondary-nav-title">Aus Regeln werden Räume</h1>
         </a>     
     </div>
   </nav>
@@ -318,8 +312,8 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
-      <h1 class="title d-none d-lg-block">Räume konstruieren</h1>
-            <p class="subtitle lead">Vorlesungseinstieg zur Entstehung subjektiver Räume</p>
+      <h1 class="title d-none d-lg-block">Aus Regeln werden Räume</h1>
+            <p class="subtitle lead">Von Hill Climbing und Schelling zu einer lernenden Raumwelt</p>
                       </div>
   </div>
     
@@ -457,7 +451,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/raumkonstruktion/vorlesungseinstieg.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Vorlesungseinstieg</span></a>
+ <span class="menu-text">Modelle: Aus Regeln werden Räume</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../content/raumkonstruktion/modellbeschreibung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Modellbeschreibung und Literatur</span></a>
   </div>
 </li>
       </ul>
@@ -474,11 +474,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Inhalt</h2>
    
   <ul class="collapse">
-  <li><a href="#die-abbildung-lesen" id="toc-die-abbildung-lesen" class="nav-link active" data-scroll-target="#die-abbildung-lesen">Zapopan · Gefürchtet und trotzdem durchquert</a></li>
-  <li><a href="#was-lässt-sich-daraus-über-raumkonstruktion-lernen" id="toc-was-lässt-sich-daraus-über-raumkonstruktion-lernen" class="nav-link" data-scroll-target="#was-lässt-sich-daraus-über-raumkonstruktion-lernen">Was lässt sich daraus über Raumkonstruktion lernen?</a></li>
-  <li><a href="#vom-erlebten-ort-zum-gesellschaftlich-hervorgebrachten-raum" id="toc-vom-erlebten-ort-zum-gesellschaftlich-hervorgebrachten-raum" class="nav-link" data-scroll-target="#vom-erlebten-ort-zum-gesellschaftlich-hervorgebrachten-raum">Vom erlebten Ort zum gesellschaftlich hervorgebrachten Raum</a></li>
-  <li><a href="#zwei-modellierungsrichtungen" id="toc-zwei-modellierungsrichtungen" class="nav-link" data-scroll-target="#zwei-modellierungsrichtungen">Zwei Modellierungsrichtungen</a></li>
-  <li><a href="#von-der-musterähnlichkeit-zur-evidenz" id="toc-von-der-musterähnlichkeit-zur-evidenz" class="nav-link" data-scroll-target="#von-der-musterähnlichkeit-zur-evidenz">Von der Musterähnlichkeit zur Evidenz</a></li>
+  <li><a href="#hill-climbing" id="toc-hill-climbing" class="nav-link active" data-scroll-target="#hill-climbing">1 · Hill Climbing wieder aufgreifen</a></li>
+  <li><a href="#segregation" id="toc-segregation" class="nav-link" data-scroll-target="#segregation">2 · Schelling wieder aufgreifen</a></li>
+  <li><a href="#raumwelt" id="toc-raumwelt" class="nav-link" data-scroll-target="#raumwelt">3 · Eine lernende Raumwelt</a></li>
+  <li><a href="#versuch" id="toc-versuch" class="nav-link" data-scroll-target="#versuch">4 · Ein kontrollierter Vergleich</a></li>
+  <li><a href="#einordnung" id="toc-einordnung" class="nav-link" data-scroll-target="#einordnung">5 · Was wird als Raum konstruiert?</a></li>
+  <li><a href="#literatur-mit-leseauftrag" id="toc-literatur-mit-leseauftrag" class="nav-link" data-scroll-target="#literatur-mit-leseauftrag">Literatur mit Leseauftrag</a></li>
   </ul>
 <div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/gisma-courses/gc-geoinfo2.0/edit/main/content/raumkonstruktion/vorlesungseinstieg.qmd" class="toc-action"><i class="bi bi-github"></i>Seite editieren</a></li><li><a href="https://github.com/gisma-courses/gc-geoinfo2.0/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div></nav>
     </div>
@@ -490,122 +491,242 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<p><a href="../../content/raumkonstruktion/index.html">← Überblick zum Themenblock</a></p>
-<p><strong>Wie entsteht aus dem, was Menschen tun und wie sie Orte deuten, eine räumliche Ordnung?</strong> Ein Straßennetz zeigt, welche Verbindungen vorhanden sind. Welche davon Menschen zu einer bestimmten Zeit als gangbar, zumutbar oder unverzichtbar behandeln, hängt von ihren Aufgaben, Erfahrungen und Handlungsmöglichkeiten ab. Wiederholen sich solche Entscheidungen, können daraus räumliche Muster entstehen. Die Vorlesung fragt, wie wir diese Prozesse aus beobachtbaren Spuren rekonstruieren und mit Modellen untersuchen können. <a href="https://www.erdkunde.uni-bonn.de/article/view/2288">Werlen 1993</a> · <a href="https://gwb.schule.at/pluginfile.php/18412/mod_resource/content/1/Wardenga_R%C3%A4ume%20der%20Geographie.pdf#page=1">Wardenga 2002, Abschnitt I</a></p>
-<section id="die-abbildung-lesen" class="level2 page-columns page-full">
-<h2 class="anchored" data-anchor-id="die-abbildung-lesen">Zapopan · Gefürchtet und trotzdem durchquert</h2>
-<p>Die Untersuchung in <strong>Lomas del Centinela</strong> in Zapopan, Mexiko, vergleicht, wo Frauen Unsicherheit berichten und welche Wege sie im Alltag nutzen. Für den Einstieg sind die <strong>violetten Abschnitte rechts</strong> besonders aufschlussreich. Dort treffen berichtete Unsicherheit und häufige Nutzung zusammen. <a href="https://www.nature.com/articles/s42949-026-00358-5#Fig5">Izquierdo, Nawyn &amp; Larson 2026, Abb. 5</a></p>
-<div id="fig-zapopan" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Vier Karten links zeigen Workshopangaben für Tag und Nacht, App-Meldungen und GPS-Sensordaten. Die Karte rechts führt die Daten zusammen. Violett zeigt als gefährlich bezeichnete und häufig begangene Wege. Eine Textlegende folgt im nächsten Abschnitt.">
-<figure class="quarto-float quarto-float-fig figure page-columns page-full">
-<div aria-describedby="fig-zapopan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="../../assets/images/raumkonstruktion/zapopan-abb5.png" class="img-fluid figure-img column-page" style="width:100.0%" alt="Vier Karten links zeigen Workshopangaben für Tag und Nacht, App-Meldungen und GPS-Sensordaten. Die Karte rechts führt die Daten zusammen. Violett zeigt als gefährlich bezeichnete und häufig begangene Wege. Eine Textlegende folgt im nächsten Abschnitt.">
+<p><a href="../../content/raumkonstruktion/index.html">← Blockübersicht</a> · <a href="../../content/raumkonstruktion/modellbeschreibung.html">Modellbeschreibung</a> · <a href="../../assets/data/Raumkonstruktion_NetLogo.zip">Modellpaket herunterladen</a></p>
+<p><strong>Wer ordnet den Raum, wenn niemand die Gesamtordnung plant?</strong> Wir greifen zwei bekannte Beispiele auf und erweitern ihre Ideen: Menschen suchen lokal nach einem besseren Ort, reagieren auf Nachbarschaften, lernen voneinander und verändern durch ihr Handeln die Bedeutung von Orten. Aus diesen Wechselwirkungen können Konzentrationen, geteilte Bewertungen und gemiedene Bereiche entstehen.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Unser Modellexperiment">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-zapopan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;1: Lomas del Centinela, Zapopan. Originalabbildung 5 aus Izquierdo, Nawyn &amp; Larson (2026), unverändert. <a href="https://www.nature.com/articles/s42949-026-00358-5#Fig5">Abbildung in der Originalpublikation</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>
-</figcaption>
-</figure>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Unser Modellexperiment
 </div>
-<section id="links-was-wurde-erfasst" class="level3">
-<h3 class="anchored" data-anchor-id="links-was-wurde-erfasst">Links · Was wurde erfasst?</h3>
+</div>
+<div class="callout-body-container callout-body">
+<p>Wir legen lokale Regeln und eine Ausgangswelt fest. <strong>Wie sich Menschen, Nutzung und Bewertungen danach räumlich verteilen, ist das Ergebnis.</strong> Es gibt keine zentrale Instanz, die einen Hotspot oder einen Angstraum zuteilt. Die Ressourcenlandschaft und die Handlungsmöglichkeiten gehören zu den gesetzten Bedingungen. <a href="https://assets.press.princeton.edu/chapters/s8277.pdf">Epstein, Kapitel 1</a></p>
+</div>
+</div>
+<section id="hill-climbing" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="hill-climbing">1 · Hill Climbing wieder aufgreifen</h2>
+<p><strong>Die Heuristik:</strong> Schaue in deine unmittelbare Nachbarschaft und gehe zu einem höheren Wert. Im Originalmodell prüfen die Agenten acht Nachbarzellen. Sie können sich an lokalen Maxima sammeln, ohne das höchste Maximum der ganzen Welt zu kennen. Mehrere Agenten dürfen dieselbe Zelle erreichen. Die Landschaft bleibt während des Laufs gleich. <a href="https://ccl.northwestern.edu/netlogo/models/HillClimbingExample">Wilensky, <em>Hill Climbing Example</em></a></p>
+<p><strong>Probiert es aus:</strong> Klickt auf <strong>setup</strong>, dann auf <strong>go</strong>. Welche Ordnung entsteht schon durch diese kurze Regel? Welche Information müsste eine Person zusätzlich haben, um ein besseres Maximum zu finden?</p>
+<div class="column-page">
+<div class="modell-rahmen">
+<div class="modell-kopf">
+<span>NetLogo · Hill Climbing Example</span><a href="modelle/hill-climbing.html" target="_blank" rel="noopener">Groß öffnen ↗</a>
+</div>
+<iframe class="modell-frame" src="modelle/hill-climbing.html" title="Interaktives Hill Climbing mit deutscher Modellbeschreibung" height="790" loading="lazy">
+</iframe>
+</div>
+</div>
+<p><a href="modelle/hill-climbing.nlogox">NetLogo-Datei</a> · <a href="https://ccl.northwestern.edu/netlogo/models/HillClimbingExample">Original und Modellbeschreibung</a></p>
+<p>Die Hügel sind hier schon vorhanden. Ein Instagram-Hotspot stellt die nächste Frage: <strong>Was geschieht, wenn Besuche und Empfehlungen die Attraktivität eines Orts erst verändern?</strong> In der Raumwelt lässt sich diese Rückkopplung zuschalten.</p>
+</section>
+<section id="segregation" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="segregation">2 · Schelling wieder aufgreifen</h2>
+<p><strong>Die Regel:</strong> Eine Person bleibt, wenn der Anteil des eigenen Typs in ihrer Nachbarschaft ausreicht. Sonst zieht sie auf einen freien Platz. Ihre Entscheidung verändert zugleich die Nachbarschaft anderer Personen. So können räumliche Trennungen entstehen, die niemand als Gesamtmuster geplant hat. <a href="https://doi.org/10.1080/0022250X.1971.9989794">Schelling 1971</a> · <a href="https://ccl.northwestern.edu/netlogo/models/Segregation">Wilensky, <em>Segregation</em></a></p>
+<p><strong>Probiert es aus:</strong> Setzt <strong>%-similar-wanted</strong> auf <strong>30</strong>, klickt <strong>setup</strong> und dann <strong>go</strong>. Vergleicht den gewünschten Anteil mit dem erreichten <strong>% similar</strong>. Wiederholt den Versuch. Der Zielort eines Umzugs wird in dieser Umsetzung zufällig gesucht; er garantiert noch keine Zufriedenheit. Die Welt hat umlaufende Ränder.</p>
+<div class="column-page">
+<div class="modell-rahmen">
+<div class="modell-kopf">
+<span>NetLogo · Segregation</span><a href="modelle/segregation.html" target="_blank" rel="noopener">Groß öffnen ↗</a>
+</div>
+<iframe class="modell-frame" src="modelle/segregation.html" title="Interaktives Schelling-Modell mit deutscher Modellbeschreibung" height="850" loading="lazy">
+</iframe>
+</div>
+</div>
+<p><a href="modelle/segregation.nlogox">NetLogo-Datei</a> · <a href="https://ccl.northwestern.edu/netlogo/models/Segregation">Original und Modellbeschreibung</a></p>
+<p>Die Typen und die gewünschte Ähnlichkeit bleiben hier fest. Personen übernehmen keine Bewertungen voneinander. Für unseren Ausbau fragen wir, wie auch die Orientierungen, auf denen Entscheidungen beruhen, im Handeln entstehen und sich verändern können.</p>
+</section>
+<section id="raumwelt" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="raumwelt">3 · Eine lernende Raumwelt</h2>
+<p>Sugarscape verbindet lokale Suche mit räumlich verteilten Ressourcen, unterschiedlichen Sichtweiten und individuellen Bedürfnissen. Dadurch beeinflussen Menschen die Möglichkeiten der anderen, auch ohne gemeinsamen Plan. Die folgende <strong>Raumwelt</strong> greift diese Ideen auf und ergänzt veränderliche Ortsbewertungen und soziale Weitergabe. Sie ist eine eigene Lehrentwicklung. <a href="https://www.brookings.edu/books/growing-artificial-societies/">Epstein &amp; Axtell 1996</a> · <a href="https://ccl.northwestern.edu/netlogo/models/Sugarscape1ImmediateGrowback">Li &amp; Wilensky, <em>Sugarscape 1</em></a></p>
+<div class="lernweg" aria-label="Rückkopplung im Modell">
+<span>Lokal entscheiden</span><span aria-hidden="true">→</span><span>Orte nutzen und bewerten</span><span aria-hidden="true">→</span><span>Voneinander lernen</span><span aria-hidden="true">→</span><span>Anders entscheiden</span>
+</div>
+<p>Die Regeln sind <strong>generisch</strong>. Ein negatives Erlebnis kann als Warnung, ein positives als Empfehlung interpretiert werden. Beide verändern dieselbe Bewertungsvariable. So lassen sich mit derselben Welt ein gemiedener Ort und ein positiv besetzter Treffpunkt untersuchen.</p>
+<section id="so-beginnt-ihr" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="so-beginnt-ihr">So beginnt ihr</h3>
+<ol type="1">
+<li>Wählt <strong>1 Suche</strong>, klickt <strong>Neu starten</strong> und beobachtet mit <strong>40 Schritte</strong> den Ausgangslauf. Alle Bewertungen beginnen bei null.</li>
+<li>Wählt die nächste Stufe. Die laufende Welt bleibt erhalten. Für einen Vergleich vom gleichen Anfang klickt ihr nach der Stufenwahl erneut <strong>Neu starten</strong>.</li>
+<li>Ab <strong>3 Erfahrung</strong> könnt ihr <strong>Erlebnis setzen</strong> wählen. Nur die gelb markierte Person bewertet ihren aktuellen Ort sofort anders. <strong>Warnung</strong> und <strong>Empfehlung</strong> ändern das Vorzeichen des nächsten Erlebnisses.</li>
+<li>Wechselt unter <strong>Ansicht</strong> zwischen Ressourcen, Nutzung, persönlicher und geteilter Bewertung. Mit <strong>Ansicht anwenden</strong> wird der Wechsel auch im pausierten Modell sichtbar.</li>
+</ol>
+<div class="column-page">
+<div class="modell-rahmen modell-hauptmodell">
+<div class="modell-kopf">
+<span>NetLogo · Raumwelt: Regeln einzeln zuschalten</span><a href="modelle/raumwelt.html" target="_blank" rel="noopener">Groß öffnen ↗</a>
+</div>
+<iframe class="modell-frame" src="modelle/raumwelt.html" title="Sugarscape-inspirierte Raumwelt mit schaltbaren Regeln und sozialem Lernen" height="1220" loading="lazy">
+</iframe>
+</div>
+</div>
+<div class="modell-legende">
+<span><i class="farbe farbe-negativ"></i>Negative Bewertung</span><span><i class="farbe farbe-positiv"></i>Positive Bewertung</span><span><i class="farbe farbe-neutral"></i>Nahezu neutral</span><span><i class="farbe farbe-person"></i>Ausgewählte Person</span>
+</div>
+<p>Alle Modelle laufen direkt im Browser. Auf schmalen Bildschirmen könnt ihr innerhalb der Modellfläche seitlich scrollen. <strong>Groß öffnen</strong> zeigt jedes Modell als eigene Seite. Im NetLogo-Tab <strong>Model Info / Info</strong> stehen Beschreibung, Ablauf und Literatur. Die ursprünglichen Beschreibungen der beiden Bibliotheksmodelle bleiben dort ebenfalls erhalten.</p>
+<p><a href="modelle/raumwelt.html" download="raumwelt.html">Raumwelt als HTML</a> · <a href="modelle/raumwelt.nlogox">NetLogo-Datei</a> · <a href="modelle/raumwelt.nls">Quellcode</a> · <a href="../../content/raumkonstruktion/modellbeschreibung.html">Vollständige Modellbeschreibung</a></p>
+</section>
+<section id="welche-regel-kommt-hinzu" class="level3">
+<h3 class="anchored" data-anchor-id="welche-regel-kommt-hinzu">Welche Regel kommt hinzu?</h3>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Kartenfeld</th>
-<th style="text-align: left;">Was wurde erfasst?</th>
+<th style="text-align: left;">Stufe</th>
+<th style="text-align: left;">Neu hinzugefügte Regel</th>
+<th style="text-align: left;">Beobachtungsfrage</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><strong>a · Nacht, oben links</strong></td>
-<td style="text-align: left;">Im abendlichen Workshop erinnerten sich Teilnehmerinnen an Bereiche, die sie nach Einbruch der Dunkelheit als gefährlich erleben und meiden.</td>
+<td style="text-align: left;"><strong>1 · Suche</strong></td>
+<td style="text-align: left;">Einen möglichst ressourcenreichen freien Ort innerhalb der Sichtweite wählen; gelegentlich zufällig erkunden.</td>
+<td style="text-align: left;">Welche Konzentrationen entstehen durch die Ausgangslandschaft?</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>b · Tag, oben rechts</strong></td>
-<td style="text-align: left;">Ein Workshop erfasste Einschätzungen für den Tag. Im Vergleich mit <strong>a</strong> erscheinen manche Wegabschnitte tagsüber als sicherer und nachts als gefährlich. Bei anderen bleibt die Einschätzung ähnlich. Die Studie diskutiert Beleuchtung und wechselnde Aktivitäten als Bedingungen dafür.</td>
+<td style="text-align: left;"><strong>2 · Ressourcen</strong></td>
+<td style="text-align: left;">Ernte verbraucht Ressourcen; sie wachsen begrenzt nach.</td>
+<td style="text-align: left;">Wie verändern Knappheit und Konkurrenz die Nutzung?</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>c · App-Meldungen, unten links</strong></td>
-<td style="text-align: left;">Über <strong>PooledPaths</strong> erfassten Bewohner:innen per Tastendruck georeferenzierte Hinweise auf ausgefallene Beleuchtung, Instandhaltungsmängel und erlebte Angstmomente.</td>
+<td style="text-align: left;"><strong>3 · Erfahrung</strong></td>
+<td style="text-align: left;">Ein Erlebnis verändert die private Bewertung einer Person. Ereignislose Besuche relativieren bekannte Bewertungen.</td>
+<td style="text-align: left;">Wie verändert sich das Verhalten nach einer eigenen Erfahrung?</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>d · GPS-Sensoren, unten rechts</strong></td>
-<td style="text-align: left;">Sieben Frauen trugen auf ihren Alltagswegen GPS-Geräte mit Alarmtaste. Bei einem Tastendruck wurden Zeitpunkt, Ort und Lichtverhältnisse aufgezeichnet. So konnten sie einen Angstmoment während des Wegs markieren.</td>
+<td style="text-align: left;"><strong>4 · Weitergabe</strong></td>
+<td style="text-align: left;">In lokalen Kontakten Ortsbewertungen übernehmen und weitergeben.</td>
+<td style="text-align: left;">Wie weit reicht eine Bewertung über die Person mit dem ursprünglichen Erlebnis hinaus?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>5 · Gemeinsame Spuren</strong></td>
+<td style="text-align: left;">Die öffentliche Ortsbewertung beim Besuch lesen und verändern.</td>
+<td style="text-align: left;">Wie unterscheiden sich persönliche Perspektive, geteilter Ruf und Nutzung?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>6 · Nutzungsfeedback</strong></td>
+<td style="text-align: left;">Bisherige Nutzung wirkt auf spätere Ortsentscheidungen zurück.</td>
+<td style="text-align: left;">Wann verstärkt positive Präsenzwirkung eine Konzentration? Wann begünstigt negative Präsenzwirkung Ausweichen?</td>
 </tr>
 </tbody>
 </table>
-<p>Die Workshops erfassen, woran sich Teilnehmerinnen beim gemeinsamen Rückblick erinnern. App und Sensoren ergänzen das durch räumlich und zeitlich verortete Beobachtungen unterwegs. <em>Low–High</em> bezeichnet in jeder kleinen Karte die Intensität der jeweils erfassten Angaben oder Spuren. In <strong>e</strong> stehen die Farben für Kombinationen von Befunden. <a href="https://www.nature.com/articles/s42949-026-00358-5#Fig5">Izquierdo et al.&nbsp;2026, Legende und Erläuterung zu Abb. 5</a></p>
+<p>Die fünf Regelschalter sind unabhängig bedienbar. Die Stufentasten wählen eine aufeinander aufbauende Kombination. <strong>Ausschalten beendet einen Lern- oder Rückkopplungsprozess; bereits gespeicherte private Bewertungen bleiben bis zum Vergessen oder Neustart erhalten.</strong></p>
 </section>
-<section id="rechts-legende-der-kombinierten-karte-e" class="level3">
-<h3 class="anchored" data-anchor-id="rechts-legende-der-kombinierten-karte-e">Rechts · Legende der kombinierten Karte e</h3>
+<section id="was-bedeutet-lernen-von-anderen" class="level3">
+<h3 class="anchored" data-anchor-id="was-bedeutet-lernen-von-anderen">Was bedeutet Lernen von anderen?</h3>
+<p>Eine Person fragt eine zufällig ausgewählte andere Person innerhalb von drei Zellen nach deren letzter Ortsnachricht. Sie nähert ihre eigene Bewertung mit der eingestellten Lernrate an. Auch eine übernommene Nachricht kann weiterwandern. Dadurch kann sie einen Ort bewerten, an dem sie selbst kein entsprechendes Erlebnis hatte.</p>
+<p>Bandura liefert den Hintergrund zur Unterscheidung eigener Erfahrung und sozialen Lernens; Axelrod untersucht an einem anderen Modell lokale soziale Beeinflussung und kollektive Muster. Unsere konkrete Nachrichtenregel ist eine eigene Modellsetzung. Eine Imitation erfolgreicher Suchstrategien ist hier nicht enthalten. <a href="https://search.worldcat.org/title/social-learning-theory/oclc/2635133">Bandura 1977</a> · <a href="https://doi.org/10.1177/0022002797041002001">Axelrod 1997</a></p>
+</section>
+</section>
+<section id="versuch" class="level2">
+<h2 class="anchored" data-anchor-id="versuch">4 · Ein kontrollierter Vergleich</h2>
+<p><strong>Erwartung vor dem Lauf:</strong> Wie viele Personen werden einen Ort nach einem einzigen negativen Erlebnis bewerten, wenn Weitergabe ausgeschaltet beziehungsweise eingeschaltet ist?</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Farbe</th>
-<th style="text-align: left;">So ist ein markierter Abschnitt zu lesen</th>
+<th style="text-align: left;">Schritt</th>
+<th style="text-align: left;">Lauf A · eigene Erfahrung</th>
+<th style="text-align: left;">Lauf B · zusätzlich Weitergabe</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><strong>Violett</strong></td>
-<td style="text-align: left;">Im Workshop als gefährlich bezeichnet und in den GPS-Aufzeichnungen häufig begangen.</td>
+<td style="text-align: left;">Anfang</td>
+<td style="text-align: left;">Stufe 3, Startwert 42, Neu starten</td>
+<td style="text-align: left;">Stufe 4, Startwert 42, Neu starten</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>Blau</strong></td>
-<td style="text-align: left;">Der Abschnitt wurde begangen. Per App oder Alarmtaste wurden dort Angstmomente festgehalten. In den gemeinsamen Gesprächen stand der Abschnitt weniger im Vordergrund.</td>
+<td style="text-align: left;">Vor dem Erlebnis</td>
+<td style="text-align: left;">Einmal <strong>40 Schritte</strong></td>
+<td style="text-align: left;">Einmal <strong>40 Schritte</strong></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>Orange</strong></td>
-<td style="text-align: left;">Im Workshop als gefährlich benannt und in der GPS-Stichprobe kaum begangen. Die Autor:innen interpretieren solche Abschnitte als gemieden und sehen darin eine Einschränkung der Mobilität. Die Tragfähigkeit dieser Deutung hängt unter anderem davon ab, ob der Abschnitt für die erfassten Wege eine plausible Alternative war.</td>
+<td style="text-align: left;">Impuls</td>
+<td style="text-align: left;"><strong>Warnung</strong>, dann <strong>Erlebnis setzen</strong></td>
+<td style="text-align: left;"><strong>Warnung</strong>, dann <strong>Erlebnis setzen</strong></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>Grau</strong></td>
-<td style="text-align: left;">Im Workshop unerwähnt und in den GPS-Aufzeichnungen ohne registrierte Bewegung. Welche Bedeutung der Abschnitt für andere Personen oder zu anderen Zeiten hat, bleibt offen.</td>
+<td style="text-align: left;">Beobachtung</td>
+<td style="text-align: left;">Viermal <strong>40 Schritte</strong>, also bis Schritt 200</td>
+<td style="text-align: left;">Viermal <strong>40 Schritte</strong>, also bis Schritt 200</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Festhalten</td>
+<td style="text-align: left;">Informierte, Bewertungen, Nutzungskarte</td>
+<td style="text-align: left;">Dieselben Größen und eine Erklärung der Unterschiede</td>
 </tr>
 </tbody>
 </table>
-<p>Quelle für die vier Kategorien ist die Legende der kombinierten Karte. <a href="https://www.nature.com/articles/s42949-026-00358-5#Fig5">Izquierdo et al.&nbsp;2026, Abb. 5e</a></p>
-</section>
-</section>
-<section id="was-lässt-sich-daraus-über-raumkonstruktion-lernen" class="level2">
-<h2 class="anchored" data-anchor-id="was-lässt-sich-daraus-über-raumkonstruktion-lernen">Was lässt sich daraus über Raumkonstruktion lernen?</h2>
+<p>Vor dem ersten Erlebnis enthalten beide Läufe keine Ortsnachricht. Nach der Zuschaltung können sich Zufallsfolgen und Kontaktgelegenheiten auseinanderentwickeln. Ein gleicher Startwert garantiert deshalb keine identischen späteren Wege. Wiederholt den Vergleich mit mehreren Startwerten. <strong>Informierte</strong> zählt Personen mit einer Bewertung des letzten Erlebnisorts von mindestens 0,10 im Betrag; die Zahl sagt nichts über die Richtigkeit der Nachricht aus.</p>
+<p>Erweitert den Versuch jeweils um <strong>eine</strong> Regel:</p>
 <ul>
-<li><strong>Die Bedeutung eines Orts ist zeitlich und situativ.</strong> Im Vergleich von <strong>a</strong> und <strong>b</strong> bleibt die räumliche Lage derselben Straßen gleich. Bedeutung und Nutzbarkeit können sich ändern, wenn es dunkel wird oder andere Aktivitäten stattfinden. Eine Untersuchung subjektiver Räume muss deshalb angeben, <em>für wen</em>, <em>wann</em> und <em>in welcher Situation</em> eine Aussage gilt. <a href="https://www.nature.com/articles/s42949-026-00358-5#Fig5">Izquierdo et al.&nbsp;2026, Abb. 5a–b</a> · <a href="https://gwb.schule.at/pluginfile.php/18412/mod_resource/content/1/Wardenga_R%C3%A4ume%20der%20Geographie.pdf#page=1">Wardenga 2002, Abschnitt I</a></li>
-<li><strong>Handlungsmöglichkeiten prägen die räumlichen Folgen einer Bewertung.</strong> Violette und orangefarbene Abschnitte wurden als gefährlich benannt. Ihre Nutzung unterscheidet sich. Am südlichsten violett markierten Punkt liegt laut Studie die einzige Bushaltestelle des Quartiers. Wer auf den Bus angewiesen ist, kann Unsicherheit erleben und die Verbindung trotzdem regelmäßig nutzen. Für unser Modell ergibt sich daraus eine eigene Entscheidung darüber, welche Ziele erreicht werden müssen, welche Alternativen verfügbar sind und wie Personen diese bewerten. <a href="https://www.nature.com/articles/s42949-026-00358-5#Fig5">Izquierdo et al.&nbsp;2026, Abb. 5e und Ergebnisse</a> · <a href="https://www.erdkunde.uni-bonn.de/article/view/2288">Werlen 1993</a></li>
-<li><strong>Erhebung und Auswertung prägen das Kartenbild.</strong> In den blauen Abschnitten treten situative Angaben hervor, die in der gemeinsamen Erinnerung weniger Gewicht hatten. Grau markiert, wo die kombinierten Daten keine Nennung und keine Bewegung ausweisen. Ein räumliches Muster hängt deshalb auch davon ab, wer wann erfasst wird und wie die einzelnen Beobachtungen zu Straßenabschnitten und Kategorien zusammengeführt werden. <a href="https://doi.org/10.1038/s42949-026-00358-5">Izquierdo et al.&nbsp;2026, Vergleich der Erhebungsmethoden</a> · <a href="https://doi.org/10.1080/00045608.2015.1117937">Kwan 2016</a></li>
+<li><strong>Gemeinsame Raumkonstruktion:</strong> Geteilte Ortsbewertung zuschalten und persönliche Perspektiven mit öffentlichen Spuren vergleichen.</li>
+<li><strong>Rückkopplung:</strong> Nutzungsfeedback mit positiver und negativer Präsenzwirkung vergleichen. Die übrigen Regeln bleiben gleich.</li>
+<li><strong>Wandel:</strong> Ein positives Erlebnis setzen oder Weitergabe beenden. Wie lange bleibt die bisherige Ordnung bestehen?</li>
+<li><strong>Ausgangslage:</strong> Den Versuch mit der Landschaft <strong>Gleich verteilt</strong> wiederholen. Welche Muster hängen schon von den Ressourcenbergen ab?</li>
 </ul>
-<p>Das Erkenntnisproblem reicht über Unsicherheit und Meidung hinaus. Wiederholte Aufenthalte können Hinweise auf <strong>Aneignungsräume</strong> geben. Für ihre Interpretation macht es einen Unterschied, ob Menschen freiwillig bleiben, dort arbeiten oder auf einen Anschluss warten. Bei <strong>Begegnungsräumen</strong> zeigt gemeinsame Anwesenheit zunächst, wo Begegnungen möglich sind. Für Aussagen über soziale Beziehungen wären weitere Beobachtungen nötig. <a href="https://www.spektrum.de/lexikon/geographie/alltaegliche-regionalisierungen/265">Werlen 2001</a> · <a href="https://doi.org/10.1080/00045608.2015.1117937">Kwan 2016</a></p>
-<blockquote class="blockquote">
-<p><strong>Was lässt sich aus beobachteten Handlungen über subjektive Räume erschließen? Welche Prozesse können das räumliche Muster hervorgebracht haben?</strong></p>
-</blockquote>
 </section>
-<section id="vom-erlebten-ort-zum-gesellschaftlich-hervorgebrachten-raum" class="level2">
-<h2 class="anchored" data-anchor-id="vom-erlebten-ort-zum-gesellschaftlich-hervorgebrachten-raum">Vom erlebten Ort zum gesellschaftlich hervorgebrachten Raum</h2>
-<p>Wardenga unterscheidet zwischen Räumen als Systemen von Lagebeziehungen, als Kategorien der Wahrnehmung und in ihrer sozialen, technischen und gesellschaftlichen Konstruiertheit. Am Beispiel Zapopan lassen sich diese Perspektiven auf denselben Weg beziehen. Seine Lage im Netz erklärt, welche Ziele er verbindet. Die Wahrnehmungsperspektive fragt, wie Personen ihn in einer konkreten Situation erleben. Die Perspektive der Konstruktion richtet den Blick darauf, wie sich die Bedeutung des Weges durch wiederholte Praktiken, Erzählungen und Entscheidungen über das Verkehrsangebot stabilisiert. <a href="https://gwb.schule.at/pluginfile.php/18412/mod_resource/content/1/Wardenga_R%C3%A4ume%20der%20Geographie.pdf#page=1">Wardenga 2002, Abschnitt I</a> · <a href="https://doi.org/10.1038/s42949-026-00358-5">Izquierdo et al.&nbsp;2026, Ergebnisse</a></p>
-<p>Werlens Geographie alltäglicher Regionalisierungen setzt bei den Praktiken an, mit denen Menschen ihre Beziehungen zu Orten organisieren. Einen Weg zu meiden, ihn nur in Begleitung zu benutzen oder den Zeitpunkt der Fahrt zu verschieben sind unterschiedliche Handlungen. Sie können dieselbe Sorge zum Ausdruck bringen und sehr unterschiedliche räumliche Spuren hinterlassen. Neuere Arbeiten zu <em>safety work</em> untersuchen, welchen Aufwand Menschen betreiben, um öffentliche Räume unter solchen Bedingungen nutzen zu können. <a href="https://www.erdkunde.uni-bonn.de/article/view/2288">Werlen 1993, S. 241–255</a> · <a href="https://www.spektrum.de/lexikon/geographie/alltaegliche-regionalisierungen/265">Werlen 2001</a> · <a href="https://doi.org/10.1080/0966369X.2026.2668336">Cape-Davenhill 2026</a></p>
-</section>
-<section id="zwei-modellierungsrichtungen" class="level2">
-<h2 class="anchored" data-anchor-id="zwei-modellierungsrichtungen">Zwei Modellierungsrichtungen</h2>
-<section id="rekonstruktion-mit-gis" class="level3">
-<h3 class="anchored" data-anchor-id="rekonstruktion-mit-gis">Rekonstruktion mit GIS</h3>
-<p>Wir beginnen bei den verfügbaren Spuren und arbeiten zur fraglichen räumlichen Struktur zurück. GPS-Daten, situative Meldungen und Workshopkarten entstehen unter unterschiedlichen Erhebungsbedingungen. Bereits die Zuordnung von GPS-Punkten zu Straßenabschnitten, die Wahl des Zeitfensters und der Umgang mit fehlenden Beobachtungen beeinflussen, welche Ordnung die Karte zeigt. Wer Abschnitte als wenig genutzt einordnet, braucht einen nachvollziehbaren Vergleichsmaßstab. Eine mögliche Referenz bilden die für dieselben Ziele verfügbaren Routen im Wegenetz. <a href="https://doi.org/10.1038/s42949-026-00358-5">Izquierdo et al.&nbsp;2026, Methoden und Abb. 5</a> · <a href="https://doi.org/10.1080/00045608.2015.1117937">Kwan 2016</a></p>
-</section>
-<section id="generative-modellierung-in-netlogo" class="level3">
-<h3 class="anchored" data-anchor-id="generative-modellierung-in-netlogo">Generative Modellierung in NetLogo</h3>
-<p>Wir gehen von konkurrierenden Annahmen über individuelle Bewertungen und Entscheidungen aus. Ein Agent kann einen Abschnitt nach einer eigenen Erfahrung anders bewerten, eine Einschätzung von anderen übernehmen oder auf die Anwesenheit weiterer Menschen reagieren. Im dritten Fall verändert eine Entscheidung zugleich die Situation für die nächsten Personen. Für den Vergleich halten wir Wegenetz und Wegeziele konstant und dokumentieren, welche Bewertungsregel sich zwischen den Läufen ändert. Das räumliche Muster entsteht aus den simulierten Handlungen über die Zeit. <a href="https://assets.press.princeton.edu/chapters/s8277.pdf">Epstein, Einleitung</a> · <a href="https://doi.org/10.18564/jasss.4259">Grimm et al.&nbsp;2020</a></p>
+<section id="einordnung" class="level2">
+<h2 class="anchored" data-anchor-id="einordnung">5 · Was wird als Raum konstruiert?</h2>
+<p>Ein Ort besitzt anfangs Ressourcen und eine Lage, aber noch keinen schlechten Ruf. Durch Erleben und Weitererzählen können mehrere Menschen ihm eine Bedeutung zuschreiben. Diese Bedeutung verändert ihre Wahl. Veränderte Nutzung wirkt wiederum auf spätere Entscheidungen zurück. Werlens handlungszentrierte Perspektive hilft, nach diesen Praktiken und ihren räumlichen Folgen zu fragen. Das Modell bildet davon nur ausgewählte Mechanismen ab. <a href="https://doi.org/10.3112/erdkunde.1993.04.01">Werlen 1993</a></p>
+<p><strong>Die Regeln und Ausgangsbedingungen werden von uns gesetzt.</strong> Das Muster entsteht durch ihre wiederholte lokale Anwendung. Agenten lernen hier Ortsbewertungen; die grundlegende Entscheidungsheuristik selbst wird während des Laufs nicht neu erfunden.</p>
+<p>Ein ähnliches Kartenbild kann durch Ressourcenverteilung, eine Warnung, Weitergabe oder Nutzungsrückkopplung entstehen. Ein erfolgreicher Lauf zeigt, dass die Regeln ein Muster erzeugen können. Welche Prozesse in einer wirklichen Situation wirken, braucht weitere Begründung. <a href="https://assets.press.princeton.edu/chapters/s8277.pdf">Epstein, Kapitel 1</a></p>
+<section id="arbeitsprodukt" class="level3">
+<h3 class="anchored" data-anchor-id="arbeitsprodukt">Arbeitsprodukt</h3>
+<p>Sichert zwei Screenshots beim selben Auswertungsschritt. Notiert Startwert, Landschaft, Anfangsparameter, Regelschalter sowie Vorzeichen und Zeitpunkt der Erlebnisse. Erklärt <strong>eine lokale Regel, eine dadurch veränderte Wechselwirkung und das entstandene räumliche Muster</strong>. Ergänzt eine Grenze der Interpretation. Die <a href="../../content/raumkonstruktion/modellbeschreibung.html">Modellbeschreibung nach ODD</a> hilft, Implementierung und Interpretation auseinanderzuhalten. <a href="https://doi.org/10.18564/jasss.4259">Grimm et al.&nbsp;2020</a></p>
 </section>
 </section>
-<section id="von-der-musterähnlichkeit-zur-evidenz" class="level2">
-<h2 class="anchored" data-anchor-id="von-der-musterähnlichkeit-zur-evidenz">Von der Musterähnlichkeit zur Evidenz</h2>
-<p>Wenn zwei Mechanismen ähnliche Karten erzeugen, vergleichen wir ihre weiteren Vorhersagen. Bei sozialer Informationsweitergabe wäre beispielsweise von Interesse, ob sich Bewertungen auch bei Menschen verändern, die den Abschnitt selbst kaum kennen. Bei der Rückkopplung über Frequentierung wäre entscheidend, ob sich die Reihenfolge von sinkender Anwesenheit, veränderten Bewertungen und späterer Routenwahl im zeitlichen Verlauf beobachten lässt. Solche Beobachtungen lassen sich unabhängig von der Karte erheben, an der wir die Simulation ausrichten. <a href="https://assets.press.princeton.edu/chapters/s8277.pdf">Epstein, Einleitung</a> · <a href="https://doi.org/10.1038/s42949-026-00358-5">Izquierdo et al.&nbsp;2026, Vergleich der Erhebungsmethoden</a></p>
-<p>Die <a href="../../content/raumkonstruktion/index.html#ablauf">Blockübersicht</a> führt von der raumtheoretischen Einordnung über die Rekonstruktion zur begleiteten Modellierung. In der Auswertung kehren wir zur Abbildung zurück und formulieren, <strong>welche Erklärung die Daten stützen und welche weitere Beobachtung zwischen konkurrierenden Mechanismen unterscheiden könnte</strong>.</p>
+<section id="literatur-mit-leseauftrag" class="level2">
+<h2 class="anchored" data-anchor-id="literatur-mit-leseauftrag">Literatur mit Leseauftrag</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Quelle</th>
+<th style="text-align: left;">Wofür lesen?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://ccl.northwestern.edu/netlogo/models/HillClimbingExample">Wilensky · Hill Climbing Example</a></td>
+<td style="text-align: left;">Nachbarschaftsregel und vorgegebene Landschaft prüfen.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://doi.org/10.1080/0022250X.1971.9989794">Schelling 1971</a> und <a href="https://ccl.northwestern.edu/netlogo/models/Segregation">Wilenskys Umsetzung</a></td>
+<td style="text-align: left;">Individuelle Schwelle, Umzugsregel und kollektives Ergebnis unterscheiden.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://www.brookings.edu/books/growing-artificial-societies/">Epstein &amp; Axtell 1996</a> und <a href="https://ccl.northwestern.edu/netlogo/models/Sugarscape1ImmediateGrowback">Sugarscape 1</a></td>
+<td style="text-align: left;">Ressourcen, Sichtweite und Bedarf als lokale Bedingungen verstehen.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://search.worldcat.org/title/social-learning-theory/oclc/2635133">Bandura 1977</a></td>
+<td style="text-align: left;">Eigene Erfahrung und Lernen über andere unterscheiden.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://doi.org/10.1177/0022002797041002001">Axelrod 1997</a></td>
+<td style="text-align: left;">Lokale Beeinflussung und kollektive Muster nachvollziehen.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://doi.org/10.3112/erdkunde.1993.04.01">Werlen 1993</a></td>
+<td style="text-align: left;">Nach Handlungen und Bedeutungen hinter räumlichen Ordnungen fragen.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://doi.org/10.18564/jasss.4259">Grimm et al.&nbsp;2020 · ODD</a></td>
+<td style="text-align: left;">Regeln, Reihenfolge und Anfangsbedingungen nachvollziehbar beschreiben.</td>
+</tr>
+</tbody>
+</table>
 
 
 </section>
@@ -619,6 +740,14 @@ Abbildung&nbsp;1: Lomas del Centinela, Zapopan. Originalabbildung 5 aus Izquierd
 </div>
 
 
+<script>
+window.addEventListener('message', event => {
+  if (!event.data || event.data.type !== 'raumwelt-height') return;
+  const frame = [...document.querySelectorAll('iframe.modell-frame')].find(el => el.contentWindow === event.source);
+  const height = Number(event.data.height);
+  if (frame && Number.isFinite(height)) frame.height = String(Math.max(650, Math.min(2400, Math.ceil(height))));
+});
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1044,6 +1173,9 @@ Abbildung&nbsp;1: Lomas del Centinela, Zapopan. Originalabbildung 5 aus Izquierd
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../../content/raumkonstruktion/modellbeschreibung.html" class="pagination-link" aria-label="Modellbeschreibung und Literatur">
+        <span class="nav-page-text">Modellbeschreibung und Literatur</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->

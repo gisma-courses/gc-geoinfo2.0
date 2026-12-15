@@ -1,0 +1,16 @@
+---
+title: "Modellbeschreibung: Raumwelt"
+subtitle: "Implementierte Regeln, ODD und Literatur"
+title-block-banner: true
+lang: de
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+
+[← Zur interaktiven Modellwerkstatt](vorlesungseinstieg.qmd#raumwelt) · [NetLogo-Datei](modelle/raumwelt.nlogox) · [Quellcode](modelle/raumwelt.nls)
+
+Diese Beschreibung wird zugleich in den **Info-Tab des NetLogo-Modells** übernommen. Sie beschreibt die ausführbare Lehrfassung und die Herkunft ihrer Ideen. Die Lernraten und Gewichte sind Setzungen für Modellexperimente.
+
+{{< include modelle/raumwelt-info.md >}}

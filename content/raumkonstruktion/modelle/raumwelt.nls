@@ -1,0 +1,247 @@
+;; Raumwelt: generisches Lehrmodell nach Ideen von Sugarscape.
+;; Eigene Erweiterung, keine Replikation von Epstein & Axtell.
+;; Beschreibung und Quellen: raumwelt-info.md / NetLogo-Tab Info.
+globals [
+  fokus ereignis-ort ereignis-person ereignis-wert ereignis-tick
+  impulse kontakte eigene-besuche protokoll ressourcen-entnommen plan-personen
+]
+patches-own [ ort kapazitaet ressourcen ruf nutzung besuche ]
+turtles-own [ wissen sicht bedarf vorrat botschaft-ort botschaft-wert ]
+
+to startup
+  setup
+end
+
+to setup
+  clear-all
+  random-seed startwert
+  set plan-personen personen
+  set ereignis-ort -1
+  set ereignis-person -1
+  set ereignis-wert 0
+  set ereignis-tick -1
+  set protokoll []
+  ask patches [
+    set ort (pxcor - min-pxcor) + world-width * (pycor - min-pycor)
+    let berg-a exp (0 - ((pxcor + 8) ^ 2 + (pycor - 6) ^ 2) / 42)
+    let berg-b exp (0 - ((pxcor - 8) ^ 2 + (pycor + 6) ^ 2) / 42)
+    set kapazitaet ifelse-value (landschaft = "Gleich verteilt") [2] [0.4 + 3.6 * max (list berg-a berg-b)]
+    set ressourcen kapazitaet
+    set ruf 0
+    set nutzung 0
+    set besuche 0
+  ]
+  ask n-of personen patches [
+    sprout 1 [
+      set shape "person"
+      set color white
+      set size 0.75
+      set wissen n-values (world-width * world-height) [0]
+      set sicht 1 + random maximale-sicht
+      set bedarf 0.15 + random-float 0.15
+      set vorrat 5 + random-float 5
+      set botschaft-ort -1
+      set botschaft-wert 0
+    ]
+  ]
+  set fokus 0
+  reset-ticks
+  notieren "Setup"
+  zeichnen
+end
+
+to go
+  if not any? turtles [stop]
+  ;; Patchprozesse zuerst, dann Agenten in zufaelliger Reihenfolge.
+  ask patches [
+    ifelse knappheit? [
+      set ressourcen min (list kapazitaet (ressourcen + nachwuchs))
+    ] [ set ressourcen kapazitaet ]
+    set nutzung nutzung * 0.97
+    if gemeinsame-spuren? [set ruf ruf * (1 - vergessen)]
+  ]
+  ask turtles [
+    ;; Vergessen wirkt nur auf privates Wissen; null bleibt null.
+    set wissen map [w -> w * (1 - vergessen)] wissen
+    set botschaft-wert botschaft-wert * (1 - vergessen)
+    bewegen
+    let aktuell [ort] of patch-here
+    ;; Ein ereignisloser Besuch relativiert eine bekannte Bewertung.
+    if eigene-erfahrung? and abs (item aktuell wissen) > 0.001 [
+      merken aktuell 0 0.04
+      set eigene-besuche eigene-besuche + 1
+    ]
+    if lernen-von-anderen? [ austauschen ]
+    if gemeinsame-spuren? [
+      let beobachtet [ruf] of patch-here
+      if abs beobachtet > 0.001 [ merken aktuell beobachtet 0.08 ]
+      let urteil item aktuell wissen
+      ask patch-here [set ruf begrenzen (0.90 * ruf + 0.10 * urteil)]
+    ]
+    let ernte min (list 0.6 [ressourcen] of patch-here)
+    if knappheit? [ask patch-here [set ressourcen ressourcen - ernte]]
+    set vorrat max (list 0 (vorrat + ernte - bedarf))
+    set ressourcen-entnommen ressourcen-entnommen + ernte
+    ask patch-here [
+      set nutzung nutzung + 1
+      set besuche besuche + 1
+    ]
+  ]
+  tick
+  zeichnen
+end
+
+to bewegen
+  ;; Wie in Sugarscape: horizontale/vertikale Sicht, keine Diagonalen.
+  let offsets []
+  foreach (range 1 (sicht + 1)) [d ->
+    set offsets sentence offsets (list (list d 0) (list (0 - d) 0) (list 0 d) (list 0 (0 - d)))
+  ]
+  let frei (patches at-points offsets) with [not any? turtles-here]
+  let kandidaten (patch-set patch-here frei)
+  ifelse random-float 100 < erkundung [
+    move-to one-of kandidaten
+  ] [
+    let agent self
+    let beste kandidaten with-max [ [nutzen myself] of agent ]
+    ;; Bei gleichem Nutzen kuerzester Sprung; weitere Gleichstaende zufaellig.
+    move-to min-one-of beste [distance agent]
+  ]
+end
+
+to-report nutzen [ziel]
+  let grund [ressourcen] of ziel / 4
+  let privat item ([ort] of ziel) wissen
+  let oeffentlich ifelse-value gemeinsame-spuren? [[ruf] of ziel] [0]
+  let spur ifelse-value nutzungsfeedback? [praesenz * ln (1 + [nutzung] of ziel)] [0]
+  report grund + bewertungsgewicht * (privat + oeffentlich) + spur
+end
+
+to merken [stelle wert rate]
+  let alt item stelle wissen
+  set wissen replace-item stelle wissen (begrenzen ((1 - rate) * alt + rate * wert))
+end
+
+to austauschen
+  let partner one-of other turtles in-radius 3
+  if partner = nobody [stop]
+  let stelle [botschaft-ort] of partner
+  let wert [botschaft-wert] of partner
+  if stelle >= 0 and abs wert > 0.01 [
+    merken stelle wert lernrate
+    ;; Empfangene Nachrichten koennen bei spaeteren Kontakten weiterwandern.
+    set botschaft-ort stelle
+    set botschaft-wert item stelle wissen
+    set kontakte kontakte + 1
+  ]
+end
+
+to erlebnis
+  if not eigene-erfahrung? [
+    user-message "Schaltet zuerst Eigene Erfahrung ein. Ein Erlebnis veraendert die Bewertung genau einer Person."
+    stop
+  ]
+  let person turtle fokus
+  if person = nobody [stop]
+  set ereignis-person fokus
+  set ereignis-ort [ort] of [patch-here] of person
+  set ereignis-wert impuls
+  set ereignis-tick ticks
+  ask person [
+    ;; Nur die eigene Bewertung des aktuellen Ortes aendert sich sofort.
+    merken ereignis-ort impuls 1
+    set botschaft-ort ereignis-ort
+    set botschaft-wert impuls
+  ]
+  set impulse impulse + 1
+  notieren (word "Erlebnis Person " fokus " Ort " ereignis-ort " Wert " impuls)
+  zeichnen
+end
+
+to andere-person
+  if any? turtles [set fokus [who] of one-of turtles]
+  zeichnen
+end
+
+to warnung
+  set impuls -1
+  notieren "Szenario Warnung: naechstes Erlebnis -1"
+end
+
+to empfehlung
+  set impuls 1
+  notieren "Szenario Empfehlung: naechstes Erlebnis +1"
+end
+
+to stufe [nummer]
+  set knappheit? nummer >= 2
+  set eigene-erfahrung? nummer >= 3
+  set lernen-von-anderen? nummer >= 4
+  set gemeinsame-spuren? nummer >= 5
+  set nutzungsfeedback? nummer >= 6
+  notieren (word "Stufe " nummer " (Welt und Erinnerungen bleiben erhalten)")
+  zeichnen
+end
+
+to notieren [text]
+  set protokoll lput (list ticks text knappheit? eigene-erfahrung? lernen-von-anderen? gemeinsame-spuren? nutzungsfeedback?) protokoll
+end
+
+to-report begrenzen [wert]
+  report max (list -1 min (list 1 wert))
+end
+
+to-report ereignis-patch
+  if ereignis-ort < 0 [report nobody]
+  report patch (min-pxcor + ereignis-ort mod world-width) (min-pycor + floor (ereignis-ort / world-width))
+end
+
+to-report informierte
+  if ereignis-ort < 0 [report 0]
+  report count turtles with [abs (item ereignis-ort wissen) >= 0.1]
+end
+
+to-report private-bewertung
+  if ereignis-ort < 0 [report 0]
+  report mean [item ereignis-ort wissen] of turtles
+end
+
+to-report geteilter-ruf
+  if ereignis-ort < 0 [report 0]
+  report [ruf] of ereignis-patch
+end
+
+to-report aktuelle-nutzung
+  if ereignis-ort < 0 [report 0]
+  report [nutzung] of ereignis-patch
+end
+
+to zeichnen
+  let person turtle fokus
+  ask patches [
+    if ansicht = "Ressourcen" [set pcolor scale-color green ressourcen 0 4.5]
+    if ansicht = "Nutzung" [set pcolor scale-color violet nutzung 0 15]
+    if ansicht = "Geteilte Bewertung" [set pcolor bewertungsfarbe ruf]
+    if ansicht = "Persoenliche Bewertung" [
+      set pcolor ifelse-value (person = nobody) [gray + 3] [bewertungsfarbe (item ort [wissen] of person)]
+    ]
+    set plabel ""
+  ]
+  if ereignis-ort >= 0 [ask ereignis-patch [set plabel "!" set plabel-color white]]
+  ask turtles [
+    set color ifelse-value (who = fokus) [yellow] [white]
+    set size ifelse-value (who = fokus) [1.35] [0.65]
+  ]
+end
+
+to-report bewertungsfarbe [wert]
+  if abs wert < 0.02 [report gray + 3]
+  if wert < 0 [report scale-color red (abs wert) 0 1.2]
+  report scale-color blue wert 0 1.2
+end
+
+to-report bilanz-ok?
+  report count turtles = plan-personen and
+    all? patches [count turtles-here <= 1 and ressourcen >= -0.000001 and ressourcen <= kapazitaet + 0.000001 and abs ruf <= 1.000001] and
+    all? turtles [vorrat >= 0 and length wissen = world-width * world-height and min wissen >= -1.000001 and max wissen <= 1.000001]
+end

@@ -17,6 +17,9 @@ project:
     - content/gruenzugang/resume.qmd
     - content/raumkonstruktion/index.qmd
     - content/raumkonstruktion/vorlesungseinstieg.qmd
+    - content/raumkonstruktion/modellbeschreibung.qmd
+  resources:
+    - content/raumkonstruktion/modelle/**
 
 website:
   favicon: images/logo.png
@@ -155,7 +158,9 @@ website:
             - href: content/raumkonstruktion/index.qmd
               text: "Überblick"
             - href: content/raumkonstruktion/vorlesungseinstieg.qmd
-              text: "Vorlesungseinstieg"
+              text: "Modelle: Aus Regeln werden Räume"
+            - href: content/raumkonstruktion/modellbeschreibung.qmd
+              text: "Modellbeschreibung und Literatur"
 
         # - text: "---"
         # - section: "Reader Projektarbeit "

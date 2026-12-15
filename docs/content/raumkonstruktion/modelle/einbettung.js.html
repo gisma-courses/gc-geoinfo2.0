@@ -1,0 +1,8 @@
+<script>
+window.addEventListener('message', event => {
+  if (!event.data || event.data.type !== 'raumwelt-height') return;
+  const frame = [...document.querySelectorAll('iframe.modell-frame')].find(el => el.contentWindow === event.source);
+  const height = Number(event.data.height);
+  if (frame && Number.isFinite(height)) frame.height = String(Math.max(650, Math.min(2400, Math.ceil(height))));
+});
+</script>
