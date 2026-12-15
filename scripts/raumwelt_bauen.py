@@ -73,7 +73,7 @@ def build():
         ("Mittlerer Vorrat", "mean [vorrat] of turtles", 2),
     ]):
         monitor(790, 279 + i * 64, 225, label, expr, prec)
-    monitor(250, 650, 168, "Privat am Erlebnisort", "private-bewertung")
+    monitor(250, 650, 168, "Urteil der gelben Person", "urteil-fokus")
     monitor(430, 650, 168, "Geteilt am Erlebnisort", "geteilter-ruf")
     monitor(610, 650, 168, "Nutzung am Erlebnisort", "aktuelle-nutzung")
     monitor(790, 650, 225, "Bilanz / Grenzen stimmen?", "bilanz-ok?", 0)
@@ -89,9 +89,13 @@ def build():
             ET.SubElement(pen, "update").text = command
 
     plot(250, 720, 375, "Bewertung des letzten Erlebnisorts", -1, 1,
-         [("privat", -13345367, "plot private-bewertung"), ("geteilt", -2674135, "plot geteilter-ruf")])
+         [("gelbe Person", -1184463, "plot urteil-fokus"), ("privates Mittel", -13345367, "plot private-bewertung"), ("geteilt", -2674135, "plot geteilter-ruf")])
     plot(640, 720, 375, "Verbreitung und Nutzung", 0, 100,
          [("Informierte", -10899396, "plot informierte"), ("Nutzung", -8630108, "plot aktuelle-nutzung")])
+    plot(250, 945, 765, "Urteile aller Personen zum letzten Erlebnisort", 0, 100,
+         [("negativ", -2674135, "plot ifelse-value (ereignis-ort < 0) [0] [count turtles with [item ereignis-ort wissen <= -0.1]]"),
+          ("nahe null", -7500403, "plot ifelse-value (ereignis-ort < 0) [count turtles] [count turtles with [abs (item ereignis-ort wissen) < 0.1]]"),
+          ("positiv", -13345367, "plot ifelse-value (ereignis-ort < 0) [0] [count turtles with [item ereignis-ort wissen >= 0.1]]")])
     ET.SubElement(model, "info").text = (MODELS / "raumwelt-info.md").read_text()
     shapes = ET.SubElement(model, "turtleShapes")
     for name in ["default", "person"]:

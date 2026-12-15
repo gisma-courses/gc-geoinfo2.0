@@ -6,7 +6,8 @@ globals [
   impulse kontakte eigene-besuche protokoll ressourcen-entnommen plan-personen
 ]
 patches-own [ ort kapazitaet ressourcen ruf nutzung besuche ]
-turtles-own [ wissen sicht bedarf vorrat botschaft-ort botschaft-wert ]
+directed-link-breed [nachrichten nachricht]
+turtles-own [ wissen bekannte-orte sicht bedarf vorrat botschaft-ort botschaft-wert ]
 
 to startup
   setup
@@ -37,6 +38,7 @@ to setup
       set color white
       set size 0.75
       set wissen n-values (world-width * world-height) [0]
+      set bekannte-orte []
       set sicht 1 + random maximale-sicht
       set bedarf 0.15 + random-float 0.15
       set vorrat 5 + random-float 5
@@ -52,6 +54,7 @@ end
 
 to go
   if not any? turtles [stop]
+  clear-links
   ;; Patchprozesse zuerst, dann Agenten in zufaelliger Reihenfolge.
   ask patches [
     ifelse knappheit? [
@@ -118,12 +121,23 @@ to-report nutzen [ziel]
 end
 
 to merken [stelle wert rate]
+  if rate <= 0 [stop]
   let alt item stelle wissen
-  set wissen replace-item stelle wissen (begrenzen ((1 - rate) * alt + rate * wert))
+  ;; Fehlendes Wissen ist keine unabhaengige neutrale Gegenerfahrung.
+  ifelse member? stelle bekannte-orte [
+    set wissen replace-item stelle wissen (begrenzen ((1 - rate) * alt + rate * wert))
+  ] [
+    set bekannte-orte lput stelle bekannte-orte
+    set wissen replace-item stelle wissen (begrenzen wert)
+  ]
+  if botschaft-ort = stelle [set botschaft-wert item stelle wissen]
 end
 
 to austauschen
-  let partner one-of other turtles in-radius 3
+  if lernrate <= 0 [stop]
+  let nachbarn other turtles in-radius 3
+  if not any? nachbarn with [botschaft-ort >= 0 and abs botschaft-wert > 0.01] [stop]
+  let partner one-of nachbarn
   if partner = nobody [stop]
   let stelle [botschaft-ort] of partner
   let wert [botschaft-wert] of partner
@@ -133,6 +147,10 @@ to austauschen
     set botschaft-ort stelle
     set botschaft-wert item stelle wissen
     set kontakte kontakte + 1
+    create-nachricht-from partner [
+      set color ifelse-value (wert < 0) [red + 1] [blue + 1]
+      set thickness 0.12
+    ]
   ]
 end
 
@@ -154,12 +172,13 @@ to erlebnis
     set botschaft-wert impuls
   ]
   set impulse impulse + 1
+  set ansicht "Persoenliche Bewertung"
   notieren (word "Erlebnis Person " fokus " Ort " ereignis-ort " Wert " impuls)
   zeichnen
 end
 
 to andere-person
-  if any? turtles [set fokus [who] of one-of turtles]
+  if any? turtles with [who != fokus] [set fokus [who] of one-of turtles with [who != fokus]]
   zeichnen
 end
 
@@ -179,6 +198,10 @@ to stufe [nummer]
   set lernen-von-anderen? nummer >= 4
   set gemeinsame-spuren? nummer >= 5
   set nutzungsfeedback? nummer >= 6
+  if nummer <= 2 [set ansicht "Ressourcen"]
+  if nummer = 3 or nummer = 4 [set ansicht "Persoenliche Bewertung"]
+  if nummer = 5 [set ansicht "Geteilte Bewertung"]
+  if nummer = 6 [set ansicht "Nutzung"]
   notieren (word "Stufe " nummer " (Welt und Erinnerungen bleiben erhalten)")
   zeichnen
 end
@@ -206,6 +229,11 @@ to-report private-bewertung
   report mean [item ereignis-ort wissen] of turtles
 end
 
+to-report urteil-fokus
+  if ereignis-ort < 0 [report 0]
+  report [item ereignis-ort wissen] of turtle fokus
+end
+
 to-report geteilter-ruf
   if ereignis-ort < 0 [report 0]
   report [ruf] of ereignis-patch
@@ -229,7 +257,13 @@ to zeichnen
   ]
   if ereignis-ort >= 0 [ask ereignis-patch [set plabel "!" set plabel-color white]]
   ask turtles [
-    set color ifelse-value (who = fokus) [yellow] [white]
+    set color white
+    if ereignis-ort >= 0 [
+      let wert item ereignis-ort wissen
+      if wert <= -0.1 [set color red + 1]
+      if wert >= 0.1 [set color blue + 1]
+    ]
+    if who = fokus [set color yellow]
     set size ifelse-value (who = fokus) [1.35] [0.65]
   ]
 end

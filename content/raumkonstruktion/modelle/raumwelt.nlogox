@@ -8,7 +8,8 @@ globals [
   impulse kontakte eigene-besuche protokoll ressourcen-entnommen plan-personen
 ]
 patches-own [ ort kapazitaet ressourcen ruf nutzung besuche ]
-turtles-own [ wissen sicht bedarf vorrat botschaft-ort botschaft-wert ]
+directed-link-breed [nachrichten nachricht]
+turtles-own [ wissen bekannte-orte sicht bedarf vorrat botschaft-ort botschaft-wert ]
 
 to startup
   setup
@@ -39,6 +40,7 @@ to setup
       set color white
       set size 0.75
       set wissen n-values (world-width * world-height) [0]
+      set bekannte-orte []
       set sicht 1 + random maximale-sicht
       set bedarf 0.15 + random-float 0.15
       set vorrat 5 + random-float 5
@@ -54,6 +56,7 @@ end
 
 to go
   if not any? turtles [stop]
+  clear-links
   ;; Patchprozesse zuerst, dann Agenten in zufaelliger Reihenfolge.
   ask patches [
     ifelse knappheit? [
@@ -120,12 +123,23 @@ to-report nutzen [ziel]
 end
 
 to merken [stelle wert rate]
+  if rate <= 0 [stop]
   let alt item stelle wissen
-  set wissen replace-item stelle wissen (begrenzen ((1 - rate) * alt + rate * wert))
+  ;; Fehlendes Wissen ist keine unabhaengige neutrale Gegenerfahrung.
+  ifelse member? stelle bekannte-orte [
+    set wissen replace-item stelle wissen (begrenzen ((1 - rate) * alt + rate * wert))
+  ] [
+    set bekannte-orte lput stelle bekannte-orte
+    set wissen replace-item stelle wissen (begrenzen wert)
+  ]
+  if botschaft-ort = stelle [set botschaft-wert item stelle wissen]
 end
 
 to austauschen
-  let partner one-of other turtles in-radius 3
+  if lernrate <= 0 [stop]
+  let nachbarn other turtles in-radius 3
+  if not any? nachbarn with [botschaft-ort >= 0 and abs botschaft-wert > 0.01] [stop]
+  let partner one-of nachbarn
   if partner = nobody [stop]
   let stelle [botschaft-ort] of partner
   let wert [botschaft-wert] of partner
@@ -135,6 +149,10 @@ to austauschen
     set botschaft-ort stelle
     set botschaft-wert item stelle wissen
     set kontakte kontakte + 1
+    create-nachricht-from partner [
+      set color ifelse-value (wert < 0) [red + 1] [blue + 1]
+      set thickness 0.12
+    ]
   ]
 end
 
@@ -156,12 +174,13 @@ to erlebnis
     set botschaft-wert impuls
   ]
   set impulse impulse + 1
+  set ansicht "Persoenliche Bewertung"
   notieren (word "Erlebnis Person " fokus " Ort " ereignis-ort " Wert " impuls)
   zeichnen
 end
 
 to andere-person
-  if any? turtles [set fokus [who] of one-of turtles]
+  if any? turtles with [who != fokus] [set fokus [who] of one-of turtles with [who != fokus]]
   zeichnen
 end
 
@@ -181,6 +200,10 @@ to stufe [nummer]
   set lernen-von-anderen? nummer >= 4
   set gemeinsame-spuren? nummer >= 5
   set nutzungsfeedback? nummer >= 6
+  if nummer <= 2 [set ansicht "Ressourcen"]
+  if nummer = 3 or nummer = 4 [set ansicht "Persoenliche Bewertung"]
+  if nummer = 5 [set ansicht "Geteilte Bewertung"]
+  if nummer = 6 [set ansicht "Nutzung"]
   notieren (word "Stufe " nummer " (Welt und Erinnerungen bleiben erhalten)")
   zeichnen
 end
@@ -208,6 +231,11 @@ to-report private-bewertung
   report mean [item ereignis-ort wissen] of turtles
 end
 
+to-report urteil-fokus
+  if ereignis-ort < 0 [report 0]
+  report [item ereignis-ort wissen] of turtle fokus
+end
+
 to-report geteilter-ruf
   if ereignis-ort < 0 [report 0]
   report [ruf] of ereignis-patch
@@ -231,7 +259,13 @@ to zeichnen
   ]
   if ereignis-ort >= 0 [ask ereignis-patch [set plabel "!" set plabel-color white]]
   ask turtles [
-    set color ifelse-value (who = fokus) [yellow] [white]
+    set color white
+    if ereignis-ort >= 0 [
+      let wert item ereignis-ort wissen
+      if wert <= -0.1 [set color red + 1]
+      if wert >= 0.1 [set color blue + 1]
+    ]
+    if who = fokus [set color yellow]
     set size ifelse-value (who = fokus) [1.35] [0.65]
   ]
 end
@@ -295,14 +329,18 @@ end
     <monitor x="790" y="407" width="225" height="56" display="Gesetzte Erlebnisse" fontSize="12" precision="0"><![CDATA[impulse]]></monitor>
     <monitor x="790" y="471" width="225" height="56" display="Nachrichten uebernommen" fontSize="12" precision="0"><![CDATA[kontakte]]></monitor>
     <monitor x="790" y="535" width="225" height="56" display="Mittlerer Vorrat" fontSize="12" precision="2"><![CDATA[mean [vorrat] of turtles]]></monitor>
-    <monitor x="250" y="650" width="168" height="56" display="Privat am Erlebnisort" fontSize="12" precision="2"><![CDATA[private-bewertung]]></monitor>
+    <monitor x="250" y="650" width="168" height="56" display="Urteil der gelben Person" fontSize="12" precision="2"><![CDATA[urteil-fokus]]></monitor>
     <monitor x="430" y="650" width="168" height="56" display="Geteilt am Erlebnisort" fontSize="12" precision="2"><![CDATA[geteilter-ruf]]></monitor>
     <monitor x="610" y="650" width="168" height="56" display="Nutzung am Erlebnisort" fontSize="12" precision="2"><![CDATA[aktuelle-nutzung]]></monitor>
     <monitor x="790" y="650" width="225" height="56" display="Bilanz / Grenzen stimmen?" fontSize="12" precision="0"><![CDATA[bilanz-ok?]]></monitor>
     <plot x="250" y="720" width="375" height="210" display="Bewertung des letzten Erlebnisorts" xAxis="Schritte" yAxis="Wert" xMin="0" xMax="100" yMin="-1" yMax="1" autoPlotX="true" autoPlotY="true" legend="true">
       <setup />
       <update />
-      <pen display="privat" interval="1.0" mode="0" color="-13345367" legend="true">
+      <pen display="gelbe Person" interval="1.0" mode="0" color="-1184463" legend="true">
+        <setup />
+        <update><![CDATA[plot urteil-fokus]]></update>
+      </pen>
+      <pen display="privates Mittel" interval="1.0" mode="0" color="-13345367" legend="true">
         <setup />
         <update><![CDATA[plot private-bewertung]]></update>
       </pen>
@@ -323,6 +361,22 @@ end
         <update><![CDATA[plot aktuelle-nutzung]]></update>
       </pen>
     </plot>
+    <plot x="250" y="945" width="765" height="210" display="Urteile aller Personen zum letzten Erlebnisort" xAxis="Schritte" yAxis="Wert" xMin="0" xMax="100" yMin="0" yMax="100" autoPlotX="true" autoPlotY="true" legend="true">
+      <setup />
+      <update />
+      <pen display="negativ" interval="1.0" mode="0" color="-2674135" legend="true">
+        <setup />
+        <update><![CDATA[plot ifelse-value (ereignis-ort < 0) [0] [count turtles with [item ereignis-ort wissen <= -0.1]]]]></update>
+      </pen>
+      <pen display="nahe null" interval="1.0" mode="0" color="-7500403" legend="true">
+        <setup />
+        <update><![CDATA[plot ifelse-value (ereignis-ort < 0) [count turtles] [count turtles with [abs (item ereignis-ort wissen) < 0.1]]]]></update>
+      </pen>
+      <pen display="positiv" interval="1.0" mode="0" color="-13345367" legend="true">
+        <setup />
+        <update><![CDATA[plot ifelse-value (ereignis-ort < 0) [0] [count turtles with [item ereignis-ort wissen >= 0.1]]]]></update>
+      </pen>
+    </plot>
   </widgets>
   <info><![CDATA[## WAS UNTERSUCHEN WIR?
 
@@ -341,6 +395,8 @@ Ressourcenlandschaft, Entscheidungsregel und Kontaktmoeglichkeiten sind vom Mode
 
 Die sechs Schaltflaechen waehlen aufeinander aufbauende Regeln; alle fuenf Schalter sind auch einzeln bedienbar. Eine Stufenwahl setzt die laufende Welt und Erinnerungen **nicht** zurueck. **Neu starten** erzeugt mit dem gewaehlten Startwert dieselbe Ausgangswelt und loescht Erinnerungen, Erlebnisse, Kurven und Nutzung. Fuer einen kontrollierten Vergleich setzt ihr vor jedem Lauf die gewuenschten Regeln und startet neu. Beendet den vorherigen Lauf mit Start / Stopp.
 
+Bei einer Stufenwahl wird auch eine passende Ansicht eingestellt. Ein gesetztes Erlebnis schaltet auf die persoenliche Perspektive. Die Ansicht kann danach frei gewechselt werden.
+
 Die Anfangsparameter **Personen**, **Max. Sicht**, **Landschaft** und **Startwert** werden mit Neu starten wirksam. Die uebrigen Parameter und Schalter koennen waehrend eines Laufs geaendert werden. Ueber **Ansicht anwenden** aktualisiert ihr die Kartendarstellung auch bei pausiertem Modell. **Andere Person** waehlt zufaellig eine andere Beobachtungsperspektive; das veraendert keine Erinnerung und keine Ortsbewertung.
 
 ## MODELLBESCHREIBUNG NACH ODD
@@ -355,16 +411,16 @@ Die Welt besteht aus 31 x 31 Zellen mit offenen Raendern. Eine Zelle kann hoechs
 
 Personen besitzen fuer jede Zelle eine private Bewertung zwischen -1 und +1, eine individuelle Sichtweite, einen Bedarf, einen Ressourcenvorrat und eine zuletzt erhaltene bzw. selbst erzeugte Nachricht ueber einen Ort. Die Sichtweite wird gleichverteilt zwischen 1 und dem eingestellten Maximum gezogen; der Bedarf gleichverteilt zwischen 0,15 und 0,30. Der Anfangsvorrat liegt gleichverteilt zwischen 5 und 10. Das Personenmaximum bleibt weit unter der Zahl verfuegbarer Zellen.
 
-Die Ansicht **Persoenliche Bewertung** zeigt das Wissen der gelb markierten Person. **Geteilte Bewertung** zeigt die oeffentliche Spur. Rot bedeutet negative, Blau positive und Grau nahezu neutrale Bewertung. **Ressourcen** zeigt aktuelle Ressourcen in Gruen, **Nutzung** abklingende Besuche in Violett. Das Ausrufezeichen markiert den Ort des letzten gesetzten Erlebnisses. Unterschiedliche Ansichten sind unterschiedliche Variablen derselben Welt.
+Die Ansicht **Persoenliche Bewertung** zeigt das Wissen der gelb markierten Person. Personen sind rot, wenn sie den letzten Erlebnisort negativ (<= -0,10) bewerten, und blau bei positiver Bewertung (>= +0,10). Unterhalb dieser Schwellen bleiben sie weiss; Gelb markiert unabhaengig vom Urteil die ausgewaehlte Person. Diese Personenfarben beziehen sich immer auf den letzten Erlebnisort, auch wenn der Kartenhintergrund andere Variablen zeigt. Gerichtete rote oder blaue Linien verbinden bei einer tatsaechlichen Weitergabe die sendende mit der empfangenden Person; sie bleiben fuer einen Tick sichtbar. Die Grafik **Urteile aller Personen** zeigt die Anzahlen negativer, nahezu neutraler und positiver Bewertungen dieses Orts. Die Kurve **gelbe Person** zeigt deren einzelnes Urteil, **privates Mittel** den Mittelwert aller Personen. **Geteilte Bewertung** zeigt die oeffentliche Spur. Rot bedeutet negative, Blau positive und Grau nahezu neutrale Bewertung. **Ressourcen** zeigt aktuelle Ressourcen in Gruen, **Nutzung** abklingende Besuche in Violett. Das Ausrufezeichen markiert den Ort des letzten gesetzten Erlebnisses. Unterschiedliche Ansichten sind unterschiedliche Variablen derselben Welt.
 
 ### 3. Prozessuebersicht und Reihenfolge
 
-Je Tick wachsen zunaechst Ressourcen nach; Nutzungsspuren klingen um 3 Prozent ab. Bei aktivierten gemeinsamen Spuren klingt auch die oeffentliche Bewertung mit dem eingestellten Vergessensanteil ab. Danach handeln alle Personen einmal in zufaelliger Reihenfolge:
+Zu Beginn jedes Ticks werden die Kontaktlinien des vorigen Schritts entfernt. Dann wachsen Ressourcen nach; Nutzungsspuren klingen um 3 Prozent ab. Bei aktivierten gemeinsamen Spuren klingt auch die oeffentliche Bewertung mit dem eingestellten Vergessensanteil ab. Danach handeln alle Personen einmal in zufaelliger Reihenfolge:
 
 1. Private Bewertungen und der Wert ihrer letzten Nachricht klingen mit dem Vergessensanteil ab.
 2. Die Person waehlt einen freien Ort innerhalb ihrer horizontalen und vertikalen Sichtweite oder bleibt stehen. Bei Gleichstand wird der kuerzeste Sprung gewaehlt, bei erneutem Gleichstand zufaellig. Mit der eingestellten Erkundungswahrscheinlichkeit wird ein zufaelliger Kandidat gewaehlt.
 3. Bei eigener Erfahrung schwaecht ein ereignisloser Besuch die private Bewertung des besuchten Orts um 4 Prozent ab.
-4. Bei sozialem Lernen wird eine zufaellig ausgewaehlte andere Person innerhalb von drei Zellen befragt. Existiert eine Nachricht mit Betrag ueber 0,01, wird die Bewertung dieses Orts mit der Lernrate aktualisiert. Auch empfangene Nachrichten koennen weitergegeben werden. Es gibt keine Fernuebertragung und keine globale Wissensliste.
+4. Bei sozialem Lernen wird eine zufaellig ausgewaehlte andere Person innerhalb von drei Zellen befragt. Ohne irgendeine aktuelle Nachricht in dieser Nachbarschaft entfaellt die Kontaktwahl. Existiert bei der ausgewaehlten Person eine Nachricht mit Betrag ueber 0,01, wird ein bisher unbekanntes Urteil zunaechst uebernommen. Bei bereits bekanntem Ort wird es mit der Lernrate angeglichen. Die Lernrate null schaltet Uebernahme und Weitergabe aus. Auch empfangene Nachrichten koennen weitergegeben werden. Es gibt keine Fernuebertragung und keine globale Wissensliste.
 5. Bei gemeinsamen Spuren lernt die Person mit Rate 0,08 aus der Bewertung ihrer aktuellen Zelle. Danach passt sie deren oeffentliche Bewertung mit Rate 0,10 an ihre eigene Bewertung an.
 6. Die Person erntet bis zu 0,6 Ressourceneinheiten, bezahlt ihren individuellen Bedarf und hinterlaesst einen Besuch.
 
@@ -388,7 +444,7 @@ Eingaben sind die sichtbaren Parameter, die fuenf Regelschalter und ausdruecklic
 
 **Ortswahl:** Nutzen = aktuelle Ressourcen / 4 + Bewertungsgewicht x (private Bewertung + aktive oeffentliche Bewertung) + aktives Nutzungsfeedback. Nutzungsfeedback = Praesenzwirkung x ln(1 + Nutzungsintensitaet). Ohne aktiven Schalter ist der entsprechende Term null. Die Gewichtung ist eine transparente Setzung des Lehrmodells.
 
-**Bewertungslernen:** neuer Wert = (1 - Lernrate) x alter Wert + Lernrate x Nachricht. Alle Bewertungen werden auf [-1, +1] begrenzt. Werte werden beim Vergessen mit (1 - Vergessensanteil) multipliziert. Ein ereignisloser Besuch ist die eigene Beobachtung 0 mit Rate 0,04. Er bedeutet im Modell eine allmaehliche Relativierung, keinen empirischen Nachweis von Sicherheit.
+**Bewertungslernen:** Jede Person fuehrt neben den Werten eine Liste bekannter Orte. Eine erste Information wird bei positiver Lernrate uebernommen; fehlendes Wissen wird nicht als unabhaengige neutrale Gegenerfahrung gewertet. Fuer einen bereits bekannten Ort gilt: neuer Wert = (1 - Lernrate) x alter Wert + Lernrate x Nachricht. Alle Bewertungen werden auf [-1, +1] begrenzt. Werte werden beim Vergessen mit (1 - Vergessensanteil) multipliziert. Ein ereignisloser Besuch ist die eigene Beobachtung 0 mit Rate 0,04. Er bedeutet im Modell eine allmaehliche Relativierung, keinen empirischen Nachweis von Sicherheit.
 
 **Ressourcen:** Mit Knappheit wachsen je Tick hoechstens die eingestellten Einheiten bis zur Zellkapazitaet nach. Die Ernte reduziert die Ressource. Ohne Knappheit wird die Zelle je Tick voll aufgefuellt und die Ernte nicht abgezogen. Die Ernte erhoeht den privaten Vorrat, der Bedarf senkt ihn. Null wird als untere Grenze gesetzt.
 

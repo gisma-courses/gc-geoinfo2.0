@@ -15,6 +15,8 @@ Ressourcenlandschaft, Entscheidungsregel und Kontaktmoeglichkeiten sind vom Mode
 
 Die sechs Schaltflaechen waehlen aufeinander aufbauende Regeln; alle fuenf Schalter sind auch einzeln bedienbar. Eine Stufenwahl setzt die laufende Welt und Erinnerungen **nicht** zurueck. **Neu starten** erzeugt mit dem gewaehlten Startwert dieselbe Ausgangswelt und loescht Erinnerungen, Erlebnisse, Kurven und Nutzung. Fuer einen kontrollierten Vergleich setzt ihr vor jedem Lauf die gewuenschten Regeln und startet neu. Beendet den vorherigen Lauf mit Start / Stopp.
 
+Bei einer Stufenwahl wird auch eine passende Ansicht eingestellt. Ein gesetztes Erlebnis schaltet auf die persoenliche Perspektive. Die Ansicht kann danach frei gewechselt werden.
+
 Die Anfangsparameter **Personen**, **Max. Sicht**, **Landschaft** und **Startwert** werden mit Neu starten wirksam. Die uebrigen Parameter und Schalter koennen waehrend eines Laufs geaendert werden. Ueber **Ansicht anwenden** aktualisiert ihr die Kartendarstellung auch bei pausiertem Modell. **Andere Person** waehlt zufaellig eine andere Beobachtungsperspektive; das veraendert keine Erinnerung und keine Ortsbewertung.
 
 ## MODELLBESCHREIBUNG NACH ODD
@@ -29,16 +31,16 @@ Die Welt besteht aus 31 x 31 Zellen mit offenen Raendern. Eine Zelle kann hoechs
 
 Personen besitzen fuer jede Zelle eine private Bewertung zwischen -1 und +1, eine individuelle Sichtweite, einen Bedarf, einen Ressourcenvorrat und eine zuletzt erhaltene bzw. selbst erzeugte Nachricht ueber einen Ort. Die Sichtweite wird gleichverteilt zwischen 1 und dem eingestellten Maximum gezogen; der Bedarf gleichverteilt zwischen 0,15 und 0,30. Der Anfangsvorrat liegt gleichverteilt zwischen 5 und 10. Das Personenmaximum bleibt weit unter der Zahl verfuegbarer Zellen.
 
-Die Ansicht **Persoenliche Bewertung** zeigt das Wissen der gelb markierten Person. **Geteilte Bewertung** zeigt die oeffentliche Spur. Rot bedeutet negative, Blau positive und Grau nahezu neutrale Bewertung. **Ressourcen** zeigt aktuelle Ressourcen in Gruen, **Nutzung** abklingende Besuche in Violett. Das Ausrufezeichen markiert den Ort des letzten gesetzten Erlebnisses. Unterschiedliche Ansichten sind unterschiedliche Variablen derselben Welt.
+Die Ansicht **Persoenliche Bewertung** zeigt das Wissen der gelb markierten Person. Personen sind rot, wenn sie den letzten Erlebnisort negativ (<= -0,10) bewerten, und blau bei positiver Bewertung (>= +0,10). Unterhalb dieser Schwellen bleiben sie weiss; Gelb markiert unabhaengig vom Urteil die ausgewaehlte Person. Diese Personenfarben beziehen sich immer auf den letzten Erlebnisort, auch wenn der Kartenhintergrund andere Variablen zeigt. Gerichtete rote oder blaue Linien verbinden bei einer tatsaechlichen Weitergabe die sendende mit der empfangenden Person; sie bleiben fuer einen Tick sichtbar. Die Grafik **Urteile aller Personen** zeigt die Anzahlen negativer, nahezu neutraler und positiver Bewertungen dieses Orts. Die Kurve **gelbe Person** zeigt deren einzelnes Urteil, **privates Mittel** den Mittelwert aller Personen. **Geteilte Bewertung** zeigt die oeffentliche Spur. Rot bedeutet negative, Blau positive und Grau nahezu neutrale Bewertung. **Ressourcen** zeigt aktuelle Ressourcen in Gruen, **Nutzung** abklingende Besuche in Violett. Das Ausrufezeichen markiert den Ort des letzten gesetzten Erlebnisses. Unterschiedliche Ansichten sind unterschiedliche Variablen derselben Welt.
 
 ### 3. Prozessuebersicht und Reihenfolge
 
-Je Tick wachsen zunaechst Ressourcen nach; Nutzungsspuren klingen um 3 Prozent ab. Bei aktivierten gemeinsamen Spuren klingt auch die oeffentliche Bewertung mit dem eingestellten Vergessensanteil ab. Danach handeln alle Personen einmal in zufaelliger Reihenfolge:
+Zu Beginn jedes Ticks werden die Kontaktlinien des vorigen Schritts entfernt. Dann wachsen Ressourcen nach; Nutzungsspuren klingen um 3 Prozent ab. Bei aktivierten gemeinsamen Spuren klingt auch die oeffentliche Bewertung mit dem eingestellten Vergessensanteil ab. Danach handeln alle Personen einmal in zufaelliger Reihenfolge:
 
 1. Private Bewertungen und der Wert ihrer letzten Nachricht klingen mit dem Vergessensanteil ab.
 2. Die Person waehlt einen freien Ort innerhalb ihrer horizontalen und vertikalen Sichtweite oder bleibt stehen. Bei Gleichstand wird der kuerzeste Sprung gewaehlt, bei erneutem Gleichstand zufaellig. Mit der eingestellten Erkundungswahrscheinlichkeit wird ein zufaelliger Kandidat gewaehlt.
 3. Bei eigener Erfahrung schwaecht ein ereignisloser Besuch die private Bewertung des besuchten Orts um 4 Prozent ab.
-4. Bei sozialem Lernen wird eine zufaellig ausgewaehlte andere Person innerhalb von drei Zellen befragt. Existiert eine Nachricht mit Betrag ueber 0,01, wird die Bewertung dieses Orts mit der Lernrate aktualisiert. Auch empfangene Nachrichten koennen weitergegeben werden. Es gibt keine Fernuebertragung und keine globale Wissensliste.
+4. Bei sozialem Lernen wird eine zufaellig ausgewaehlte andere Person innerhalb von drei Zellen befragt. Ohne irgendeine aktuelle Nachricht in dieser Nachbarschaft entfaellt die Kontaktwahl. Existiert bei der ausgewaehlten Person eine Nachricht mit Betrag ueber 0,01, wird ein bisher unbekanntes Urteil zunaechst uebernommen. Bei bereits bekanntem Ort wird es mit der Lernrate angeglichen. Die Lernrate null schaltet Uebernahme und Weitergabe aus. Auch empfangene Nachrichten koennen weitergegeben werden. Es gibt keine Fernuebertragung und keine globale Wissensliste.
 5. Bei gemeinsamen Spuren lernt die Person mit Rate 0,08 aus der Bewertung ihrer aktuellen Zelle. Danach passt sie deren oeffentliche Bewertung mit Rate 0,10 an ihre eigene Bewertung an.
 6. Die Person erntet bis zu 0,6 Ressourceneinheiten, bezahlt ihren individuellen Bedarf und hinterlaesst einen Besuch.
 
@@ -62,7 +64,7 @@ Eingaben sind die sichtbaren Parameter, die fuenf Regelschalter und ausdruecklic
 
 **Ortswahl:** Nutzen = aktuelle Ressourcen / 4 + Bewertungsgewicht x (private Bewertung + aktive oeffentliche Bewertung) + aktives Nutzungsfeedback. Nutzungsfeedback = Praesenzwirkung x ln(1 + Nutzungsintensitaet). Ohne aktiven Schalter ist der entsprechende Term null. Die Gewichtung ist eine transparente Setzung des Lehrmodells.
 
-**Bewertungslernen:** neuer Wert = (1 - Lernrate) x alter Wert + Lernrate x Nachricht. Alle Bewertungen werden auf [-1, +1] begrenzt. Werte werden beim Vergessen mit (1 - Vergessensanteil) multipliziert. Ein ereignisloser Besuch ist die eigene Beobachtung 0 mit Rate 0,04. Er bedeutet im Modell eine allmaehliche Relativierung, keinen empirischen Nachweis von Sicherheit.
+**Bewertungslernen:** Jede Person fuehrt neben den Werten eine Liste bekannter Orte. Eine erste Information wird bei positiver Lernrate uebernommen; fehlendes Wissen wird nicht als unabhaengige neutrale Gegenerfahrung gewertet. Fuer einen bereits bekannten Ort gilt: neuer Wert = (1 - Lernrate) x alter Wert + Lernrate x Nachricht. Alle Bewertungen werden auf [-1, +1] begrenzt. Werte werden beim Vergessen mit (1 - Vergessensanteil) multipliziert. Ein ereignisloser Besuch ist die eigene Beobachtung 0 mit Rate 0,04. Er bedeutet im Modell eine allmaehliche Relativierung, keinen empirischen Nachweis von Sicherheit.
 
 **Ressourcen:** Mit Knappheit wachsen je Tick hoechstens die eingestellten Einheiten bis zur Zellkapazitaet nach. Die Ernte reduziert die Ressource. Ohne Knappheit wird die Zelle je Tick voll aufgefuellt und die Ernte nicht abgezogen. Die Ernte erhoeht den privaten Vorrat, der Bedarf senkt ihn. Null wird als untere Grenze gesetzt.
 

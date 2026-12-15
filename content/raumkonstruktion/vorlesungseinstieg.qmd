@@ -71,13 +71,15 @@ Die Regeln sind **generisch**. Ein negatives Erlebnis kann als Warnung, ein posi
 ::: {.column-page}
 <div class="modell-rahmen modell-hauptmodell">
 <div class="modell-kopf"><span>NetLogo · Raumwelt: Regeln einzeln zuschalten</span><a href="modelle/raumwelt.html" target="_blank" rel="noopener">Groß öffnen ↗</a></div>
-<iframe class="modell-frame" src="modelle/raumwelt.html" title="Sugarscape-inspirierte Raumwelt mit schaltbaren Regeln und sozialem Lernen" height="1220" loading="lazy"></iframe>
+<iframe class="modell-frame" src="modelle/raumwelt.html" title="Sugarscape-inspirierte Raumwelt mit schaltbaren Regeln und sozialem Lernen" height="1440" loading="lazy"></iframe>
 </div>
 :::
 
 <div class="modell-legende"><span><i class="farbe farbe-negativ"></i>Negative Bewertung</span><span><i class="farbe farbe-positiv"></i>Positive Bewertung</span><span><i class="farbe farbe-neutral"></i>Nahezu neutral</span><span><i class="farbe farbe-person"></i>Ausgewählte Person</span></div>
 
-Alle Modelle laufen direkt im Browser. Auf schmalen Bildschirmen könnt ihr innerhalb der Modellfläche seitlich scrollen. **Groß öffnen** zeigt jedes Modell als eigene Seite. Im NetLogo-Tab **Model Info / Info** stehen Beschreibung, Ablauf und Literatur. Die ursprünglichen Beschreibungen der beiden Bibliotheksmodelle bleiben dort ebenfalls erhalten.
+Alle Modelle laufen direkt im Browser. **Personenfarben:** Rot und Blau zeigen negative beziehungsweise positive Urteile über den letzten Erlebnisort; Gelb markiert die ausgewählte Person. Rote oder blaue Verbindungslinien zeigen tatsächliche Weitergaben im letzten Schritt. Die untere Grafik zeigt, wie viele Personen den Ort negativ, nahezu neutral oder positiv bewerten.
+
+Auf schmalen Bildschirmen könnt ihr innerhalb der Modellfläche seitlich scrollen. **Groß öffnen** zeigt jedes Modell als eigene Seite. Im NetLogo-Tab **Model Info / Info** stehen Beschreibung, Ablauf und Literatur. Die ursprünglichen Beschreibungen der beiden Bibliotheksmodelle bleiben dort ebenfalls erhalten.
 
 [Raumwelt als HTML](modelle/raumwelt.html){download="raumwelt.html"} · [NetLogo-Datei](modelle/raumwelt.nlogox) · [Quellcode](modelle/raumwelt.nls) · [Vollständige Modellbeschreibung](modellbeschreibung.qmd)
 
@@ -96,7 +98,7 @@ Die fünf Regelschalter sind unabhängig bedienbar. Die Stufentasten wählen ein
 
 ### Was bedeutet Lernen von anderen?
 
-Eine Person fragt eine zufällig ausgewählte andere Person innerhalb von drei Zellen nach deren letzter Ortsnachricht. Sie nähert ihre eigene Bewertung mit der eingestellten Lernrate an. Auch eine übernommene Nachricht kann weiterwandern. Dadurch kann sie einen Ort bewerten, an dem sie selbst kein entsprechendes Erlebnis hatte.
+Eine Person fragt eine zufällig ausgewählte andere Person innerhalb von drei Zellen nach deren letzter Ortsnachricht. Eine erste Information über einen bisher unbekannten Ort übernimmt sie zunächst. Bei bereits bekanntem Ort gleicht sie ihr Urteil mit der eingestellten Lernrate an; bei Lernrate null findet keine Übernahme statt. Auch eine übernommene Nachricht kann weiterwandern. Dadurch kann sie einen Ort bewerten, an dem sie selbst kein entsprechendes Erlebnis hatte.
 
 Bandura liefert den Hintergrund zur Unterscheidung eigener Erfahrung und sozialen Lernens; Axelrod untersucht an einem anderen Modell lokale soziale Beeinflussung und kollektive Muster. Unsere konkrete Nachrichtenregel ist eine eigene Modellsetzung. Eine Imitation erfolgreicher Suchstrategien ist hier nicht enthalten. [Bandura 1977][bandura] · [Axelrod 1997][axelrod]
 
