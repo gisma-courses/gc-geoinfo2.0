@@ -127,7 +127,18 @@ def build():
     for name in ["default", "person"]:
         s = ET.SubElement(shapes, "shape", name=name, rotatable="false", editableColorIndex="0")
         ET.SubElement(s, "circle", x="30", y="30", diameter="240", color="-7500403", filled="true", marked="true")
-    ET.SubElement(model, "linkShapes")
+        ET.SubElement(s, "circle", x="30", y="30", diameter="240", color="-16777216", filled="false", marked="false")
+    links = ET.SubElement(model, "linkShapes")
+    link = ET.SubElement(links, "shape", name="default", curviness="0.0")
+    lines = ET.SubElement(link, "lines")
+    for offset, visible in [(-0.2, False), (0, True), (0.2, False)]:
+        line = ET.SubElement(lines, "line", x=str(offset), visible=str(visible).lower())
+        for value in ([1.0, 0.0] if visible else [0.0, 1.0]):
+            ET.SubElement(line, "dash", value=str(value))
+    indicator = ET.SubElement(link, "indicator")
+    arrow = ET.SubElement(indicator, "shape", name="link direction", rotatable="true", editableColorIndex="0")
+    for endx in [90, 210]:
+        ET.SubElement(arrow, "line", startX="150", startY="150", endX=str(endx), endY="180", marked="true", color="-7500403")
     ET.SubElement(model, "previewCommands").text = "setup repeat 40 [go]"
     ET.indent(model)
     xml = ET.tostring(model, encoding="unicode")
