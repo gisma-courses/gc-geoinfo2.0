@@ -6,12 +6,12 @@ Ressourcenlandschaft, Entscheidungsregel und Kontaktmoeglichkeiten sind vom Mode
 
 ## BEDIENUNG UND LERNWEG
 
-1. Waehlt **1 Suche**, dann **Neu starten** und **Start / Stopp**. Betrachtet das Muster ohne Bewertungen.
-2. Schaltet **2 Ressourcen** hinzu: Ressourcen werden bei Nutzung verbraucht und wachsen begrenzt nach.
-3. Waehlt **3 Erfahrung**, pausiert und drueckt **Erlebnis setzen**. Das Vorzeichen bestimmt der Regler **Erlebnis (- / +)**. **Warnung** und **Empfehlung** schalten eigene Erfahrung ein und setzen sofort ein negatives bzw. positives Erlebnis fuer die ausgewaehlte gelbe Person. Fuer andere Staerken dient der Regler zusammen mit Erlebnis setzen. Betrachtet die persoenliche Bewertung der gelb markierten Person.
-4. Mit **4 Weitergabe** lernen Personen in lokalen Kontakten voneinander. Beobachtet, ob auch Personen ohne eigenes Erlebnis denselben Ort bewerten.
-5. **5 Gemeinsame Spuren** aktiviert oeffentliche Ortsbewertungen. Besuchende hinterlassen ihre Bewertung; spaetere Besuchende nehmen sie wahr.
-6. **6 Nutzungsfeedback** nimmt bisherige Nutzung in die Ortswahl auf. Positive **Praesenzwirkung** zieht weitere Besuche an, negative wirkt als Ueberfuellung bzw. Ausweichen. Die Skala ist eine Modellsetzung.
+1. Waehlt **Suche**, dann **Neu starten** und **Start / Stopp**. Betrachtet das Muster ohne Bewertungen.
+2. Schaltet **Ressourcen** hinzu. Ressourcen werden bei Nutzung verbraucht und wachsen begrenzt nach.
+3. Waehlt **Erfahrung**, pausiert und drueckt **Erlebnis setzen**. Das Vorzeichen bestimmt der Regler **impuls**. **Warnung** und **Empfehlung** setzen sofort ein negatives bzw. positives Erlebnis fuer die ausgewaehlte gelbe Person. Fuer andere Staerken dient der Regler zusammen mit Erlebnis setzen.
+4. Mit **Weitergabe** lernen Personen voneinander. **kontaktquelle** wechselt zwischen Nahraum und dem beim Neustart gezogenen Beziehungsnetz.
+5. **Gemeinsame Spuren** aktiviert oeffentliche Ortsbewertungen. Besuchende hinterlassen ihre Bewertung. Spaetere Besuchende nehmen sie wahr.
+6. **Nutzungsfeedback** nimmt bisherige Nutzung in die Ortswahl auf. Positive **praesenz** zieht weitere Besuche an, negative beguenstigt Ausweichen.
 
 Die drei Vergleichstasten starten jeweils einen vollstaendigen, reproduzierbaren Versuch neu: 100 Personen, gleiche Ressourcen auf allen Zellen, Startwert 42, maximale Sicht 4, Erkundung 8 Prozent, Bewertungsgewicht 3, Bewertungsradius 3, Nachwuchs 0,12, Lernrate 0,35, Vergessen 0,003, Praesenzwirkung 0,15. Nach 40 Schritten erhaelt die Person am naechsten zur Weltmitte ein Erlebnis; danach folgen 80 weitere Schritte. A verwendet nur eigene Erfahrung (Stufe 3), B fuegt allein Weitergabe hinzu (Stufe 4). C unterscheidet sich von B allein durch das positive Vorzeichen. Alle drei zeigen abschliessend die private Perspektive dieser Person.
 
@@ -19,7 +19,7 @@ Die sechs Schaltflaechen waehlen aufeinander aufbauende Regeln; alle fuenf Schal
 
 Bei einer Stufenwahl wird auch eine passende Ansicht eingestellt. Ein gesetztes Erlebnis schaltet auf die persoenliche Perspektive. Die Ansicht kann danach frei gewechselt werden.
 
-Die Anfangsparameter **Personen**, **Max. Sicht**, **Landschaft** und **Startwert** werden mit Neu starten wirksam. Die uebrigen Parameter und Schalter koennen waehrend eines Laufs geaendert werden. Ueber **Ansicht anwenden** aktualisiert ihr die Kartendarstellung auch bei pausiertem Modell. **Andere Person** waehlt zufaellig eine andere Beobachtungsperspektive; das veraendert keine Erinnerung und keine Ortsbewertung.
+Die Anfangsparameter **personen**, **maximale-sicht**, **landschaft** und **startwert** werden mit Neu starten wirksam. Die uebrigen Parameter und Schalter koennen waehrend eines Laufs geaendert werden. Ueber **Ansicht anwenden** aktualisiert ihr die Kartendarstellung auch bei pausiertem Modell. **Andere Person** waehlt zufaellig eine andere Beobachtungsperspektive; das veraendert keine Erinnerung und keine Ortsbewertung.
 
 ## MODELLBESCHREIBUNG NACH ODD
 
@@ -42,7 +42,7 @@ Zu Beginn jedes Ticks werden die Kontaktlinien des vorigen Schritts entfernt. Da
 1. Private Bewertungen und der Wert ihrer letzten Nachricht klingen mit dem Vergessensanteil ab.
 2. Bei gemeinsamen Spuren hinterlaesst die Person vor dem Ortswechsel ihr Urteil am aktuellen Ort, sofern sie fuer diesen Ort bereits eine eigene oder uebernommene Bewertung besitzt. Mit Rate 0,10 wird der oeffentliche Ruf angeglichen. Die Person waehlt einen freien Ort innerhalb ihrer horizontalen und vertikalen Sichtweite oder bleibt stehen. Bei Gleichstand wird der kuerzeste Sprung gewaehlt, bei erneutem Gleichstand zufaellig. Mit der eingestellten Erkundungswahrscheinlichkeit wird ein zufaelliger Kandidat gewaehlt.
 3. Bei eigener Erfahrung schwaecht ein ereignisloser Besuch die private Bewertung des besuchten Orts um 4 Prozent ab.
-4. Bei sozialem Lernen wird eine zufaellig ausgewaehlte andere Person innerhalb von drei Zellen befragt. Ohne irgendeine aktuelle Nachricht in dieser Nachbarschaft entfaellt die Kontaktwahl. Existiert bei der ausgewaehlten Person eine Nachricht mit Betrag ueber 0,01, wird ein bisher unbekanntes Urteil zunaechst uebernommen. Bei bereits bekanntem Ort wird es mit der Lernrate angeglichen. Die Lernrate null schaltet Uebernahme und Weitergabe aus. Auch empfangene Nachrichten koennen weitergegeben werden. Es gibt keine Fernuebertragung und keine globale Wissensliste.
+4. Bei sozialem Lernen wird eine zufaellig ausgewaehlte andere Person aus den moeglichen Kontakten befragt. Im **Nahraum** kommen sie aus drei Zellen Entfernung, im **Beziehungsnetz** aus sechs festen Kontakten unabhaengig von deren Lage. Erst wenn beim gewaehlten Kontakt eine Nachricht mit Betrag ueber 0,01 vorliegt, kommt es zur Uebernahme. Ein unbekanntes Urteil wird uebernommen, ein bekanntes wird mit der Lernrate angeglichen. Auch empfangene Nachrichten koennen weitergegeben werden. Die Lernrate null schaltet Uebernahme und Weitergabe aus.
 5. Bei gemeinsamen Spuren lernt die Person mit Rate 0,08 aus der Bewertung ihrer aktuellen Zelle. Eine oeffentliche Spur wird erst beim naechsten Handeln vor dem Verlassen dieses Orts hinterlassen.
 6. Die Person erntet bis zu 0,6 Ressourceneinheiten, bezahlt ihren individuellen Bedarf und hinterlaesst einen Besuch.
 
@@ -58,9 +58,13 @@ Die soziale Lernregel ist eine vereinfachte **Weitergabe und Angleichung von Ort
 
 Der Startwert initialisiert den Zufallsgenerator. Bei **Zwei Zentren** bilden zwei analytisch erzeugte Ressourcenberge mit Zentren (-8, 6) und (8, -6), Grundwert 0,4 und Maximum 4 die materielle Umwelt. Bei **Gleich verteilt** hat jede Zelle Kapazitaet 2. Die Anfangsverteilung der Ressourcen ist vorgegeben; die anschliessende Personenverteilung wird nicht zugeteilt. Personen werden zufaellig auf unterschiedliche Zellen gesetzt. Alle privaten und oeffentlichen Bewertungen sowie Nutzungsspuren sind null. Es werden keine externen Dateien oder empirischen Daten eingelesen.
 
+Die Personen werden abwechselnd den Kontaktgruppen A und B zugeordnet. Ihre Startorte sind räumlich zufällig verteilt. Jede Person zieht sechs unterschiedliche Kontakte. Vor jeder Ziehung entscheidet **binnenkontakte**, ob aus der eigenen oder der anderen Gruppe gezogen wird. Die Kontakte sind gerichtet und bleiben beim Bewegen erhalten. Der Monitor **Binnenbindungen im Netz (%)** misst den tatsächlich entstandenen Anteil. Gruppen unterscheiden sich in keiner anderen Regel. Der Schalter zwischen Nahraum und Beziehungsnetz lässt das gezeichnete Netz und die bisherigen Urteile bestehen.
+
 ### 6. Eingaben
 
-Eingaben sind die sichtbaren Parameter, die fuenf Regelschalter und ausdruecklich gesetzte Erlebnisse. **Erlebnis setzen** veraendert die private Bewertung genau einer Person am aktuellen Ort und in dessen eingestelltem Bewertungsumfeld. Am Zentrum gilt Rate 1 und der eingestellte Wert; im Umfeld wird der Wert mit exp(-Abstand^2 / (2 x Radius^2)) abgeschwaecht. Bei Radius null wird nur die Zelle des Erlebnisses bewertet. Dies ist eine gesetzte raeumliche Generalisierung des Urteils, keine Veraenderung der materiellen Umwelt. Die Person verbreitet eine Nachricht ueber das Zentrum; Empfangende wenden dieselbe Umfeldregel an. Der Regler Bewertungsumfeld wirkt auf neue Erlebnisse und neue Nachrichten, nicht rueckwirkend auf bestehende Erinnerungen. Es veraendert weder Ressourcen noch oeffentlichen Ruf und erklaert den Ort nicht dauerhaft zur Gefahr. Mehrere Erlebnisse koennen gesetzt werden; die Person behaelt fuer die Weitergabe nur ihre neueste Nachricht. Die Kartenmarkierung und ereignisbezogenen Monitore beziehen sich auf das **letzte** Erlebnis.
+**Gegenerzählung zum selben Ort** setzt einmal pro Erlebnissituation eine entgegengesetzte Nachricht mit demselben Betrag bei genau einer Person der anderen Kontaktgruppe. Die Person mit der kleinsten Kennung dieser Gruppe wird als vorab festgelegte zweite Quelle verwendet. Ihre aktuelle Position ist dafür unerheblich. Erlebensort und Zeitpunkt des ersten Impulses bleiben die Referenz der Messungen. Der Commander protokolliert den Tick der Gegenerzählung separat. Diese Intervention steht für eine konkurrierende Darstellung des Orts, deren Verbreitung anschließend aus der normalen Kontaktregel folgt.
+
+Eingaben sind die sichtbaren Parameter, die fuenf Regelschalter und ausdruecklich gesetzte Erlebnisse. **Erlebnis setzen** veraendert die private Bewertung genau einer Person am aktuellen Ort und in dessen eingestelltem Bewertungsumfeld. Am Zentrum gilt Rate 1 und der eingestellte Wert; im Umfeld wird der Wert mit exp(-Abstand^2 / (2 x Radius^2)) abgeschwaecht. Bei Radius null wird nur die Zelle des Erlebnisses bewertet. Dies ist eine gesetzte raeumliche Generalisierung des Urteils, keine Veraenderung der materiellen Umwelt. Die Person verbreitet eine Nachricht ueber das Zentrum; Empfangende wenden dieselbe Umfeldregel an. Der Regler bewertungsradius wirkt auf neue Erlebnisse und neue Nachrichten, nicht rueckwirkend auf bestehende Erinnerungen. Es veraendert weder Ressourcen noch oeffentlichen Ruf und erklaert den Ort nicht dauerhaft zur Gefahr. Mehrere Erlebnisse koennen gesetzt werden; die Person behaelt fuer die Weitergabe nur ihre neueste Nachricht. Die Kartenmarkierung und ereignisbezogenen Monitore beziehen sich auf das **letzte** Erlebnis.
 
 ### 7. Teilmodelle und Gleichungen
 
@@ -71,6 +75,10 @@ Eingaben sind die sichtbaren Parameter, die fuenf Regelschalter und ausdruecklic
 **Ressourcen:** Mit Knappheit wachsen je Tick hoechstens die eingestellten Einheiten bis zur Zellkapazitaet nach. Die Ernte reduziert die Ressource. Ohne Knappheit wird die Zelle je Tick voll aufgefuellt und die Ernte nicht abgezogen. Die Ernte erhoeht den privaten Vorrat, der Bedarf senkt ihn. Null wird als untere Grenze gesetzt.
 
 **Messgroessen:** Informierte = Personen mit Betrag ihrer privaten Bewertung am letzten Erlebnisort >= 0,10. Private Bewertung = Mittelwert aller privaten Bewertungen dieses Orts; geteilte Bewertung = dessen oeffentlicher Ruf. Nutzung = um 3 Prozent je Tick abklingende Besuche dieses Orts. Ein Wert 0 in der Rufansicht kann fehlende Spuren, Vergessen oder ausgeglichene Bewertungen bedeuten. Die Zahl der Informierten sagt nichts ueber Richtigkeit oder unabhaengige Bestaetigung aus.
+
+**Kontaktgruppen:** Die Kurven verwenden je Gruppe den Anteil ihrer Informierten. **Urteil A / B** mittelt vorzeichenbehaftet über alle Personen der jeweiligen Gruppe. **Fernkontakte** zählt tatsächliche Übernahmen bei mehr als drei Zellen Abstand. **Kontakte A ↔ B** zählt tatsächliche Übernahmen über die Gruppengrenze. Beide Zähler beginnen beim Neustart bei null.
+
+**Versorgung und Nutzung:** Der Vorrats-Gini misst die Ungleichheit der privaten Vorräte (0 bei Gleichverteilung, auch bei lauter Nullvorräten). **Unterdeckung (%)** zählt den Anteil der Personen, bei denen Vorrat plus Ernte im letzten Tick nicht für den Bedarf ausgereicht haben. **Top 10 Nutzung (%)** misst den Anteil der zehn meistgenutzten Zellen an der Summe der abklingenden Nutzungswerte. **Messwerte in Commander** bzw. `messwerte` gibt die Parametrierung, den letzten Impuls und die Indikatoren als semikolongetrennte Zeile aus.
 
 ## MODELLVERSUCHE
 

@@ -1,46 +1,41 @@
 RAUMKONSTRUKTION: OFFLINE MIT NETLOGO
 
-Direkt im Browser oeffnen:
-  hill-climbing.html
-  segregation.html
-  raumwelt.html
+In NetLogo Desktop die vollständige Modelldatei mit Datei → Öffnen laden.
+Die .nlogo-Dateien sind für NetLogo 6 und 7 geeignet. Die .nlogox-Dateien
+benötigen NetLogo 7.
 
-Die HTML-Dateien enthalten NetLogo Web, die Oberflaeche und den Modellcode.
-Es sind weder Installation noch Internetzugang oder externe Daten notwendig.
+  1–3  hill-climbing.nlogox · Fire-Simulation-1.nlogo · Fire2.nlogo
+  4–6  segregation.nlogox · sugarscape-vermoegensverteilung.nlogo
+  7–0  raumwelt.nlogox
 
-Zum Bearbeiten in NetLogo 7 die entsprechende .nlogox-Datei oeffnen.
-Eine .nlogox-Datei enthaelt Code UND Oberflaeche mit Reglern und Schaltern.
-raumwelt.nls ist nur der Quellcode, kein eigenstaendig zu oeffnendes Modell.
-Beim Einfuegen allein in ein leeres Modell fehlen die Oberflaechenvariablen
-wie startwert, landschaft und personen. Stattdessen raumwelt.nlogox oeffnen.
+Die gleichnamigen HTML-Dateien sind für den Browser und enthalten
+NetLogo Web und dieselbe Modelldatei.
+raumwelt.nls ist nur der Quellcode. In einem leeren Modell fehlen
+die durch die Oberfläche definierten Parameter.
 
-RAUMWELT: SCHNELLER VERGLEICH
+MESSWERTE
 
-Vergleich A: Eine negative Erfahrung, nur eigenes Wissen.
-Vergleich B: Gleicher Anfang und gleiches Erlebnis, zusaetzlich Weitergabe.
-Vergleich C: Wie B, aber mit einer positiven Empfehlung.
-Die Tasten starten jeweils einen vollstaendigen Versuch neu und laufen
-bis Schritt 120. Die genaue Parametrisierung steht im Info-Tab.
+Hill Climbing zeigt Endpunkte, Erfolgsquote am globalen Maximum und
+Ziellücke. Schelling zeigt die Ähnlichkeit relativ zur Zufallsreferenz.
+Ein fester Anfang lässt sich im Commander mit random-seed 42 setup
+erzeugen.
 
-Die gelbe Person ist die ausgewaehlte Perspektive. Warnung / Empfehlung
-setzen sofort ein Erlebnis bei dieser Person. Andere Person wechselt die
-Perspektive. Die private Bewertung veraendert sich beim Erlebnis nur fuer
-diese eine Person. Andere koennen spaeter ueber Kontakte oder oeffentliche
-Spuren lernen. Der Regler Bewertungsumfeld bestimmt die raeumliche
-Generalisierung des Urteils; er definiert keine objektive Gefahrenzone.
+Fire-Simulation-1 hat eine Dichteserie. Fire2 vergleicht zwei Eingriffe
+in denselben Zufallswäldern. In beiden Modellen zündet „Start / Stopp“
+die linke Waldkante, wenn noch kein eigener Brandherd gesetzt ist.
+„Messdaten anzeigen“ gibt die Einzelwerte ins Ausgabefeld.
+Sugarscape 3 zeigt Lorenzkurve und Gini, der Commander-Befehl
+messwerte enthält auch Verbrauch, Ernte und Austritte.
 
-Rot / Blau: negative / positive Urteile zum letzten Erlebnisort.
-Weiss: Betrag des Urteils kleiner als 0,10. Gelb: ausgewaehlte Person.
-Rote / blaue Linien: tatsaechliche Weitergabe im letzten Schritt.
-Die Kartenansicht wechselt zwischen Ressourcen, Nutzung, persoenlicher
-und geteilter Bewertung. Nutzungsfarben sind logarithmisch skaliert.
+Raumwelt hat zwei Kontaktquellen. Im Nahraum kommen Kontakte von
+höchstens drei Zellen Entfernung. Im Beziehungsnetz bleiben sechs feste
+Kontakte pro Person gleich, unabhängig vom Ort. Unten im Interface
+stehen Gruppenreichweite, Fernkontakte, Urteile und Nutzungskonzentration.
+„Messwerte in Commander“ gibt Einstellungen und Messgrößen aus.
 
-Ressourcen und Versorgung werden ab dem ersten Schritt geplottet.
-Die anderen Diagramme beziehen sich auf das letzte Erlebnis. Solange
-noch keines gesetzt wurde, bleiben diese Kurven bei null.
+Die Tasten Vergleich A, B und C in der Raumwelt starten jeweils einen
+vollständigen Lauf bis Schritt 120. A nutzt eine eigene Warnung, B
+dieselbe Warnung mit Weitergabe, C eine Empfehlung mit Weitergabe.
+Die gelbe Person ist die ausgewählte Perspektive.
 
-Vollstaendige Beschreibung und Literatur: Model Info / Info.
-Die Raumwelt-Beschreibung liegt zusaetzlich in raumwelt-info.md.
-Schelling und Hill Climbing enthalten die Originalbeschreibung sowie
-ergaenzte deutsche Lesehilfen. Eigene Regeln und ihre Grenzen sind
-ausdruecklich von den literarischen Vorbildern unterschieden.
+Erläuterungen, Bedienung und Modellquellen stehen in den Info-Tabs.

@@ -1,6 +1,6 @@
 ---
-title: "Aus Regeln werden Räume"
-subtitle: "Von Hill Climbing und Schelling zu einer lernenden Raumwelt"
+title: "Derselbe Ort, unterschiedliche Räume"
+subtitle: "Lokale Suche, räumliche Trennung und die Reichweite sozialer Urteile"
 title-block-banner: true
 lang: de
 format:
@@ -11,153 +11,169 @@ format:
     include-after-body: modelle/einbettung.js.html
 ---
 
-[← Blockübersicht](index.qmd) · [Modellbeschreibung](modellbeschreibung.qmd) · [Modellpaket herunterladen](../../assets/data/Raumkonstruktion_NetLogo.zip)
+[← Blockübersicht](index.qmd) · [Modellbeschreibung der Raumwelt](modellbeschreibung.qmd) · [Offline-Paket](../../assets/data/Raumkonstruktion_NetLogo.zip)
 
-**Wer ordnet den Raum, wenn niemand die Gesamtordnung plant?** Wir greifen zwei bekannte Beispiele auf und erweitern ihre Ideen: Menschen suchen lokal nach einem besseren Ort, reagieren auf Nachbarschaften, lernen voneinander und verändern durch ihr Handeln die Bedeutung von Orten. Aus diesen Wechselwirkungen können Konzentrationen, geteilte Bewertungen und gemiedene Bereiche entstehen.
+## Einstieg mit Hill Climbing und Schelling {#einstieg}
 
-::: {.callout-note title="Unser Modellexperiment"}
-Wir legen lokale Regeln und eine Ausgangswelt fest. **Wie sich Menschen, Nutzung und Bewertungen danach räumlich verteilen, ist das Ergebnis.** Es gibt keine zentrale Instanz, die einen Hotspot oder einen Angstraum zuteilt. Die Ressourcenlandschaft und die Handlungsmöglichkeiten gehören zu den gesetzten Bedingungen. [Epstein, Kapitel 1][epstein]
+Beim **Hill Climbing** laufen viele Personen auf verschiedene Gipfel zu, obwohl das globale Maximum für alle dasselbe ist. Bei **Schelling** entstehen getrennte Nachbarschaften, obwohl jede Person nur auf ihren eigenen Ausschnitt der Welt reagiert. Öffnet beide Modelle, startet jeweils mit **setup** und **go** und haltet den Endzustand fest. Bei Hill Climbing bleibt die Frage, wie groß der Nachteil begrenzter Information ist. Bei Schelling ist offen, was von der Trennung übrig bleibt, wenn man die Schwelle im fertigen Muster auf null setzt. [Wilensky, *Hill Climbing*][hill] · [Schelling 1971][schelling] · [Wilensky, *Segregation*][segregation]
+
+::: {.column-page}
+<div class="modell-rahmen" id="hill-climbing">
+<div class="modell-kopf"><span>Hill Climbing</span><a href="modelle/hill-climbing.html" target="_blank" rel="noopener">Groß öffnen ↗</a></div>
+<iframe class="modell-frame" src="modelle/hill-climbing.html" title="Hill Climbing und Messgrößen der lokalen Suche" height="725" loading="lazy"></iframe>
+</div>
+
+<div class="modell-rahmen" id="segregation">
+<div class="modell-kopf"><span>Schelling · Segregation</span><a href="modelle/segregation.html" target="_blank" rel="noopener">Groß öffnen ↗</a></div>
+<iframe class="modell-frame" src="modelle/segregation.html" title="Schelling mit Zufallsreferenz für die Nachbarschaft" height="660" loading="lazy"></iframe>
+</div>
 :::
 
-## 1 · Hill Climbing wieder aufgreifen {#hill-climbing}
+[Hill Climbing · NetLogo-Datei](modelle/hill-climbing.nlogox) · [Segregation · NetLogo-Datei](modelle/segregation.nlogox)
 
-**Die Heuristik:** Schaue in deine unmittelbare Nachbarschaft und gehe zu einem höheren Wert. Im Originalmodell prüfen die Agenten acht Nachbarzellen. Sie können sich an lokalen Maxima sammeln, ohne das höchste Maximum der ganzen Welt zu kennen. Mehrere Agenten dürfen dieselbe Zelle erreichen. Die Landschaft bleibt während des Laufs gleich. [Wilensky, *Hill Climbing Example*][hill]
+## 1–3 · Vom Wertefeld zur erreichbaren Fläche {#block-1}
 
-**Probiert es aus:** Klickt auf **setup**, dann auf **go**. Welche Ordnung entsteht schon durch diese kurze Regel? Welche Information müsste eine Person zusätzlich haben, um ein besseres Maximum zu finden?
+### 1 · Hill Climbing und der Preis lokaler Information
+
+Im Setup glättet `diffuse pcolor 1` zwanzigmal ein anfangs punktuell besetztes Feld. Die Suche läuft anschließend auf diesem feststehenden Feld. Ein Suchagent kennt den relativen Wert seiner Nachbarzellen. Gleichstände werden zufällig entschieden. „Gipfel“ kann ein Maximum bewerteter Quartiere oder ein Minimum von Kosten mit umgekehrtem Vorzeichen auf dem Wertefeld sein. Diese Umdeutung erfordert eine Entscheidung darüber, was der Wert bedeutet und ob räumliche Nachbarschaft eine sinnvolle Grenze für verfügbare Optionen ist. Als Vergleich kennt ein Agent mit zentraler Marktübersicht sämtliche Werte und könnte unmittelbar zum globalen Maximum springen. Dieser Vergleich liefert die mathematische Referenz für die **Ziellücke**. Eine reale Bewegung dorthin kann eigene Kosten haben. [Wilensky, *Hill Climbing*][hill]
+
+Wählt vor dem Lauf unter **Suchnachbarn** zuerst 8 und dann 4. Ladet im Commander mit `random-seed 42 setup` jeweils denselben Anfang. Das Wertefeld und die Startzellen sind bei gleichem Seed identisch. **Endpunkte**, **Globales Maximum (%)** und **Ziellücke (%)** sind im Interface sichtbar. Die Ziellücke mittelt für abgeschlossene Suchen den relativen Abstand zum Maximalwert.
+
+### 2 · Feuer und die Rolle zusammenhängender Waldzellen
+
+Beim Feuer erzeugt jede brennende Zelle im nächsten Tick weitere Brandzellen in ihrer Vierernachbarschaft. Hier legt der Nachbarschaftsgraph fest, **ob** ein Ort erreicht wird. Bei Windstille lässt sich aus einem gegebenen Wald und einer festgelegten Zündung die endgültige Brandfläche als Menge der erreichbaren Waldzellen vorhersagen. Der Zufall liegt im Aufbau des Waldes. Bei der Glättung im Hill Climbing werden demgegenüber Werte an benachbarte Zellen verteilt und das gesamte Feld ändert sich. [Broadbent & Hammersley 1957][perkolation] · [Wilensky, *Fire*][fire]
+
+Zündet jeweils die linke Waldkante in zwei Zufallswäldern derselben Dichte. Vergleicht, wie viel Wald verbrennt und ob das Feuer die rechte Kante erreicht. **Dichteserie berechnen** wiederholt dieses Experiment bei zehn Dichten und verwendet dazu Windstille. Bei der Randdurchquerung zeigen die dünnen Linien die 95-%-Wilson-Grenzen. Der zweite Plot zeigt die Streuung der verbrannten Waldanteile bei gleicher Besetzungswahrscheinlichkeit.
 
 ::: {.column-page}
 <div class="modell-rahmen">
-<div class="modell-kopf"><span>NetLogo · Hill Climbing Example</span><a href="modelle/hill-climbing.html" target="_blank" rel="noopener">Groß öffnen ↗</a></div>
-<iframe class="modell-frame" src="modelle/hill-climbing.html" title="Interaktives Hill Climbing mit deutscher Modellbeschreibung" height="790" loading="lazy"></iframe>
+<div class="modell-kopf"><span>Fire-Simulation-1 · Perkolation</span><a href="modelle/Fire-Simulation-1.html" target="_blank" rel="noopener">Groß öffnen ↗</a></div>
+<iframe class="modell-frame" src="modelle/Fire-Simulation-1.html" title="Waldbrand mit Dichteserie und Durchquerungswahrscheinlichkeit" height="945" loading="lazy"></iframe>
 </div>
 :::
 
-[NetLogo-Datei](modelle/hill-climbing.nlogox) · [Original und Modellbeschreibung][hill]
+[Fire-Simulation-1 · NetLogo-Datei](modelle/Fire-Simulation-1.nlogo)
 
-Die Hügel sind hier schon vorhanden. Ein Instagram-Hotspot stellt die nächste Frage: **Was geschieht, wenn Besuche und Empfehlungen die Attraktivität eines Orts erst verändern?** In der Raumwelt lässt sich diese Rückkopplung zuschalten.
+### 3 · Der Eingriff verändert die Verbindungen
 
-## 2 · Schelling wieder aufgreifen {#segregation}
-
-**Die Regel:** Eine Person bleibt, wenn der Anteil des eigenen Typs in ihrer Nachbarschaft ausreicht. Sonst zieht sie auf einen freien Platz. Ihre Entscheidung verändert zugleich die Nachbarschaft anderer Personen. So können räumliche Trennungen entstehen, die niemand als Gesamtmuster geplant hat. [Schelling 1971][schelling] · [Wilensky, *Segregation*][segregation]
-
-**Probiert es aus:** Setzt **%-similar-wanted** auf **30**, klickt **setup** und dann **go**. Vergleicht den gewünschten Anteil mit dem erreichten **% similar**. Wiederholt den Versuch. Der Zielort eines Umzugs wird in dieser Umsetzung zufällig gesucht; er garantiert noch keine Zufriedenheit. Die Welt hat umlaufende Ränder.
+Vergleicht in **Fire2** zwei Eingriffe, die genau gleich viele Bäume entfernen. Ein Eingriff verteilt die Entnahmen über die Karte, der andere konzentriert sie in einem mittleren Streifen. **Eingriffe vergleichen** rechnet beide Varianten und den Ausgangszustand mit derselben Waldkarte und derselben Startkante. Es beginnt mit einer Teilentnahme. Die vollständige Entnahme ist ein Grenzfall, in dem das Feuer bei Windstille den Streifen sicher nicht überqueren kann. Im Einzellauf lassen sich Wind, Schneisen und Schutzzonen getrennt untersuchen.
 
 ::: {.column-page}
 <div class="modell-rahmen">
-<div class="modell-kopf"><span>NetLogo · Segregation</span><a href="modelle/segregation.html" target="_blank" rel="noopener">Groß öffnen ↗</a></div>
-<iframe class="modell-frame" src="modelle/segregation.html" title="Interaktives Schelling-Modell mit deutscher Modellbeschreibung" height="850" loading="lazy"></iframe>
+<div class="modell-kopf"><span>Fire2 · Gepaarter Vergleich</span><a href="modelle/Fire2.html" target="_blank" rel="noopener">Groß öffnen ↗</a></div>
+<iframe class="modell-frame" src="modelle/Fire2.html" title="Waldbrandmodell mit Schutzzonen und gepaarten Eingriffen" height="985" loading="lazy"></iframe>
 </div>
 :::
 
-[NetLogo-Datei](modelle/segregation.nlogox) · [Original und Modellbeschreibung][segregation]
+[Fire2 · NetLogo-Datei](modelle/Fire2.nlogo)
 
-Die Typen und die gewünschte Ähnlichkeit bleiben hier fest. Personen übernehmen keine Bewertungen voneinander. Für unseren Ausbau fragen wir, wie auch die Orientierungen, auf denen Entscheidungen beruhen, im Handeln entstehen und sich verändern können.
+### Quantitative Auswertung 1–3
 
-## 3 · Eine lernende Raumwelt {#raumwelt}
+1. **Suche.** Verwendet dieselben zehn Seeds für Vierer- und Achternachbarschaft. Tragt je Seed die Differenz der Ziellücke sowie die Zahl erreichter Endpunkte und die Erfolgsquote am globalen Maximum ein. Begründet anhand eines gemeinsamen Wertefelds einen Lauf, in dem ein diagonaler Schritt einen anderen Endpunkt erreichbar macht.
+2. **Ausbreitung.** Erhöht die Wiederholungszahl der Dichteserie auf 60. Bestimmt, zwischen welchen untersuchten Dichten die Durchquerung von selten zu häufig wechselt. Belegt anhand der Rohdaten einen Fall, in dem ein ähnlicher Brandanteil mit verschiedenem Randergebnis einhergeht. Die Aussage gilt für die verwendete Rastergröße, Zündung und Nachbarschaft.
+3. **Eingriff.** Tragt je Waldkarte die Differenz `Brandanteil Streifen − Brandanteil verteilt` auf. Berichtet Median, mittlere Differenz und den Anteil der Fälle oberhalb der Diagonalen. Die Bezugsgröße beider Brandanteile ist der Wald **vor** der Entnahme. Nutzt **Messdaten anzeigen** zum Kopieren der Einzelbeobachtungen.
 
-Sugarscape verbindet lokale Suche mit räumlich verteilten Ressourcen, unterschiedlichen Sichtweiten und individuellen Bedürfnissen. Dadurch beeinflussen Menschen die Möglichkeiten der anderen, auch ohne gemeinsamen Plan. Die folgende **Raumwelt** greift diese Ideen auf und ergänzt veränderliche Ortsbewertungen und soziale Weitergabe. Sie ist eine eigene Lehrentwicklung. [Epstein & Axtell 1996][sugarscape-buch] · [Li & Wilensky, *Sugarscape 1*][sugarscape]
+## 4–6 · Wer bleibt, wer profitiert? {#block-2}
 
-<div class="lernweg" aria-label="Rückkopplung im Modell"><span>Lokal entscheiden</span><span aria-hidden="true">→</span><span>Orte nutzen und bewerten</span><span aria-hidden="true">→</span><span>Voneinander lernen</span><span aria-hidden="true">→</span><span>Anders entscheiden</span></div>
+### 4 · Schelling und die Persistenz einer räumlichen Ordnung
 
-Die Regeln sind **generisch**. Ein negatives Erlebnis kann als Warnung, ein positives als Empfehlung interpretiert werden. Beide verändern dieselbe Bewertungsvariable. So lassen sich mit derselben Welt ein gemiedener Ort und ein positiv besetzter Treffpunkt untersuchen.
+Ein Platz im Modell ist eine Position im Raster. Ein Umzug verändert sofort, wer für andere zur Nachbarschaft zählt. Schwellenwert, Besetzungsdichte und Anteile der zwei Typen beeinflussen das Ergebnis auf unterschiedliche Weise. Setzt nach einem stabilen, stark getrennten Lauf die Mindestähnlichkeit auf null und gebt im Commander `update-turtles update-globals` ein. Der Druck, die bisherige Nachbarschaft zu verlassen, ist jetzt weg. Eine Regel zum Wechsel in heterogene Nachbarschaften war zu keinem Zeitpunkt Teil dieses Modells. Die bereits entstandene Verteilung kann deshalb vollständig bestehen bleiben. [Schelling 1971][schelling]
 
-### So beginnt ihr
+**% similar** zählt gleichartige Nachbarschaftsbeziehungen unter allen besetzten Nachbarschaftsbeziehungen. Die neue **Zufallsreferenz** ist die erwartete Ähnlichkeit, wenn die beobachteten Typenzahlen zufällig auf die vorhandenen Plätze verteilt werden. **Überschuss** trennt die beobachtete Ähnlichkeit von dieser Erwartung. Ein Wert über null lässt offen, ob das Muster aus zwei großen Clustern oder vielen kleinen Inseln besteht. Bezieht deshalb die Karte ein. Für einen Merkmalsraum wäre die Siebung möglicher Nachbarn durch Ähnlichkeit selbst eine zusätzliche Regel. Einen entsprechenden Vergleich ermöglicht der letzte Block über Kontakt- statt Wohnnähe.
 
-**Für den sichtbaren Vergleich:** Die Tasten **Vergleich A**, **B** und **C** starten vollständige Versuche mit identischem Anfang. A zeigt eine einzelne Warnung, B ergänzt nur die Weitergabe, C verwendet stattdessen eine Empfehlung. Alle drei verwenden eine gleichmäßige Ressourcenlandschaft, damit die vorgegebenen Hügel den Vergleich nicht überlagern.
+### 5 · Sugarscape und die materielle Bilanz
 
-1. Wählt **1 Suche**, klickt **Neu starten** und beobachtet mit **40 Schritte** den Ausgangslauf. Alle Bewertungen beginnen bei null.
-2. Wählt die nächste Stufe. Die laufende Welt bleibt erhalten. Für einen Vergleich vom gleichen Anfang klickt ihr nach der Stufenwahl erneut **Neu starten**.
-3. Ab **3 Erfahrung** könnt ihr **Erlebnis setzen** wählen. Nur die gelb markierte Person bewertet ihren aktuellen Ort sofort anders. **Warnung** und **Empfehlung** schalten eigene Erfahrung ein und setzen direkt ein Erlebnis bei der ausgewählten gelben Person. Das Bewertungsumfeld überträgt ihr Urteil abgeschwächt auf benachbarte Zellen.
-4. Wechselt unter **Ansicht** zwischen Ressourcen, Nutzung, persönlicher und geteilter Bewertung. Mit **Ansicht anwenden** wird der Wechsel auch im pausierten Modell sichtbar.
+In Li und Wilenskys **Sugarscape 3** wechseln Personen auf das beste freie Feld ihrer begrenzten Sichtweite, verbrauchen ihren eigenen Zuckerbedarf und nehmen die gesamte lokale Ernte mit. Zellen erholen sich begrenzt. Wer seinen Vorrat aufbraucht oder das maximale Alter überschreitet, scheidet aus und wird durch eine neu gezogene Person ersetzt. Deshalb kann eine konstante Bevölkerungszahl erhebliche Unterversorgung und personellen Austausch verdecken. Eine günstige Position oder hohe Sichtweite muss sich über mehrere Züge erst in einem tatsächlichen Vorrat niederschlagen. Der Zucker ist hier zählbare Ressource und privater Vorrat. [Epstein & Axtell 1996][sugarscape-buch] · [Li & Wilensky, *Sugarscape 3*][sugarscape]
 
 ::: {.column-page}
-<div class="modell-rahmen modell-hauptmodell">
-<div class="modell-kopf"><span>NetLogo · Raumwelt: Regeln einzeln zuschalten</span><a href="modelle/raumwelt.html" target="_blank" rel="noopener">Groß öffnen ↗</a></div>
-<iframe class="modell-frame" src="modelle/raumwelt.html" title="Sugarscape-inspirierte Raumwelt mit schaltbaren Regeln und sozialem Lernen" height="1440" loading="lazy"></iframe>
+<div class="modell-rahmen">
+<div class="modell-kopf"><span>Sugarscape 3 · Wealth Distribution</span><a href="modelle/sugarscape-vermoegensverteilung.html" target="_blank" rel="noopener">Groß öffnen ↗</a></div>
+<iframe class="modell-frame" src="modelle/sugarscape-vermoegensverteilung.html" title="Sugarscape mit Lorenzkurve und Vorrats-Gini" height="830" loading="lazy"></iframe>
 </div>
 :::
 
-<div class="modell-legende"><span><i class="farbe farbe-negativ"></i>Negative Bewertung</span><span><i class="farbe farbe-positiv"></i>Positive Bewertung</span><span><i class="farbe farbe-neutral"></i>Nahezu neutral</span><span><i class="farbe farbe-person"></i>Ausgewählte Person</span></div>
+[Sugarscape 3 · NetLogo-Datei mit eingebetteter Originalkarte](modelle/sugarscape-vermoegensverteilung.nlogo)
 
-Die Grafik **Ressourcen und Versorgung** zeigt ab dem Start die verfügbare Ressourcenmenge pro Person und den mittleren Vorrat. Die übrigen Grafiken beziehen sich auf den letzten Erlebnisort. Bis zum ersten Erlebnis zeigt der Status **Noch kein Erlebnis**.
+### 6 · Dieselbe Ressourcenausstattung, ungleiche Vorräte
 
-Alle Modelle laufen direkt im Browser. **Personenfarben:** Rot und Blau zeigen negative beziehungsweise positive Urteile über den letzten Erlebnisort; Gelb markiert die ausgewählte Person. Rote oder blaue Verbindungslinien zeigen tatsächliche Weitergaben im letzten Schritt. Die untere Grafik zeigt, wie viele Personen den Ort negativ, nahezu neutral oder positiv bewerten.
+Die Lorenzkurve ordnet Personen nach ihrem privaten Vorrat und zeichnet gegen ihren kumulativen Bevölkerungsanteil den kumulativen Anteil am gesamten Zucker. Der Gini verdichtet diese Kurve. Lest **Gini** gemeinsam mit dem mittleren Vorrat und den Austritten. Ein gleichmäßigerer Bestand kann mit schlechterer Versorgung einhergehen, etwa wenn hohe Vorräte fehlen und die Zahl der mangels Zucker ersetzten Personen trotzdem steigt. `messwerte` gibt Tick, Bevölkerung, Ernte und Bedarf im letzten Tick, die bis dahin gezählten Mangel- und Altersaustritte, mittleren Vorrat und Gini aus.
 
-Auf schmalen Bildschirmen könnt ihr innerhalb der Modellfläche seitlich scrollen. **Groß öffnen** zeigt jedes Modell als eigene Seite. Im NetLogo-Tab **Model Info / Info** stehen Beschreibung, Ablauf und Literatur. Die ursprünglichen Beschreibungen der beiden Bibliotheksmodelle bleiben dort ebenfalls erhalten.
+### Quantitative Auswertung 4–6
 
-[Raumwelt als HTML](modelle/raumwelt.html){download="raumwelt.html"} · [NetLogo-Datei](modelle/raumwelt.nlogox) · [Quellcode](modelle/raumwelt.nls) · [Vollständige Modellbeschreibung](modellbeschreibung.qmd)
+- **Schelling.** Fixiert `density = 75`, variiert `%-similar-wanted` über 0, 30 und 55 und verwendet dieselben zehn Seeds je Einstellung. Zum Beispiel im Commander `set density 75 set %-similar-wanted 30 random-seed 42 setup`. Erfasst bei Schritt 0 und am Ende des Laufs, spätestens bei Schritt 150, **Überschuss** und **% unhappy**. Berichtet, welche Läufe bis dahin zur Ruhe kamen. Zeigt für einen stabilen Lauf mit hoher Trennung den Unterschied zwischen einer Schwelle null von Beginn an und einer Schwelle null **nach** der Clusterbildung.
+- **Sugarscape.** Vergleicht zwei Anfangspopulationen (z. B. 200 und 400) mit gleicher Landschaft und gleicher Spanne der Startvorräte. Haltet die Messwerte für Schritt 0, 50, 100 und 200 je Seed fest. Zeichnet Gini und Mangelersatz pro 100 Personen auf getrennten Achsen. Vergleicht Kurven zweier Läufe mit ähnlichem End-Gini, aber unterschiedlicher kumulierter Unterversorgung.
 
-### Welche Regel kommt hinzu?
+## 7–0 · Wer kennt welchen Ort? {#block-3}
 
-| Stufe | Neu hinzugefügte Regel | Beobachtungsfrage |
+Ein Ort kann für eine Gruppe als erreichbar, begehrt oder zu meiden gelten, während eine zweite Gruppe ihn kaum kennt oder anders einschätzt. Lage und materielle Ausstattung bleiben im folgenden Vergleich gleich. Die Beziehungen zwischen Personen entscheiden, **welche Beschreibung** des Orts überhaupt bei ihnen ankommt. Damit lassen sich Werlens alltägliche Regionalisierungen und Wardengas Räume der Wahrnehmung und Kommunikation als unterscheidbare Vorgänge untersuchen. Die Karte des Modells zeigt Zellen. Zur Analyse des Sozialraums braucht man zusätzlich Kontakte, Urteile und die Wege, auf denen sich diese verändern. [Werlen 1993][werlen] · [Wardenga 2002][wardenga]
+
+::: {.column-page}
+<div class="modell-rahmen modell-hauptmodell" id="raumwelt">
+<div class="modell-kopf"><span>Raumwelt · Erfahrung, Beziehungsnetz und Ortswahl</span><a href="modelle/raumwelt.html" target="_blank" rel="noopener">Groß öffnen ↗</a></div>
+<iframe class="modell-frame" src="modelle/raumwelt.html" title="Raumwelt mit vergleichbaren lokalen und sozialen Kontakten" height="1650" loading="lazy"></iframe>
+</div>
+:::
+
+[Raumwelt · NetLogo-Datei](modelle/raumwelt.nlogox) · [Quellcode](modelle/raumwelt.nls) · [ODD und Regeln](modellbeschreibung.qmd)
+
+### 7 · Eine Beobachtung ändert zuerst einen Handlungsspielraum
+
+Setzt die Landschaft auf **Gleich verteilt** und startet mit **Erfahrung**. Nach 40 Schritten setzt ihr ein negatives Erlebnis bei genau einer Person. Verwendet **Persönliche Bewertung** für diese Person und wechselt danach die Perspektive. Im Modell verschiebt die Bewertung, welche Zellen bei der nächsten Entscheidung attraktiv erscheinen. Sie ist eine private Deutung und wird durch ereignislose Besuche relativiert. Mit positivem Vorzeichen lässt sich dieselbe Regel als Empfehlung lesen. Die drei Vergleichstasten zeigen schnell, wie sich Einzelerfahrung, geteilte Warnung und geteilte Empfehlung unterscheiden.
+
+### 8 · Wohnnähe und Beziehungsnähe erzeugen andere Öffentlichkeiten
+
+Aktiviert **Weitergabe**. Unter **kontaktquelle** könnt ihr zwischen **Nahraum** und **Beziehungsnetz** wählen. Im Nahraum kommen Gesprächspartner von innerhalb dreier Zellen. Im Beziehungsnetz hat jede Person sechs feste Kontakte, die auch am anderen Kartenrand wohnen können. A und B sind zunächst räumlich durchmischte Kontaktgruppen. **binnenkontakte** verändert bei Neustart, wie häufig dieselbe Gruppe bei der Ziehung der Verbindungen bevorzugt wird. Im Interface sieht man den *realisierten* Binnenanteil. Eine Brücke im Netz kann für eine Warnung dieselbe Rolle spielen wie der letzte zusammenhängende Waldpfad in Block 1. Beim Lernen wählen Personen nur einen Kontakt pro Tick und können Urteile vergessen oder relativieren. [Centola 2010][centola]
+
+### 9 · Ein öffentlicher Ruf und zwei private Urteile
+
+Mit **Gemeinsame Spuren** können Besuchende eine bekannte Bewertung am Ort hinterlassen und später eine dort sichtbare Bewertung aufnehmen. Ein öffentlicher Wert nahe null kann dabei positive und negative Urteile verdecken. Er kann auch bedeuten, dass kaum noch jemand seine Bewertung hinterlässt. Vergleicht **Urteil A / B**, den **geteilten Ruf**, die Kurven **Informierte nach Kontaktgruppe** und die tatsächliche Nutzung. Die Kartenansichten **Kontaktgruppen**, **Geteilte Bewertung** und **Nutzung** zeigen unterschiedliche Variablen derselben Welt. Beim Interpretieren eines Shitstorms wäre analog zu unterscheiden, wer etwas äußert, wer damit in Kontakt kommt und wer dadurch sein Verhalten ändert. Brady et al. untersuchen soziale Verstärkung von Empörungsäußerungen. Der Modellindikator „Informierte“ misst hier den Anteil der Personen mit einem Ortsurteil über einer festen Betragsschwelle. [Brady et al. 2021][brady]
+
+Setzt für den Streit zweier Darstellungen 40 Ticks nach der Warnung eine **Gegenerzählung zum selben Ort**. Eine Person aus der anderen Kontaktgruppe vertritt nun eine gleich starke Empfehlung, unabhängig davon, wo sie sich gerade aufhält. Der Inhalt und seine erste Quelle sind gesetzt. Ob beide Öffentlichkeiten getrennt bleiben oder die Empfehlung über Gruppengrenzen weitergegeben wird, ist das Ergebnis des Laufs.
+
+### 0 · Wann trägt sich ein Hotspot durch seine eigene Nutzung?
+
+Schaltet **Nutzungsfeedback** zuletzt zu. Bei positiver Präsenzwirkung erhöht bisherige Nutzung die Attraktivität. Bei negativer begünstigt dieselbe Spur Ausweichen. Ein häufig besuchter Ort kann so aus günstigen Ressourcen, aus einer Empfehlung oder aus der Sichtbarkeit früherer Besuche hervorgehen. Ein Endbild allein unterscheidet diese Ursachen nicht. Verbleibende Unterschiede bei gleicher Ressourcenkarte, gleichem Impuls und veränderter Rückkopplung sind deshalb der eigentliche Vergleich. Bei Salganik et al. variieren sichtbare Entscheidungen anderer den Erfolg im Musikmarkt. Bei van de Rijt et al. geht es um die Folgen zufällig zugeteilter Anfangserfolge. [Salganik et al. 2006][salganik] · [van de Rijt et al. 2014][rijt]
+
+Für Instagram stellt sich damit eine empirische Frage. Wann führt die Online-Sichtbarkeit tatsächlich zu anderen Besuchen, und wann wird ein ohnehin viel besuchter Ort häufiger gezeigt? Lowe Mackenzie et al. untersuchen dafür Besuche in State Parks in Oregon und unterscheiden Parks und Beiträge nach ihrem Instagram-Engagement. Das ist eine mögliche Prüfung der Richtung einer Rückkopplung mit beobachtetem Verhalten. [Lowe Mackenzie, Dundas & Zhao 2024][mackenzie]
+
+### Quantitative Auswertung 7–0 {#versuch}
+
+Haltet **Gleich verteilt**, 100 Personen, Sicht 4, Bewertungsgewicht 2 und Erkundung 5 % fest. Nehmt je Versuchsbedingung dieselben Startwerte. In einem Paar sollen Ort und Person des Impulses vergleichbar sein. Für den Netzvergleich beginnt die Weitergabe in beiden Fällen ohne Nachrichten. Wählt daher nach 40 Ticks die Person, die der Kartenmitte am nächsten ist. Folgendes Beispiel startet den Netzlauf und gibt die erste Zeile aus.
+
+~~~text
+set startwert 42 set landschaft "Gleich verteilt" set kontaktquelle "Beziehungsnetz"
+set binnenkontakte 90 stufe 4 setup
+repeat 40 [go]
+set fokus [who] of min-one-of turtles with [kontaktgruppe = 0] [distancexy 0 0]
+warnung
+messwerte
+~~~
+
+| Vergleich | Konstanter Anfang und Variation | Auswertung bis 120 Ticks nach Impuls |
 |:--|:--|:--|
-| **1 · Suche** | Einen möglichst ressourcenreichen freien Ort innerhalb der Sichtweite wählen; gelegentlich zufällig erkunden. | Welche Konzentrationen entstehen durch die Ausgangslandschaft? |
-| **2 · Ressourcen** | Ernte verbraucht Ressourcen; sie wachsen begrenzt nach. | Wie verändern Knappheit und Konkurrenz die Nutzung? |
-| **3 · Erfahrung** | Ein Erlebnis verändert die private Bewertung einer Person. Ereignislose Besuche relativieren bekannte Bewertungen. | Wie verändert sich das Verhalten nach einer eigenen Erfahrung? |
-| **4 · Weitergabe** | In lokalen Kontakten Ortsbewertungen übernehmen und weitergeben. | Wie weit reicht eine Bewertung über die Person mit dem ursprünglichen Erlebnis hinaus? |
-| **5 · Gemeinsame Spuren** | Die öffentliche Ortsbewertung beim Besuch lesen und verändern. | Wie unterscheiden sich persönliche Perspektive, geteilter Ruf und Nutzung? |
-| **6 · Nutzungsfeedback** | Bisherige Nutzung wirkt auf spätere Ortsentscheidungen zurück. | Wann verstärkt positive Präsenzwirkung eine Konzentration? Wann begünstigt negative Präsenzwirkung Ausweichen? |
+| **7 → 8 · Reichweite** | Erfahrung, Weitergabe im Nahraum, Weitergabe im Beziehungsnetz. Gleicher Impuls und gleicher Seed. | Anteil Informierter, Fernkontakte und Zeitpunkt, an dem die Hälfte einer Gruppe informiert ist. Wird die Hälfte nicht erreicht, vermerkt das gesondert. |
+| **8 → 9 · Getrennte Öffentlichkeiten** | Zwei Einstellungen der Binnenkontakte im Beziehungsnetz (z. B. 50 und 90 %), jeweils mit Gegenerzählung nach weiteren 40 Ticks. Vergleicht zunächst ohne gemeinsame Spur. Schaltet die Spur erst für einen separaten Kontrast hinzu. | Gruppenunterschied der Informierten in Prozentpunkten und Differenz der mittleren vorzeichenbehafteten Urteile. Vergleicht diese mit Ruf, gruppenübergreifenden Nachrichten und Besuchen am Erlebnisort. |
+| **9 → 0 · Verstärkung** | Startet beide Läufe mit **Gemeinsame Spuren**. Schaltet erst nach demselben positiven Impuls **nutzungsfeedback?** ein. Vergleicht Präsenzwirkung 0 und +0,15. Negativer Impuls und negative Präsenzwirkung sind zwei separate Variationen. | Vergleicht Nutzung am Erlebnisort und **Top 10 Nutzung (%)**. Der zweite Indikator erfasst, ob die Konzentration im Raster zunimmt. Er steigt auch, wenn sich der Hotspot an einer anderen Zelle bildet. |
 
-Die fünf Regelschalter sind unabhängig bedienbar. Die Stufentasten wählen eine aufeinander aufbauende Kombination. **Ausschalten beendet einen Lern- oder Rückkopplungsprozess; bereits gespeicherte private Bewertungen bleiben bis zum Vergessen oder Neustart erhalten.**
+Der **Commander** gibt mit `messwerte` Parameter und Messwerte zum aktuellen Tick aus. Dasselbe macht die Schaltfläche **Messwerte in Commander**. Protokolliert beim Impuls und 40, 80 und 120 Ticks danach. Für die halbe Gruppenreichweite lest ihr den ersten entsprechenden Tick in der Kurve ab. Vergleicht die Paardifferenzen über mindestens zehn Startwerte und hebt einen Fall hervor, der eurer Ausgangserwartung widerspricht. Prüft anhand der Kontakt-, Meinungs- und Nutzungswerte, welcher Schritt der angenommenen Kette in diesem Fall schwach war.
 
-### Was bedeutet Lernen von anderen?
+## Was gilt als Erklärung? {#einordnung}
 
-Eine Person fragt eine zufällig ausgewählte andere Person innerhalb von drei Zellen nach deren letzter Ortsnachricht. Eine erste Information über einen bisher unbekannten Ort übernimmt sie zunächst. Bei bereits bekanntem Ort gleicht sie ihr Urteil mit der eingestellten Lernrate an; bei Lernrate null findet keine Übernahme statt. Auch eine übernommene Nachricht kann weiterwandern. Dadurch kann sie einen Ort bewerten, an dem sie selbst kein entsprechendes Erlebnis hatte.
-
-Bandura liefert den Hintergrund zur Unterscheidung eigener Erfahrung und sozialen Lernens; Axelrod untersucht an einem anderen Modell lokale soziale Beeinflussung und kollektive Muster. Unsere konkrete Nachrichtenregel ist eine eigene Modellsetzung. Eine Imitation erfolgreicher Suchstrategien ist hier nicht enthalten. [Bandura 1977][bandura] · [Axelrod 1997][axelrod]
-
-## 4 · Ein kontrollierter Vergleich {#versuch}
-
-**Erwartung vor dem Lauf:** Wie viele Personen werden einen Ort nach einem einzigen negativen Erlebnis bewerten, wenn Weitergabe ausgeschaltet beziehungsweise eingeschaltet ist?
-
-| Schritt | Lauf A · eigene Erfahrung | Lauf B · zusätzlich Weitergabe |
-|:--|:--|:--|
-| Anfang | Stufe 3, Startwert 42, Neu starten | Stufe 4, Startwert 42, Neu starten |
-| Vor dem Erlebnis | Einmal **40 Schritte** | Einmal **40 Schritte** |
-| Impuls | **Warnung** einmal drücken | **Warnung** einmal drücken |
-| Beobachtung | Viermal **40 Schritte**, also bis Schritt 200 | Viermal **40 Schritte**, also bis Schritt 200 |
-| Festhalten | Informierte, Bewertungen, Nutzungskarte | Dieselben Größen und eine Erklärung der Unterschiede |
-
-Vor dem ersten Erlebnis enthalten beide Läufe keine Ortsnachricht. Nach der Zuschaltung können sich Zufallsfolgen und Kontaktgelegenheiten auseinanderentwickeln. Ein gleicher Startwert garantiert deshalb keine identischen späteren Wege. Wiederholt den Vergleich mit mehreren Startwerten. **Informierte** zählt Personen mit einer Bewertung des letzten Erlebnisorts von mindestens 0,10 im Betrag; die Zahl sagt nichts über die Richtigkeit der Nachricht aus.
-
-Erweitert den Versuch jeweils um **eine** Regel:
-
-- **Gemeinsame Raumkonstruktion:** Geteilte Ortsbewertung zuschalten und persönliche Perspektiven mit öffentlichen Spuren vergleichen.
-- **Rückkopplung:** Nutzungsfeedback mit positiver und negativer Präsenzwirkung vergleichen. Die übrigen Regeln bleiben gleich.
-- **Wandel:** Ein positives Erlebnis setzen oder Weitergabe beenden. Wie lange bleibt die bisherige Ordnung bestehen?
-- **Ausgangslage:** Den Versuch mit der Landschaft **Gleich verteilt** wiederholen. Welche Muster hängen schon von den Ressourcenbergen ab?
-
-## 5 · Was wird als Raum konstruiert? {#einordnung}
-
-Ein Ort besitzt anfangs Ressourcen und eine Lage, aber noch keinen schlechten Ruf. Durch Erleben und Weitererzählen können mehrere Menschen ihm eine Bedeutung zuschreiben. Diese Bedeutung verändert ihre Wahl. Veränderte Nutzung wirkt wiederum auf spätere Entscheidungen zurück. Werlens handlungszentrierte Perspektive hilft, nach diesen Praktiken und ihren räumlichen Folgen zu fragen. Das Modell bildet davon nur ausgewählte Mechanismen ab. [Werlen 1993][werlen]
-
-**Die Regeln und Ausgangsbedingungen werden von uns gesetzt.** Das Muster entsteht durch ihre wiederholte lokale Anwendung. Agenten lernen hier Ortsbewertungen; die grundlegende Entscheidungsheuristik selbst wird während des Laufs nicht neu erfunden.
-
-Ein ähnliches Kartenbild kann durch Ressourcenverteilung, eine Warnung, Weitergabe oder Nutzungsrückkopplung entstehen. Ein erfolgreicher Lauf zeigt, dass die Regeln ein Muster erzeugen können. Welche Prozesse in einer wirklichen Situation wirken, braucht weitere Begründung. [Epstein, Kapitel 1][epstein]
-
-### Arbeitsprodukt
-
-Sichert zwei Screenshots beim selben Auswertungsschritt. Notiert Startwert, Landschaft, Anfangsparameter, Regelschalter sowie Vorzeichen und Zeitpunkt der Erlebnisse. Erklärt **eine lokale Regel, eine dadurch veränderte Wechselwirkung und das entstandene räumliche Muster**. Ergänzt eine Grenze der Interpretation. Die [Modellbeschreibung nach ODD](modellbeschreibung.qmd) hilft, Implementierung und Interpretation auseinanderzuhalten. [Grimm et al. 2020][odd]
-
-## Literatur mit Leseauftrag
-
-| Quelle | Wofür lesen? |
-|:--|:--|
-| [Wilensky · Hill Climbing Example][hill] | Nachbarschaftsregel und vorgegebene Landschaft prüfen. |
-| [Schelling 1971][schelling] und [Wilenskys Umsetzung][segregation] | Individuelle Schwelle, Umzugsregel und kollektives Ergebnis unterscheiden. |
-| [Epstein & Axtell 1996][sugarscape-buch] und [Sugarscape 1][sugarscape] | Ressourcen, Sichtweite und Bedarf als lokale Bedingungen verstehen. |
-| [Bandura 1977][bandura] | Eigene Erfahrung und Lernen über andere unterscheiden. |
-| [Axelrod 1997][axelrod] | Lokale Beeinflussung und kollektive Muster nachvollziehen. |
-| [Werlen 1993][werlen] | Nach Handlungen und Bedeutungen hinter räumlichen Ordnungen fragen. |
-| [Grimm et al. 2020 · ODD][odd] | Regeln, Reihenfolge und Anfangsbedingungen nachvollziehbar beschreiben. |
+Ein Gleichstand bei Brandfläche, Gini oder Nutzung lässt mehrere räumliche Strukturen zu. Baut deshalb eure Erklärung auf einer **Unterscheidung zwischen zwei Mechanismen** auf und sagt vorher, welche beiden Messgrößen sie trennen könnten. Modelle zeigen, ob ein vorgeschlagener Prozess das Muster unter den gesetzten Bedingungen erzeugen kann. Zur Prüfung an einem wirklichen Ort bräuchte man zusätzlich Beobachtungen der Kontakte, Bewertungen oder Ressourcenflüsse, die konkurrierende Erklärungen auseinanderhalten. Bei Gipfeln und Grünzugang hing der Befund ebenfalls von der Definition der Kandidaten, des Zugangs und der Vergleichsgröße ab. Hier werden diese Setzungen als lokale Regeln und Gegenversuche überprüfbar. [Epstein 2008][epstein] · [Grimm et al. 2020][odd]
 
 [hill]: https://ccl.northwestern.edu/netlogo/models/HillClimbingExample
 [segregation]: https://ccl.northwestern.edu/netlogo/models/Segregation
 [schelling]: https://doi.org/10.1080/0022250X.1971.9989794
+[perkolation]: https://doi.org/10.1017/S0305004100032680
+[fire]: https://ccl.netlogo.org/netlogo/models/Fire
 [sugarscape-buch]: https://www.brookings.edu/books/growing-artificial-societies/
-[sugarscape]: https://ccl.northwestern.edu/netlogo/models/Sugarscape1ImmediateGrowback
-[bandura]: https://search.worldcat.org/title/social-learning-theory/oclc/2635133
-[axelrod]: https://doi.org/10.1177/0022002797041002001
+[sugarscape]: https://ccl.northwestern.edu/netlogo/models/Sugarscape3WealthDistribution
 [werlen]: https://doi.org/10.3112/erdkunde.1993.04.01
-[epstein]: https://assets.press.princeton.edu/chapters/s8277.pdf
+[wardenga]: https://homepage.univie.ac.at/christian.sitte/FD/artikel/ute_wardenga_raeume.htm
+[centola]: https://doi.org/10.1126/science.1185231
+[brady]: https://doi.org/10.1126/sciadv.abe5641
+[salganik]: https://doi.org/10.1126/science.1121066
+[rijt]: https://pmc.ncbi.nlm.nih.gov/articles/PMC4024896/
+[mackenzie]: https://muse.jhu.edu/pub/19/article/922691
+[epstein]: https://www.jasss.org/11/4/12.html
 [odd]: https://doi.org/10.18564/jasss.4259

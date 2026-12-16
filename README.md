@@ -17,7 +17,7 @@ Im Fallbeispiel **„Der perfekte Gipfel“** leitet ihr aus einem digitalen Gel
 
 Bei **„Grünzugang“** übertragt ihr diese Modellkritik auf eine stadtgeographische Frage. Für Marburg untersucht ihr, wie sich eine niedrigere Mindestfläche für Parks auf den Anteil der Bevölkerung innerhalb von 300 Metern Luftlinie zum nächsten berücksichtigten Park auswirkt. Ihr verbindet die Entscheidung für jede Zensuszelle mit einer bevölkerungsgewichteten Quote und besprecht, welche Daten nötig wären, um Fußwege, Parkeingänge und Barrieren in das Modell einzubeziehen. [Résumé zum Grünzugang](content/gruenzugang/resume.qmd)
 
-Der Block [**„Raumkonstruktion“**](content/raumkonstruktion/index.qmd) untersucht, wie aus lokalen Regeln und sozialem Lernen räumliche Ordnung entsteht. Hill Climbing, Schellings Segregationsmodell und eine eigene, von Sugarscape inspirierte Raumwelt laufen als eingebettete NetLogo-Modelle im Browser. In der Raumwelt lassen sich Ressourcenverbrauch, eigene Erfahrung, soziale Weitergabe, geteilte Ortsbewertungen und Nutzungsfeedback einzeln zuschalten. Die Modellbeschreibungen im Info-Tab dokumentieren Regeln, Grenzen und Literatur.
+Der Block [**„Raumkonstruktion“**](content/raumkonstruktion/index.qmd) beginnt mit Hill Climbing und Schelling. Waldbrandmodelle zeigen, wie Dichte und Anordnung die Erreichbarkeit ändern. Sugarscape trennt Ressourcenverbrauch, Vorratsverteilung und Austritte. In der Raumwelt lassen sich Nahkontakte und Beziehungsnetze als Quellen von Ortsbewertungen vergleichen. Die Modellwerkstatt verbindet die eingebetteten NetLogo-Modelle mit quantitativen Vergleichen und stellt sie auch lokal bereit.
 
 ## Vom QGIS-Projekt zur nachvollziehbaren Analyse
 

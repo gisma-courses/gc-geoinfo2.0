@@ -1,6 +1,6 @@
 ---
 title: "Themenblock 3 · Raumkonstruktion"
-subtitle: "Wie aus lokalen Regeln eine gemeinsame räumliche Ordnung entsteht"
+subtitle: "Derselbe Ort, unterschiedliche Räume"
 title-block-banner: true
 lang: de
 format:
@@ -9,30 +9,22 @@ format:
     toc-depth: 2
 ---
 
-[← Kursübersicht](../../index.qmd) · [Interaktive Modellwerkstatt](vorlesungseinstieg.qmd) · [Modellbeschreibung](modellbeschreibung.qmd)
+[← Kursübersicht](../../index.qmd) · [Modellwerkstatt](vorlesungseinstieg.qmd) · [Modellbeschreibung](modellbeschreibung.qmd)
 
-## Worum es geht
+## Vom Ausschnitt zur räumlichen Ordnung
 
-**Wie entsteht räumliche Ordnung, obwohl niemand das Gesamtmuster plant?** Wir greifen Hill Climbing und Schellings Segregationsmodell wieder auf. Aus ihren lokalen Such- und Nachbarschaftsregeln entwickeln wir die Ideen einer komplexeren Welt: Ressourcen werden verbraucht, Personen sammeln Erfahrungen, lernen voneinander und verändern gemeinsame Ortsbewertungen.
+In den Blöcken **Gipfel** und **Grünzugang** hing ein Ergebnis davon ab, wie wir einen Gipfel, eine Nachbarschaft oder erreichbares Grün operationalisieren. In Block 3 sind diese Setzungen Teil einer Dynamik. Wer nur einen Ausschnitt des Wertefelds sieht, findet möglicherweise nicht das globale Maximum. Wer nur die eigene Nachbarschaft beurteilt, kann über viele Umzüge eine getrennte Stadt hervorbringen. Wer einen Ort vor allem durch Empfehlungen kennt, bewegt sich in einem anderen Handlungsraum als jemand mit denselben physischen Möglichkeiten und anderen Kontakten.
 
-Eine von Sugarscape inspirierte **Raumwelt** macht diese Regeln einzeln schaltbar. Dieselbe generische Bewertung kann als positive Empfehlung oder negative Warnung wirken. Damit untersuchen wir, wie Hotspots, geteilte Orientierungen und gemiedene Orte entstehen und sich verändern. Alle drei Modelle sind direkt [im Browser eingebettet](vorlesungseinstieg.qmd). Eine lokale NetLogo-Installation ist nicht erforderlich.
+Wir beginnen mit [Hill Climbing und Schelling](vorlesungseinstieg.qmd#einstieg). Danach wechseln Modell, Einheit und passende Messgröße. Die drei Blöcke enden jeweils mit einer quantitativen Auswertung.
 
-Der zusätzliche Abstraktionsschritt betrifft die **Entstehungsregeln räumlicher Strukturen**. Wir legen Bedingungen und individuelle Handlungsmöglichkeiten fest und untersuchen, welche Ordnung daraus hervorgeht. [Epstein & Axtell 1996](https://www.brookings.edu/books/growing-artificial-societies/) · [Epstein, Kapitel 1](https://assets.press.princeton.edu/chapters/s8277.pdf)
-
-## Ablauf
-
-| Sitzung | Leitproblem | Gemeinsame Arbeit |
+| Werkstatt | Fragestellung | Quantitative Beobachtung |
 |:--|:--|:--|
-| **1 · Lokale Regeln, kollektive Muster** | Wie entsteht ohne zentralen Plan eine räumliche Konzentration oder Trennung? | Hill Climbing und Schelling wieder aufgreifen. Vorgegebene Landschaft, lokale Information und entstandenes Muster unterscheiden. |
-| **2 · Eine Welt erweitern** | Was ändert sich durch Knappheit, eigene Erfahrung und Lernen von anderen? | Die Raumwelt schrittweise erweitern. Ein Erlebnis setzen und Varianten mit gleicher Ausgangslage vergleichen. |
-| **3 · Gemeinsam Raum konstruieren** | Wie verändern geteilte Bewertungen und wiederholte Nutzung die weitere Entwicklung? | Öffentliche Spuren und Nutzungsfeedback einzeln zuschalten. Positive und negative Raumkonstruktion, Wandel und Aussagegrenzen untersuchen. |
-
-## Arbeitsweise
-
-Jede neue Regel beginnt mit einer Erwartung. Danach beobachten wir ihren Effekt auf Personen, Nutzung und Bewertungen. Ein ähnliches Muster kann aus unterschiedlichen Mechanismen entstehen. Wir dokumentieren deshalb auch die Anfangsbedingungen und den zeitlichen Ablauf.
-
-Die [Modellwerkstatt](vorlesungseinstieg.qmd) enthält die eingebetteten Modelle, Versuche und Quellen. Im NetLogo-Tab **Info** steht bei jedem Modell eine auf die Umsetzung abgestimmte Beschreibung. Für die Raumwelt stehen die vollständige [ODD-Beschreibung](modellbeschreibung.qmd) und der Quellcode bereit. [Grimm et al. 2020](https://doi.org/10.18564/jasss.4259)
+| [**1–3 · Vom Wertefeld zur erreichbaren Fläche**](vorlesungseinstieg.qmd#block-1) | Welche Chancen eröffnet eine Nachbarschaft? Bei welchen Verbindungen ändert ein Eingriff die erreichbare Fläche? | Ziellücke, Durchquerungswahrscheinlichkeit, Brandanteil, gepaarte Wirkung eines Eingriffs. |
+| [**4–6 · Wer bleibt, wer profitiert?**](vorlesungseinstieg.qmd#block-2) | Warum bleibt eine Trennung nach Wegfall des Umzugsanreizes bestehen? Wie entstehen Vorratsunterschiede unter Ressourcenverbrauch? | Nachbarschaftsähnlichkeit relativ zur Zufallsreferenz, Unterversorgung, Lorenzkurve und Gini. |
+| [**7–0 · Wer kennt welchen Ort?**](vorlesungseinstieg.qmd#block-3) | Wer kann eine Warnung oder Empfehlung hören, wer macht daraus einen Ruf und wann ändert sich dadurch die Nutzung? | Reichweite nach Kontaktgruppe, Fernkontakte, gruppenspezifische Bewertungen und Nutzungskonzentration. |
 
 ## Arbeitsprodukt
 
-Vergleicht zwei Läufe und sichert zwei Screenshots beim selben Auswertungsschritt. Notiert Startwert, Landschaft, Anfangsparameter, aktive Regeln und gesetzte Erlebnisse. Erklärt eine lokale Regel, die daraus folgende Wechselwirkung und das räumliche Muster. Benennt außerdem eine Grenze eurer Interpretation. Der [Versuch zur Informationsweitergabe](vorlesungseinstieg.qmd#versuch) bietet einen gemeinsamen Ausgangspunkt.
+Pro Block dokumentiert ihr einen kontrollierten Vergleich mit Parametern, Startwerten und Beobachtungshorizont. Legt vor dem Lauf fest, welche Kennzahl und welche räumliche Darstellung eure Hypothese prüfen. Nehmt eine Verteilung oder Zeitreihe über mehrere Läufe und eine konkrete Karte bzw. Perspektive hinzu, an der der Mechanismus verfolgt werden kann. Am Schluss formuliert ihr, welche zusätzliche Beobachtung im Feld zwischen zwei plausiblen Erklärungen unterscheiden würde.
+
+Die Modellwerkstatt enthält die Browserfassungen, native NetLogo-Dateien, die Einstellungen für die Auswertungen und Literatur an den jeweiligen Modellen.

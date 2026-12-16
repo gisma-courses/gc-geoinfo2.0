@@ -81,6 +81,19 @@ to update-globals
 end
 
 
+
+to-report referenz-aehnlichkeit
+  let n count turtles
+  if n <= 1 [ report 0 ]
+  let a count turtles with [color = 105]
+  let b n - a
+  report 100 * (a * (a - 1) + b * (b - 1)) / (n * (n - 1))
+end
+
+to-report aehnlichkeit-ueberschuss
+  report percent-similar - referenz-aehnlichkeit
+end
+
 ; Copyright 1997 Uri Wilensky.
 ; See Info tab for full copyright and license.]]></code>
   <widgets>
@@ -114,16 +127,21 @@ end
     <monitor x="965" precision="1" y="260" height="60" fontSize="11" width="100" display="num-unhappy">count turtles with [not happy?]</monitor>
     <monitor x="965" precision="1" y="55" height="60" fontSize="11" width="100" display="# agents">count turtles</monitor>
     <monitor x="965" precision="1" y="120" height="60" fontSize="11" width="100" display="% similar">percent-similar</monitor>
+
+    <monitor x="290" y="430" height="53" fontSize="11" width="135" precision="1" display="Zufallsreferenz (%)">referenz-aehnlichkeit</monitor>
+    <monitor x="431" y="430" height="53" fontSize="11" width="155" precision="1" display="Überschuss (Prozentpunkte)">aehnlichkeit-ueberschuss</monitor>
   </widgets>
   <info><![CDATA[## IM KURS: NACHBARSCHAFT UND UNBEABSICHTIGTE ORDNUNG
 
-Dieses eingebettete Modell ist Uri Wilenskys **Segregation**. Der Simulationscode ist unveraendert. Diese deutsche Lesehilfe ergaenzt die originale Modellbeschreibung weiter unten. Die ergaenzte Fassung behaelt die Lizenz CC BY-NC-SA 3.0 des Modells.
+Dieses eingebettete Modell ist Uri Wilenskys **Segregation**. Die Umzugsregel ist unveraendert. Die Kursfassung ergänzt eine Zufallsreferenz. Diese deutsche Lesehilfe ergaenzt die originale Modellbeschreibung weiter unten. Die ergaenzte Fassung behaelt die Lizenz CC BY-NC-SA 3.0 des Modells.
 
 **Regel:** Zwei zufaellig zugewiesene Agententypen bewerten den Anteil gleicher Typen in den acht Nachbarzellen. Der Regler `%-similar-wanted` gibt den Mindestanteil an. Leere Nachbarzellen zaehlen nicht zum Nenner; ohne Nachbarn gilt die Person als zufrieden. Unzufriedene Agenten bewegen sich in zufaelliger Richtung und Entfernung bis zu einem freien Platz. Erst nach den Umzuegen werden Zufriedenheit und Kennzahlen neu bestimmt. Ein Umzug garantiert deshalb keinen zufriedenstellenden Zielort. Die Welt besitzt umlaufende Raender. Der Lauf stoppt, sobald alle zufrieden sind.
 
 **Bedienung:** `density` bestimmt die anfangs besetzten Plaetze und wird erst mit `setup` wirksam. Waehlt beispielsweise `%-similar-wanted = 30`, dann `setup` und `go`. Der Typ wird nicht gelernt und wechselt nicht. Die Schwelle ist fuer alle gleich. Die Umsetzung enthaelt weder Einkommen noch Wohnpreise, institutionelle Diskriminierung oder eine soziale Lernregel.
 
 **Kennzahl:** `% similar` ist der Anteil gleichartiger Nachbarschaftsbeziehungen an allen gezaehlten Nachbarschaftsbeziehungen. Er ist in dieser konkreten Implementierung nach Nachbarschaftsgroesse gewichtet; er ist kein ungewichteter Mittelwert der Prozentwerte aller Personen. `% unhappy` ist der Anteil unzufriedener Agenten. Im Beispiel wird etwa 30 Prozent gewuenschte Aehnlichkeit mit der resultierenden Aehnlichkeit verglichen; eine bestimmte Endzahl wird nicht garantiert.
+
+**Zufallsreferenz:** Die erwartete Gleichartigkeit bei zufälliger Verteilung der vorhandenen Typenzahlen auf die besetzten Plätze. Der Überschuss ist die beobachtete Gleichartigkeit minus diese Referenz in Prozentpunkten.
 
 **Was entsteht?** Die staerkere raeumliche Trennung kann aus vielen lokalen Entscheidungen entstehen, ohne einen zentralen Trennungsplan. Ein aehnliches Kartenbild in einer wirklichen Stadt belegt diesen Mechanismus nicht. Die Raumwelt fuehrt spaeter veraenderliche Ortsbewertungen und soziale Weitergabe hinzu; beides ist hier noch nicht implementiert.
 

@@ -17,8 +17,14 @@ def build():
     pattern = r'(<script\b[^>]*id="nlogo-code"[^>]*>).*?(</script>)'
     if len(re.findall(pattern, template, re.S)) != 1:
         raise ValueError("Expected one native NetLogo model in the offline template")
-    for name in ["hill-climbing", "segregation", "raumwelt"]:
-        source = (FOLDER / (name + ".nlogox")).read_text()
+    files = [
+        "hill-climbing.nlogox", "segregation.nlogox", "raumwelt.nlogox",
+        "Fire-Simulation-1.nlogo", "Fire2.nlogo", "sugarscape-vermoegensverteilung.nlogo",
+    ]
+    for filename in files:
+        native_model = FOLDER / filename
+        name = native_model.stem
+        source = native_model.read_text()
         if "</script" in source.lower():
             raise ValueError("Native model contains a script terminator")
 

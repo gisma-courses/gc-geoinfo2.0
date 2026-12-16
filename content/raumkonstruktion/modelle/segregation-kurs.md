@@ -1,6 +1,6 @@
 ## IM KURS: NACHBARSCHAFT UND UNBEABSICHTIGTE ORDNUNG
 
-Dieses eingebettete Modell ist Uri Wilenskys **Segregation**. Der Simulationscode ist unveraendert. Diese deutsche Lesehilfe ergaenzt die originale Modellbeschreibung weiter unten. Die ergaenzte Fassung behaelt die Lizenz CC BY-NC-SA 3.0 des Modells.
+Dieses eingebettete Modell ist Uri Wilenskys **Segregation**. Die Umzugsregel ist unveraendert. Die Kursfassung ergänzt eine Zufallsreferenz. Diese deutsche Lesehilfe ergaenzt die originale Modellbeschreibung weiter unten. Die ergaenzte Fassung behaelt die Lizenz CC BY-NC-SA 3.0 des Modells.
 
 **Regel:** Zwei zufaellig zugewiesene Agententypen bewerten den Anteil gleicher Typen in den acht Nachbarzellen. Der Regler `%-similar-wanted` gibt den Mindestanteil an. Leere Nachbarzellen zaehlen nicht zum Nenner; ohne Nachbarn gilt die Person als zufrieden. Unzufriedene Agenten bewegen sich in zufaelliger Richtung und Entfernung bis zu einem freien Platz. Erst nach den Umzuegen werden Zufriedenheit und Kennzahlen neu bestimmt. Ein Umzug garantiert deshalb keinen zufriedenstellenden Zielort. Die Welt besitzt umlaufende Raender. Der Lauf stoppt, sobald alle zufrieden sind.
 

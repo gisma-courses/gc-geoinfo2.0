@@ -6,10 +6,14 @@
 globals [
   fokus ereignis-ort ereignis-person ereignis-wert ereignis-tick
   impulse kontakte eigene-besuche protokoll ressourcen-entnommen plan-personen
+  fernkontakte gruppenwechsel netz-binnenvorgabe gegenimpuls-tick
 ]
 patches-own [ ort kapazitaet ressourcen ruf nutzung besuche ]
 directed-link-breed [nachrichten nachricht]
-turtles-own [ wissen bekannte-orte sicht bedarf vorrat botschaft-ort botschaft-wert ]
+turtles-own [
+  wissen bekannte-orte sicht bedarf vorrat botschaft-ort botschaft-wert
+  kontaktgruppe kontaktpersonen unterdeckt?
+]
 
 to startup
   setup
@@ -23,6 +27,7 @@ to setup
   set ereignis-person -1
   set ereignis-wert 0
   set ereignis-tick -1
+  set gegenimpuls-tick -1
   set protokoll []
   ask patches [
     set ort (pxcor - min-pxcor) + world-width * (pycor - min-pycor)
@@ -46,12 +51,35 @@ to setup
       set vorrat 5 + random-float 5
       set botschaft-ort -1
       set botschaft-wert 0
+      set kontaktgruppe who mod 2
+      set unterdeckt? false
     ]
   ]
+  beziehungsnetz-bilden
   set fokus 0
   reset-ticks
   notieren "Setup"
   zeichnen
+end
+
+to beziehungsnetz-bilden
+  set netz-binnenvorgabe binnenkontakte
+  ;; Das potenzielle Netz ist in beiden Kontaktvarianten vorhanden. Seine
+  ;; Ziehung verändert die Zufallsfolge der Bewegung und Ortssuche nicht.
+  with-local-randomness [
+    ask turtles [
+      let gruppe kontaktgruppe
+      let kandidaten other turtles
+      set kontaktpersonen no-turtles
+      repeat 6 [
+        let innen? random-float 100 < netz-binnenvorgabe
+        let passende kandidaten with [(kontaktgruppe = gruppe) = innen?]
+        let kontakt one-of (ifelse-value (any? passende) [passende] [kandidaten])
+        set kontaktpersonen (turtle-set kontaktpersonen kontakt)
+        set kandidaten kandidaten with [self != kontakt]
+      ]
+    ]
+  ]
 end
 
 to go
@@ -87,6 +115,7 @@ to go
     ]
     let ernte min (list 0.6 [ressourcen] of patch-here)
     if knappheit? [ask patch-here [set ressourcen ressourcen - ernte]]
+    set unterdeckt? vorrat + ernte < bedarf
     set vorrat max (list 0 (vorrat + ernte - bedarf))
     set ressourcen-entnommen ressourcen-entnommen + ernte
     ask patch-here [
@@ -149,7 +178,7 @@ end
 
 to austauschen
   if lernrate <= 0 [stop]
-  let nachbarn other turtles in-radius 3
+  let nachbarn ifelse-value (kontaktquelle = "Beziehungsnetz") [kontaktpersonen] [other turtles in-radius 3]
   if not any? nachbarn with [botschaft-ort >= 0 and abs botschaft-wert > 0.01] [stop]
   let partner one-of nachbarn
   if partner = nobody [stop]
@@ -161,6 +190,8 @@ to austauschen
     set botschaft-ort stelle
     set botschaft-wert item stelle wissen
     set kontakte kontakte + 1
+    if distance partner > 3 [set fernkontakte fernkontakte + 1]
+    if kontaktgruppe != [kontaktgruppe] of partner [set gruppenwechsel gruppenwechsel + 1]
     create-nachricht-from partner [
       set color ifelse-value (wert < 0) [red + 1] [blue + 1]
       set thickness 0.12
@@ -179,6 +210,7 @@ to erlebnis
   set ereignis-ort [ort] of [patch-here] of person
   set ereignis-wert impuls
   set ereignis-tick ticks
+  set gegenimpuls-tick -1
   ask person [
     ;; Nur die eigene Bewertung des aktuellen Ortes aendert sich sofort.
     merken-umfeld ereignis-ort impuls 1
@@ -209,6 +241,22 @@ to empfehlung
   erlebnis
 end
 
+to gegenerzaehlung
+  if ereignis-ort < 0 or ereignis-wert = 0 or gegenimpuls-tick >= 0 [stop]
+  let gruppe [kontaktgruppe] of turtle ereignis-person
+  let person min-one-of turtles with [kontaktgruppe != gruppe] [who]
+  let wert (0 - ereignis-wert)
+  ask person [
+    merken-umfeld ereignis-ort wert 1
+    set botschaft-ort ereignis-ort
+    set botschaft-wert wert
+  ]
+  set gegenimpuls-tick ticks
+  notieren (word "Gegenerzählung Person " [who] of person " Ort " ereignis-ort " Wert " wert)
+  zeichnen
+  update-plots
+end
+
 to demo [wert weitergabe]
   set landschaft "Gleich verteilt"
   set startwert 42
@@ -221,6 +269,7 @@ to demo [wert weitergabe]
   set lernrate 0.35
   set vergessen 0.003
   set praesenz 0.15
+  set kontaktquelle "Nahraum"
   stufe (ifelse-value weitergabe [4] [3])
   setup
   repeat 40 [go]
@@ -284,12 +333,66 @@ to-report aktuelle-nutzung
   report [nutzung] of ereignis-patch
 end
 
+to-report vorrat-gini
+  let werte sort [vorrat] of turtles
+  let n length werte
+  let gesamt sum werte
+  if gesamt = 0 [report 0]
+  let rangsumme sum (map [[wert rang] -> wert * rang] werte (range 1 (n + 1)))
+  report 2 * rangsumme / (n * gesamt) - (n + 1) / n
+end
+
+to-report anteil-unterdeckt
+  if not any? turtles [report 0]
+  report 100 * count turtles with [unterdeckt?] / count turtles
+end
+
+to-report top-zehn-nutzung
+  let werte reverse sort [nutzung] of patches
+  let gesamt sum werte
+  if gesamt = 0 [report 0]
+  report 100 * sum (sublist werte 0 10) / gesamt
+end
+
+to-report gruppenurteil [gruppe]
+  let personen-gruppe turtles with [kontaktgruppe = gruppe]
+  if ereignis-ort < 0 or not any? personen-gruppe [report 0]
+  report mean [item ereignis-ort wissen] of personen-gruppe
+end
+
+to-report informiert-in-gruppe [gruppe]
+  let personen-gruppe turtles with [kontaktgruppe = gruppe]
+  if ereignis-ort < 0 or not any? personen-gruppe [report 0]
+  report 100 * count personen-gruppe with [abs (item ereignis-ort wissen) >= 0.1] / count personen-gruppe
+end
+
+to-report binnenanteil-netz
+  if not any? turtles [report 0]
+  let innen sum [count kontaktpersonen with [kontaktgruppe = [kontaktgruppe] of myself]] of turtles
+  report 100 * innen / (6 * count turtles)
+end
+
+to messwerte
+  print (word "Tick;Seed;Landschaft;Personen;Kontaktquelle;Binnenvorgabe_pct;Binnenanteil_Netz_pct;Knappheit;Erfahrung;Weitergabe;Spuren;Feedback;"
+    "Sicht_max;Erkundung_pct;Nachwuchs;Urteilsgewicht;Bewertungsradius;Lernrate;Vergessen;Praesenz;Ereignisort;Ereignis_Person;Ereignis_Tick;Ereigniswert;Gegenimpuls_Tick;"
+    "Vorrat_Mittel;Vorrat_Gini;Unterdeckung_pct;Informierte;Informiert_A_pct;Informiert_B_pct;Urteil_A;Urteil_B;Ruf;"
+    "Kontakte;Fernkontakte;Gruppenwechsel;Nutzung_Ort;Top10_Nutzung_pct")
+  let daten (list ticks startwert landschaft count turtles kontaktquelle netz-binnenvorgabe binnenanteil-netz
+    knappheit? eigene-erfahrung? lernen-von-anderen? gemeinsame-spuren? nutzungsfeedback?
+    maximale-sicht erkundung nachwuchs bewertungsgewicht bewertungsradius lernrate vergessen praesenz
+    ereignis-ort ereignis-person ereignis-tick ereignis-wert gegenimpuls-tick mean [vorrat] of turtles vorrat-gini anteil-unterdeckt
+    informierte (informiert-in-gruppe 0) (informiert-in-gruppe 1) (gruppenurteil 0) (gruppenurteil 1)
+    geteilter-ruf kontakte fernkontakte gruppenwechsel aktuelle-nutzung top-zehn-nutzung)
+  print reduce [[a b] -> (word a ";" b)] daten
+end
+
 to zeichnen
   let person turtle fokus
   ask patches [
     if ansicht = "Ressourcen" [set pcolor scale-color green ressourcen 0 4.5]
     if ansicht = "Nutzung" [set pcolor scale-color violet (ln (1 + nutzung)) 0 5]
     if ansicht = "Geteilte Bewertung" [set pcolor bewertungsfarbe ruf]
+    if ansicht = "Kontaktgruppen" [set pcolor gray - 3]
     if ansicht = "Persoenliche Bewertung" [
       set pcolor ifelse-value (person = nobody) [gray + 3] [bewertungsfarbe (item ort [wissen] of person)]
     ]
@@ -303,6 +406,7 @@ to zeichnen
       if wert <= -0.1 [set color red + 1]
       if wert >= 0.1 [set color blue + 1]
     ]
+    if ansicht = "Kontaktgruppen" [set color ifelse-value (kontaktgruppe = 0) [cyan] [orange]]
     if who = fokus [set color yellow]
     set size ifelse-value (who = fokus) [1.35] [0.65]
   ]
@@ -328,41 +432,42 @@ end
     <button x="420" y="10" width="130" height="36" display="40 Schritte" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[repeat 40 [go]]]></button>
     <button x="560" y="10" width="150" height="36" display="Erlebnis setzen" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[erlebnis]]></button>
     <button x="720" y="10" width="160" height="36" display="Andere Person" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[andere-person]]></button>
-    <button x="10" y="57" width="141" height="36" display="1 Suche" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[stufe 1]]></button>
-    <button x="157" y="57" width="141" height="36" display="2 Ressourcen" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[stufe 2]]></button>
-    <button x="304" y="57" width="141" height="36" display="3 Erfahrung" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[stufe 3]]></button>
-    <button x="451" y="57" width="141" height="36" display="4 Weitergabe" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[stufe 4]]></button>
-    <button x="598" y="57" width="141" height="36" display="5 Gemeinsame Spuren" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[stufe 5]]></button>
-    <button x="745" y="57" width="141" height="36" display="6 Nutzungsfeedback" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[stufe 6]]></button>
+    <button x="10" y="57" width="141" height="36" display="Suche" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[stufe 1]]></button>
+    <button x="157" y="57" width="141" height="36" display="Ressourcen" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[stufe 2]]></button>
+    <button x="304" y="57" width="141" height="36" display="Erfahrung" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[stufe 3]]></button>
+    <button x="451" y="57" width="141" height="36" display="Weitergabe" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[stufe 4]]></button>
+    <button x="598" y="57" width="141" height="36" display="Gemeinsame Spuren" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[stufe 5]]></button>
+    <button x="745" y="57" width="141" height="36" display="Nutzungsfeedback" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[stufe 6]]></button>
     <button x="10" y="102" width="290" height="36" display="Vergleich A: nur eigene Warnung" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[demo -1 false]]></button>
     <button x="310" y="102" width="340" height="36" display="Vergleich B: Warnung weitergeben" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[demo -1 true]]></button>
     <button x="660" y="102" width="355" height="36" display="Vergleich C: Empfehlung weitergeben" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[demo 1 true]]></button>
-    <switch x="10" y="160" width="225" height="37" variable="knappheit?" display="Ressourcenverbrauch" on="false" />
-    <switch x="10" y="205" width="225" height="37" variable="eigene-erfahrung?" display="Eigene Erfahrung" on="false" />
-    <switch x="10" y="250" width="225" height="37" variable="lernen-von-anderen?" display="Lernen von anderen" on="false" />
-    <switch x="10" y="295" width="225" height="37" variable="gemeinsame-spuren?" display="Geteilte Ortsbewertung" on="false" />
-    <switch x="10" y="340" width="225" height="37" variable="nutzungsfeedback?" display="Nutzung wirkt zurueck" on="false" />
-    <slider x="10" y="393" width="225" height="48" variable="personen" display="Personen (ab Neustart)" min="20" max="200" default="100" step="10" direction="Horizontal" />
-    <slider x="10" y="449" width="225" height="48" variable="maximale-sicht" display="Max. Sicht (ab Neustart)" min="1" max="6" default="4" step="1" direction="Horizontal" />
-    <slider x="10" y="505" width="225" height="48" variable="startwert" display="Startwert (ab Neustart)" min="1" max="999" default="42" step="1" direction="Horizontal" />
-    <slider x="10" y="561" width="225" height="48" variable="erkundung" display="Erkundung (%)" min="0" max="30" default="5" step="1" direction="Horizontal" />
-    <slider x="10" y="617" width="225" height="48" variable="nachwuchs" display="Ressourcen-Nachwuchs" min="0" max="0.6" default="0.12" step="0.02" direction="Horizontal" />
-    <slider x="10" y="703" width="225" height="48" variable="impuls" display="Erlebnis (- / +)" min="-1" max="1" default="-1" step="0.1" direction="Horizontal" />
-    <slider x="10" y="759" width="225" height="48" variable="bewertungsgewicht" display="Gewicht der Bewertung" min="0" max="4" default="2" step="0.1" direction="Horizontal" />
-    <slider x="10" y="815" width="225" height="48" variable="lernrate" display="Lernrate von anderen" min="0" max="1" default="0.35" step="0.05" direction="Horizontal" />
-    <slider x="10" y="871" width="225" height="48" variable="vergessen" display="Vergessen je Schritt" min="0" max="0.05" default="0.003" step="0.001" direction="Horizontal" />
-    <slider x="10" y="927" width="225" height="48" variable="praesenz" display="Praesenzwirkung (- / +)" min="-0.5" max="0.5" default="0.15" step="0.05" direction="Horizontal" />
-    <slider x="10" y="983" width="225" height="48" variable="bewertungsradius" display="Bewertungsumfeld (Zellen)" min="0" max="4" default="2" step="1" direction="Horizontal" />
+    <switch x="10" y="160" width="225" height="37" variable="knappheit?" on="false" display="knappheit?" />
+    <switch x="10" y="205" width="225" height="37" variable="eigene-erfahrung?" on="false" display="eigene-erfahrung?" />
+    <switch x="10" y="250" width="225" height="37" variable="lernen-von-anderen?" on="false" display="lernen-von-anderen?" />
+    <switch x="10" y="295" width="225" height="37" variable="gemeinsame-spuren?" on="false" display="gemeinsame-spuren?" />
+    <switch x="10" y="340" width="225" height="37" variable="nutzungsfeedback?" on="false" display="nutzungsfeedback?" />
+    <slider x="10" y="393" width="225" height="48" variable="personen" min="20" max="200" default="100" step="10" direction="Horizontal" display="personen" />
+    <slider x="10" y="449" width="225" height="48" variable="maximale-sicht" min="1" max="6" default="4" step="1" direction="Horizontal" display="maximale-sicht" />
+    <slider x="10" y="505" width="225" height="48" variable="startwert" min="1" max="999" default="42" step="1" direction="Horizontal" display="startwert" />
+    <slider x="10" y="561" width="225" height="48" variable="erkundung" min="0" max="30" default="5" step="1" direction="Horizontal" display="erkundung" />
+    <slider x="10" y="617" width="225" height="48" variable="nachwuchs" min="0" max="0.6" default="0.12" step="0.02" direction="Horizontal" display="nachwuchs" />
+    <slider x="10" y="703" width="225" height="48" variable="impuls" min="-1" max="1" default="-1" step="0.1" direction="Horizontal" display="impuls" />
+    <slider x="10" y="759" width="225" height="48" variable="bewertungsgewicht" min="0" max="4" default="2" step="0.1" direction="Horizontal" display="bewertungsgewicht" />
+    <slider x="10" y="815" width="225" height="48" variable="lernrate" min="0" max="1" default="0.35" step="0.05" direction="Horizontal" display="lernrate" />
+    <slider x="10" y="871" width="225" height="48" variable="vergessen" min="0" max="0.05" default="0.003" step="0.001" direction="Horizontal" display="vergessen" />
+    <slider x="10" y="927" width="225" height="48" variable="praesenz" min="-0.5" max="0.5" default="0.15" step="0.05" direction="Horizontal" display="praesenz" />
+    <slider x="10" y="983" width="225" height="48" variable="bewertungsradius" min="0" max="4" default="2" step="1" direction="Horizontal" display="bewertungsradius" />
     <button x="10" y="674" width="108" height="36" display="Warnung" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[warnung]]></button>
     <button x="126" y="674" width="109" height="36" display="Empfehlung" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[empfehlung]]></button>
-    <chooser x="790" y="158" width="225" height="50" variable="ansicht" display="Ansicht" current="0">
+    <chooser x="790" y="158" width="225" height="50" variable="ansicht" current="0" display="ansicht">
       <choice type="string" value="Ressourcen" />
       <choice type="string" value="Nutzung" />
       <choice type="string" value="Persoenliche Bewertung" />
       <choice type="string" value="Geteilte Bewertung" />
+      <choice type="string" value="Kontaktgruppen" />
     </chooser>
     <button x="790" y="218" width="225" height="36" display="Ansicht anwenden" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[zeichnen]]></button>
-    <chooser x="790" y="263" width="225" height="50" variable="landschaft" display="Landschaft (ab Neustart)" current="0">
+    <chooser x="790" y="263" width="225" height="50" variable="landschaft" current="0" display="landschaft">
       <choice type="string" value="Zwei Zentren" />
       <choice type="string" value="Gleich verteilt" />
     </chooser>
@@ -381,15 +486,15 @@ end
       <update />
       <pen display="gelbe Person" interval="1.0" mode="0" color="-1184463" legend="true">
         <setup />
-        <update><![CDATA[plot urteil-fokus]]></update>
+        <update><![CDATA[plotxy ticks urteil-fokus]]></update>
       </pen>
       <pen display="privates Mittel" interval="1.0" mode="0" color="-13345367" legend="true">
         <setup />
-        <update><![CDATA[plot private-bewertung]]></update>
+        <update><![CDATA[plotxy ticks private-bewertung]]></update>
       </pen>
       <pen display="geteilt" interval="1.0" mode="0" color="-2674135" legend="true">
         <setup />
-        <update><![CDATA[plot geteilter-ruf]]></update>
+        <update><![CDATA[plotxy ticks geteilter-ruf]]></update>
       </pen>
     </plot>
     <plot x="640" y="993" width="375" height="210" display="Verbreitung und Nutzung" xAxis="Schritte" yAxis="Wert" xMin="0" xMax="100" yMin="0" yMax="100" autoPlotX="true" autoPlotY="true" legend="true">
@@ -397,11 +502,11 @@ end
       <update />
       <pen display="Informierte" interval="1.0" mode="0" color="-10899396" legend="true">
         <setup />
-        <update><![CDATA[plot informierte]]></update>
+        <update><![CDATA[plotxy ticks informierte]]></update>
       </pen>
       <pen display="Nutzung" interval="1.0" mode="0" color="-8630108" legend="true">
         <setup />
-        <update><![CDATA[plot aktuelle-nutzung]]></update>
+        <update><![CDATA[plotxy ticks aktuelle-nutzung]]></update>
       </pen>
     </plot>
     <plot x="250" y="768" width="375" height="210" display="Ressourcen und Versorgung" xAxis="Schritte" yAxis="Wert" xMin="0" xMax="100" yMin="0" yMax="20" autoPlotX="true" autoPlotY="true" legend="true">
@@ -409,11 +514,11 @@ end
       <update />
       <pen display="Ressource / Person" interval="1.0" mode="0" color="-10899396" legend="true">
         <setup />
-        <update><![CDATA[plot sum [ressourcen] of patches / count turtles]]></update>
+        <update><![CDATA[plotxy ticks sum [ressourcen] of patches / count turtles]]></update>
       </pen>
       <pen display="Vorrat / Person" interval="1.0" mode="0" color="-8630108" legend="true">
         <setup />
-        <update><![CDATA[plot mean [vorrat] of turtles]]></update>
+        <update><![CDATA[plotxy ticks mean [vorrat] of turtles]]></update>
       </pen>
     </plot>
     <plot x="250" y="993" width="375" height="210" display="Urteile aller Personen zum Erlebnisort" xAxis="Schritte" yAxis="Wert" xMin="0" xMax="100" yMin="0" yMax="100" autoPlotX="true" autoPlotY="true" legend="true">
@@ -421,15 +526,41 @@ end
       <update />
       <pen display="negativ" interval="1.0" mode="0" color="-2674135" legend="true">
         <setup />
-        <update><![CDATA[plot ifelse-value (ereignis-ort < 0) [0] [count turtles with [item ereignis-ort wissen <= -0.1]]]]></update>
+        <update><![CDATA[plotxy ticks ifelse-value (ereignis-ort < 0) [0] [count turtles with [item ereignis-ort wissen <= -0.1]]]]></update>
       </pen>
       <pen display="nahe null" interval="1.0" mode="0" color="-7500403" legend="true">
         <setup />
-        <update><![CDATA[plot ifelse-value (ereignis-ort < 0) [count turtles] [count turtles with [abs (item ereignis-ort wissen) < 0.1]]]]></update>
+        <update><![CDATA[plotxy ticks ifelse-value (ereignis-ort < 0) [count turtles] [count turtles with [abs (item ereignis-ort wissen) < 0.1]]]]></update>
       </pen>
       <pen display="positiv" interval="1.0" mode="0" color="-13345367" legend="true">
         <setup />
-        <update><![CDATA[plot ifelse-value (ereignis-ort < 0) [0] [count turtles with [item ereignis-ort wissen >= 0.1]]]]></update>
+        <update><![CDATA[plotxy ticks ifelse-value (ereignis-ort < 0) [0] [count turtles with [item ereignis-ort wissen >= 0.1]]]]></update>
+      </pen>
+    </plot>
+    <chooser x="10" y="1039" width="225" height="50" variable="kontaktquelle" current="0" display="kontaktquelle">
+      <choice type="string" value="Nahraum" />
+      <choice type="string" value="Beziehungsnetz" />
+    </chooser>
+    <slider x="10" y="1095" width="225" height="48" variable="binnenkontakte" min="0" max="100" default="75" step="5" direction="Horizontal" display="binnenkontakte" />
+    <monitor x="10" y="1151" width="225" height="56" display="Binnenbindungen im Netz (%)" fontSize="12" precision="1"><![CDATA[binnenanteil-netz]]></monitor>
+    <button x="10" y="1218" width="225" height="36" display="Messwerte in Commander" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[messwerte]]></button>
+    <button x="10" y="1258" width="225" height="36" display="Gegenerzählung zum selben Ort" kind="Observer" forever="false" disableUntilTicks="false"><![CDATA[gegenerzaehlung]]></button>
+    <monitor x="250" y="1218" width="179" height="56" display="Vorrats-Gini" fontSize="12" precision="3"><![CDATA[vorrat-gini]]></monitor>
+    <monitor x="441" y="1218" width="179" height="56" display="Unterdeckung (%)" fontSize="12" precision="1"><![CDATA[anteil-unterdeckt]]></monitor>
+    <monitor x="640" y="1218" width="179" height="56" display="Fernkontakte (&gt; 3 Zellen)" fontSize="12" precision="0"><![CDATA[fernkontakte]]></monitor>
+    <monitor x="836" y="1218" width="179" height="56" display="Kontakte A ↔ B" fontSize="12" precision="0"><![CDATA[gruppenwechsel]]></monitor>
+    <monitor x="250" y="1284" width="179" height="56" display="Top 10 Nutzung (%)" fontSize="12" precision="1"><![CDATA[top-zehn-nutzung]]></monitor>
+    <monitor x="441" y="1284" width="179" height="56" display="Urteil A / B" fontSize="12" precision="2"><![CDATA[(list (precision (gruppenurteil 0) 2) (precision (gruppenurteil 1) 2))]]></monitor>
+    <plot x="640" y="1284" width="375" height="210" display="Informierte nach Kontaktgruppe (%)" xAxis="Schritte" yAxis="Wert" xMin="0" xMax="100" yMin="0" yMax="100" autoPlotX="true" autoPlotY="true" legend="true">
+      <setup />
+      <update />
+      <pen display="A" interval="1.0" mode="0" color="-11221820" legend="true">
+        <setup />
+        <update><![CDATA[plotxy ticks informiert-in-gruppe 0]]></update>
+      </pen>
+      <pen display="B" interval="1.0" mode="0" color="-955883" legend="true">
+        <setup />
+        <update><![CDATA[plotxy ticks informiert-in-gruppe 1]]></update>
       </pen>
     </plot>
   </widgets>
@@ -441,12 +572,12 @@ Ressourcenlandschaft, Entscheidungsregel und Kontaktmoeglichkeiten sind vom Mode
 
 ## BEDIENUNG UND LERNWEG
 
-1. Waehlt **1 Suche**, dann **Neu starten** und **Start / Stopp**. Betrachtet das Muster ohne Bewertungen.
-2. Schaltet **2 Ressourcen** hinzu: Ressourcen werden bei Nutzung verbraucht und wachsen begrenzt nach.
-3. Waehlt **3 Erfahrung**, pausiert und drueckt **Erlebnis setzen**. Das Vorzeichen bestimmt der Regler **Erlebnis (- / +)**. **Warnung** und **Empfehlung** schalten eigene Erfahrung ein und setzen sofort ein negatives bzw. positives Erlebnis fuer die ausgewaehlte gelbe Person. Fuer andere Staerken dient der Regler zusammen mit Erlebnis setzen. Betrachtet die persoenliche Bewertung der gelb markierten Person.
-4. Mit **4 Weitergabe** lernen Personen in lokalen Kontakten voneinander. Beobachtet, ob auch Personen ohne eigenes Erlebnis denselben Ort bewerten.
-5. **5 Gemeinsame Spuren** aktiviert oeffentliche Ortsbewertungen. Besuchende hinterlassen ihre Bewertung; spaetere Besuchende nehmen sie wahr.
-6. **6 Nutzungsfeedback** nimmt bisherige Nutzung in die Ortswahl auf. Positive **Praesenzwirkung** zieht weitere Besuche an, negative wirkt als Ueberfuellung bzw. Ausweichen. Die Skala ist eine Modellsetzung.
+1. Waehlt **Suche**, dann **Neu starten** und **Start / Stopp**. Betrachtet das Muster ohne Bewertungen.
+2. Schaltet **Ressourcen** hinzu. Ressourcen werden bei Nutzung verbraucht und wachsen begrenzt nach.
+3. Waehlt **Erfahrung**, pausiert und drueckt **Erlebnis setzen**. Das Vorzeichen bestimmt der Regler **impuls**. **Warnung** und **Empfehlung** setzen sofort ein negatives bzw. positives Erlebnis fuer die ausgewaehlte gelbe Person. Fuer andere Staerken dient der Regler zusammen mit Erlebnis setzen.
+4. Mit **Weitergabe** lernen Personen voneinander. **kontaktquelle** wechselt zwischen Nahraum und dem beim Neustart gezogenen Beziehungsnetz.
+5. **Gemeinsame Spuren** aktiviert oeffentliche Ortsbewertungen. Besuchende hinterlassen ihre Bewertung. Spaetere Besuchende nehmen sie wahr.
+6. **Nutzungsfeedback** nimmt bisherige Nutzung in die Ortswahl auf. Positive **praesenz** zieht weitere Besuche an, negative beguenstigt Ausweichen.
 
 Die drei Vergleichstasten starten jeweils einen vollstaendigen, reproduzierbaren Versuch neu: 100 Personen, gleiche Ressourcen auf allen Zellen, Startwert 42, maximale Sicht 4, Erkundung 8 Prozent, Bewertungsgewicht 3, Bewertungsradius 3, Nachwuchs 0,12, Lernrate 0,35, Vergessen 0,003, Praesenzwirkung 0,15. Nach 40 Schritten erhaelt die Person am naechsten zur Weltmitte ein Erlebnis; danach folgen 80 weitere Schritte. A verwendet nur eigene Erfahrung (Stufe 3), B fuegt allein Weitergabe hinzu (Stufe 4). C unterscheidet sich von B allein durch das positive Vorzeichen. Alle drei zeigen abschliessend die private Perspektive dieser Person.
 
@@ -454,7 +585,7 @@ Die sechs Schaltflaechen waehlen aufeinander aufbauende Regeln; alle fuenf Schal
 
 Bei einer Stufenwahl wird auch eine passende Ansicht eingestellt. Ein gesetztes Erlebnis schaltet auf die persoenliche Perspektive. Die Ansicht kann danach frei gewechselt werden.
 
-Die Anfangsparameter **Personen**, **Max. Sicht**, **Landschaft** und **Startwert** werden mit Neu starten wirksam. Die uebrigen Parameter und Schalter koennen waehrend eines Laufs geaendert werden. Ueber **Ansicht anwenden** aktualisiert ihr die Kartendarstellung auch bei pausiertem Modell. **Andere Person** waehlt zufaellig eine andere Beobachtungsperspektive; das veraendert keine Erinnerung und keine Ortsbewertung.
+Die Anfangsparameter **personen**, **maximale-sicht**, **landschaft** und **startwert** werden mit Neu starten wirksam. Die uebrigen Parameter und Schalter koennen waehrend eines Laufs geaendert werden. Ueber **Ansicht anwenden** aktualisiert ihr die Kartendarstellung auch bei pausiertem Modell. **Andere Person** waehlt zufaellig eine andere Beobachtungsperspektive; das veraendert keine Erinnerung und keine Ortsbewertung.
 
 ## MODELLBESCHREIBUNG NACH ODD
 
@@ -477,7 +608,7 @@ Zu Beginn jedes Ticks werden die Kontaktlinien des vorigen Schritts entfernt. Da
 1. Private Bewertungen und der Wert ihrer letzten Nachricht klingen mit dem Vergessensanteil ab.
 2. Bei gemeinsamen Spuren hinterlaesst die Person vor dem Ortswechsel ihr Urteil am aktuellen Ort, sofern sie fuer diesen Ort bereits eine eigene oder uebernommene Bewertung besitzt. Mit Rate 0,10 wird der oeffentliche Ruf angeglichen. Die Person waehlt einen freien Ort innerhalb ihrer horizontalen und vertikalen Sichtweite oder bleibt stehen. Bei Gleichstand wird der kuerzeste Sprung gewaehlt, bei erneutem Gleichstand zufaellig. Mit der eingestellten Erkundungswahrscheinlichkeit wird ein zufaelliger Kandidat gewaehlt.
 3. Bei eigener Erfahrung schwaecht ein ereignisloser Besuch die private Bewertung des besuchten Orts um 4 Prozent ab.
-4. Bei sozialem Lernen wird eine zufaellig ausgewaehlte andere Person innerhalb von drei Zellen befragt. Ohne irgendeine aktuelle Nachricht in dieser Nachbarschaft entfaellt die Kontaktwahl. Existiert bei der ausgewaehlten Person eine Nachricht mit Betrag ueber 0,01, wird ein bisher unbekanntes Urteil zunaechst uebernommen. Bei bereits bekanntem Ort wird es mit der Lernrate angeglichen. Die Lernrate null schaltet Uebernahme und Weitergabe aus. Auch empfangene Nachrichten koennen weitergegeben werden. Es gibt keine Fernuebertragung und keine globale Wissensliste.
+4. Bei sozialem Lernen wird eine zufaellig ausgewaehlte andere Person aus den moeglichen Kontakten befragt. Im **Nahraum** kommen sie aus drei Zellen Entfernung, im **Beziehungsnetz** aus sechs festen Kontakten unabhaengig von deren Lage. Erst wenn beim gewaehlten Kontakt eine Nachricht mit Betrag ueber 0,01 vorliegt, kommt es zur Uebernahme. Ein unbekanntes Urteil wird uebernommen, ein bekanntes wird mit der Lernrate angeglichen. Auch empfangene Nachrichten koennen weitergegeben werden. Die Lernrate null schaltet Uebernahme und Weitergabe aus.
 5. Bei gemeinsamen Spuren lernt die Person mit Rate 0,08 aus der Bewertung ihrer aktuellen Zelle. Eine oeffentliche Spur wird erst beim naechsten Handeln vor dem Verlassen dieses Orts hinterlassen.
 6. Die Person erntet bis zu 0,6 Ressourceneinheiten, bezahlt ihren individuellen Bedarf und hinterlaesst einen Besuch.
 
@@ -493,9 +624,13 @@ Die soziale Lernregel ist eine vereinfachte **Weitergabe und Angleichung von Ort
 
 Der Startwert initialisiert den Zufallsgenerator. Bei **Zwei Zentren** bilden zwei analytisch erzeugte Ressourcenberge mit Zentren (-8, 6) und (8, -6), Grundwert 0,4 und Maximum 4 die materielle Umwelt. Bei **Gleich verteilt** hat jede Zelle Kapazitaet 2. Die Anfangsverteilung der Ressourcen ist vorgegeben; die anschliessende Personenverteilung wird nicht zugeteilt. Personen werden zufaellig auf unterschiedliche Zellen gesetzt. Alle privaten und oeffentlichen Bewertungen sowie Nutzungsspuren sind null. Es werden keine externen Dateien oder empirischen Daten eingelesen.
 
+Die Personen werden abwechselnd den Kontaktgruppen A und B zugeordnet. Ihre Startorte sind räumlich zufällig verteilt. Jede Person zieht sechs unterschiedliche Kontakte. Vor jeder Ziehung entscheidet **binnenkontakte**, ob aus der eigenen oder der anderen Gruppe gezogen wird. Die Kontakte sind gerichtet und bleiben beim Bewegen erhalten. Der Monitor **Binnenbindungen im Netz (%)** misst den tatsächlich entstandenen Anteil. Gruppen unterscheiden sich in keiner anderen Regel. Der Schalter zwischen Nahraum und Beziehungsnetz lässt das gezeichnete Netz und die bisherigen Urteile bestehen.
+
 ### 6. Eingaben
 
-Eingaben sind die sichtbaren Parameter, die fuenf Regelschalter und ausdruecklich gesetzte Erlebnisse. **Erlebnis setzen** veraendert die private Bewertung genau einer Person am aktuellen Ort und in dessen eingestelltem Bewertungsumfeld. Am Zentrum gilt Rate 1 und der eingestellte Wert; im Umfeld wird der Wert mit exp(-Abstand^2 / (2 x Radius^2)) abgeschwaecht. Bei Radius null wird nur die Zelle des Erlebnisses bewertet. Dies ist eine gesetzte raeumliche Generalisierung des Urteils, keine Veraenderung der materiellen Umwelt. Die Person verbreitet eine Nachricht ueber das Zentrum; Empfangende wenden dieselbe Umfeldregel an. Der Regler Bewertungsumfeld wirkt auf neue Erlebnisse und neue Nachrichten, nicht rueckwirkend auf bestehende Erinnerungen. Es veraendert weder Ressourcen noch oeffentlichen Ruf und erklaert den Ort nicht dauerhaft zur Gefahr. Mehrere Erlebnisse koennen gesetzt werden; die Person behaelt fuer die Weitergabe nur ihre neueste Nachricht. Die Kartenmarkierung und ereignisbezogenen Monitore beziehen sich auf das **letzte** Erlebnis.
+**Gegenerzählung zum selben Ort** setzt einmal pro Erlebnissituation eine entgegengesetzte Nachricht mit demselben Betrag bei genau einer Person der anderen Kontaktgruppe. Die Person mit der kleinsten Kennung dieser Gruppe wird als vorab festgelegte zweite Quelle verwendet. Ihre aktuelle Position ist dafür unerheblich. Erlebensort und Zeitpunkt des ersten Impulses bleiben die Referenz der Messungen. Der Commander protokolliert den Tick der Gegenerzählung separat. Diese Intervention steht für eine konkurrierende Darstellung des Orts, deren Verbreitung anschließend aus der normalen Kontaktregel folgt.
+
+Eingaben sind die sichtbaren Parameter, die fuenf Regelschalter und ausdruecklich gesetzte Erlebnisse. **Erlebnis setzen** veraendert die private Bewertung genau einer Person am aktuellen Ort und in dessen eingestelltem Bewertungsumfeld. Am Zentrum gilt Rate 1 und der eingestellte Wert; im Umfeld wird der Wert mit exp(-Abstand^2 / (2 x Radius^2)) abgeschwaecht. Bei Radius null wird nur die Zelle des Erlebnisses bewertet. Dies ist eine gesetzte raeumliche Generalisierung des Urteils, keine Veraenderung der materiellen Umwelt. Die Person verbreitet eine Nachricht ueber das Zentrum; Empfangende wenden dieselbe Umfeldregel an. Der Regler bewertungsradius wirkt auf neue Erlebnisse und neue Nachrichten, nicht rueckwirkend auf bestehende Erinnerungen. Es veraendert weder Ressourcen noch oeffentlichen Ruf und erklaert den Ort nicht dauerhaft zur Gefahr. Mehrere Erlebnisse koennen gesetzt werden; die Person behaelt fuer die Weitergabe nur ihre neueste Nachricht. Die Kartenmarkierung und ereignisbezogenen Monitore beziehen sich auf das **letzte** Erlebnis.
 
 ### 7. Teilmodelle und Gleichungen
 
@@ -506,6 +641,10 @@ Eingaben sind die sichtbaren Parameter, die fuenf Regelschalter und ausdruecklic
 **Ressourcen:** Mit Knappheit wachsen je Tick hoechstens die eingestellten Einheiten bis zur Zellkapazitaet nach. Die Ernte reduziert die Ressource. Ohne Knappheit wird die Zelle je Tick voll aufgefuellt und die Ernte nicht abgezogen. Die Ernte erhoeht den privaten Vorrat, der Bedarf senkt ihn. Null wird als untere Grenze gesetzt.
 
 **Messgroessen:** Informierte = Personen mit Betrag ihrer privaten Bewertung am letzten Erlebnisort >= 0,10. Private Bewertung = Mittelwert aller privaten Bewertungen dieses Orts; geteilte Bewertung = dessen oeffentlicher Ruf. Nutzung = um 3 Prozent je Tick abklingende Besuche dieses Orts. Ein Wert 0 in der Rufansicht kann fehlende Spuren, Vergessen oder ausgeglichene Bewertungen bedeuten. Die Zahl der Informierten sagt nichts ueber Richtigkeit oder unabhaengige Bestaetigung aus.
+
+**Kontaktgruppen:** Die Kurven verwenden je Gruppe den Anteil ihrer Informierten. **Urteil A / B** mittelt vorzeichenbehaftet über alle Personen der jeweiligen Gruppe. **Fernkontakte** zählt tatsächliche Übernahmen bei mehr als drei Zellen Abstand. **Kontakte A ↔ B** zählt tatsächliche Übernahmen über die Gruppengrenze. Beide Zähler beginnen beim Neustart bei null.
+
+**Versorgung und Nutzung:** Der Vorrats-Gini misst die Ungleichheit der privaten Vorräte (0 bei Gleichverteilung, auch bei lauter Nullvorräten). **Unterdeckung (%)** zählt den Anteil der Personen, bei denen Vorrat plus Ernte im letzten Tick nicht für den Bedarf ausgereicht haben. **Top 10 Nutzung (%)** misst den Anteil der zehn meistgenutzten Zellen an der Summe der abklingenden Nutzungswerte. **Messwerte in Commander** bzw. `messwerte` gibt die Parametrierung, den letzten Impuls und die Indikatoren als semikolongetrennte Zeile aus.
 
 ## MODELLVERSUCHE
 
